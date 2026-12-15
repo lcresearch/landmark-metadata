@@ -86,6 +86,7 @@ def check_invocation(root, consumer, build, observed, check, recorded_root, reco
     expected = {
         'install': [*prefix, 'install', str(recorded_root / 'build' / consumer / 'consumer.apk')],
         'instrumentation': [*prefix, 'shell', 'am', 'instrument', '-w', package + '/' + class_name],
+        'logcat': [*prefix, 'logcat', '-d', '-v', 'threadtime', 'tflite:I', 'AndroidRuntime:E', '*:S'],
         'collect': [*prefix, 'exec-out', 'run-as', package, 'tar', '-C', 'files/evidence', '-cf', '-', '.'],
     }
     collection = 'collect'
@@ -94,7 +95,6 @@ def check_invocation(root, consumer, build, observed, check, recorded_root, reco
         collection = 'collect-incomplete'
         device_name = 'partial-device'
         collect = expected.pop('collect')
-        expected['logcat'] = [*prefix, 'logcat', '-d', '-v', 'threadtime', 'tflite:I', 'AndroidRuntime:E', '*:S']
         expected['stop-incomplete'] = [*prefix, 'shell', 'am', 'force-stop', package]
         expected[collection] = collect
         check(consumer + ' instrumentation finished before log timeout',
@@ -103,7 +103,7 @@ def check_invocation(root, consumer, build, observed, check, recorded_root, reco
     for stage, arguments in expected.items():
         record = json.loads((folder / stage / 'command.json').read_text())
         check(consumer + ' ' + stage + ' command identity', record.get('command') == arguments and record.get('cwd') == str(recorded_root))
-        if stage == 'logcat':
+        if stage == 'logcat' and recovered:
             check(consumer + ' logcat timeout preserved', record.get('status') == 'FAIL' and
                   record.get('timeout') is True and record.get('timeout_seconds') == 90 and
                   type(record.get('exit_code')) is int and record['exit_code'] != 0)

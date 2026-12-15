@@ -131,13 +131,13 @@
   },
   "revision_notes": {
     "path": "work/rebuild-20261215/README.md",
-    "sha256": "065811d52f874a89caf871fb7a9ee46d0ebc0e64afbc5f5e5603feaadd02725e",
-    "bytes": 9584
+    "sha256": "ec6ff3b9c4bc159280f035c52385ad7446f53b3c36649ea64d27d11db9507fb6",
+    "bytes": 10352
   },
   "validation": {
     "path": "work/rebuild-20261215/VALIDATION.md",
-    "sha256": "6703743b2823eca9486ae82a635f97035865bebbbc074e1409cdcbdcfd1d01ba",
-    "bytes": 6111
+    "sha256": "6ca7e83e405a797da512e76e3da3a235ae413a3f82bd2e41dd94b05a75974b68",
+    "bytes": 6473
   },
   "venue": {
     "path": "work/rebuild-20261215/venue.md",
@@ -145,7 +145,7 @@
     "bytes": 1836
   },
   "feature_branch": "research/portable-evidence-20261215",
-  "pr_base": "codex/support770-reconstruction-20261111",
+  "pr_base": "main",
   "merge_policy": "PR only. Explicit authorization required to squash and merge.",
   "delivery_status": "Private R2 copy downloaded and restored on 2026-12-15. Human review and reviewer deposit pending.",
   "durable_anonymous_deposit": false,
@@ -178,13 +178,30 @@
   "pull_request": {
     "number": 26,
     "url": "https://github.com/lcresearch/landmark-metadata/pull/26",
-    "base": "codex/support770-reconstruction-20261111",
+    "base": "main",
     "head": "research/portable-evidence-20261215",
-    "merged": false
+    "status_source": "GitHub merged state; reviewed and authorized for squash integration"
   },
   "private_backup": {
     "path": "work/rebuild-20261215/BACKUP.md",
     "sha256": "5768e58fc0ed84bbaf0c4bdf14bd1e1db9bdd057574b9b7d02d8c750a966f7c1",
     "bytes": 2868
+  },
+  "review_fixes": {
+    "path": "work/rebuild-20261215/REVIEW_FIXES.md",
+    "sha256": "04f2218dc5882d80de3bcd67b0cc0ed4da6b8c012b7d931d24a18db02ac0386e",
+    "bytes": 5579
+  },
+  "review_addendum_receipt": {
+    "path": "work/rebuild-20261215/review-receipt.json",
+    "sha256": "2fd853b5026e4663ff986fd344ef848c7cccce6948ca28b8d1d180e3db30c6d2",
+    "bytes": 3428
+  },
+  "prerequisite_pull_request": {
+    "number": 25,
+    "reviewed_head": "88aed79cccfde6aa9e08ac695384ceca940b05b4",
+    "merge_commit_sha": "44a5f49423a171e2c2d24e9bd5fd08a56386bfd0",
+    "merge_method": "squash",
+    "sole_parent_and_tree_verified": true
   }
 }

@@ -69,6 +69,29 @@ class BundleTest(unittest.TestCase):
             bundle.restore(self.archive, self.dest, bundle.digest(self.archive))
         self.assertFalse((self.dir / 'outside').exists())
 
+    def test_each_selection_excludes_credentials_and_installed_dependencies(self):
+        sensitive = ['.env', '.env.production', 'signing.JKS', 'private.pem', 'server.key',
+                     'client.p12', 'client.pfx', 'research.keystore', 'adbkey', 'adbkey.pub',
+                     'id_ed25519', 'id_rsa', '.aws/credentials', '.ssh/config', '.android/state',
+                     '.venv/bin/python', 'sdk/image', '.gradle/cache', 'node_modules/lib.js']
+        for phase in ('E1', 'focal', 'deep'):
+            with self.subTest(phase=phase):
+                root = self.dir / phase
+                base = root / ('deep' if phase == 'deep' else 'focal/android/E1')
+                entries = []
+                for name in [*sensitive, 'consumer.apk', 'commands.py', 'result.json']:
+                    path = base / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(b'synthetic')
+                    entries.append(dict(path=name, sha256=bundle.digest(path)))
+                if phase == 'deep':
+                    (base / 'selected-evidence-manifest.json').write_text(json.dumps(dict(files=entries)))
+                selected = {str(p.relative_to(base)) for p in bundle.selection(root, phase)}
+                expected = {'consumer.apk', 'commands.py', 'result.json'}
+                if phase == 'deep':
+                    expected.add('selected-evidence-manifest.json')
+                self.assertEqual(selected, expected)
+
 
 class AssociationTest(unittest.TestCase):
     @classmethod
@@ -83,7 +106,7 @@ class AssociationTest(unittest.TestCase):
         self.labels = [f'item-{i}' for i in range(1000)]
         self.labels[111] = self.labels[110]
         self.raw = struct.pack('<1000f', *range(1000))
-        self.decoded = [dict(list_position=i, category_index_field=-1, score_float_bits=bits,
+        self.decoded = [dict(list_position=i, category_index_field=-1, score=i, score_float_bits=bits,
                              label=self.labels[i]) for i, bits in enumerate(struct.unpack('<1000I', self.raw))]
 
     def test_display_comparison_is_by_position_even_for_duplicates(self):
@@ -100,4 +123,27 @@ class AssociationTest(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 decoded = self.decoded.copy()
                 decoded[42] = {**decoded[42], field: value}
+                self.reader.review_scores(self.raw, decoded, self.labels, self.labels)
+
+    def test_numeric_score_must_match_bits_and_raw_tensor(self):
+        for value in (0, True, '42', float('nan'), float('inf'), 1e100, 10**400):
+            with self.subTest(value=str(value)), self.assertRaises(ValueError):
+                decoded = self.decoded.copy()
+                decoded[42] = {**decoded[42], 'score': value}
+                self.reader.review_scores(self.raw, decoded, self.labels, self.labels)
+
+    def test_missing_score_or_negative_zero_cannot_reuse_positive_zero_bits(self):
+        for missing in (True, False):
+            with self.subTest(missing=missing), self.assertRaises((ValueError, KeyError)):
+                decoded = self.decoded.copy()
+                decoded[0] = {**decoded[0], 'score': -0.0}
+                if missing:
+                    del decoded[0]['score']
+                self.reader.review_scores(self.raw, decoded, self.labels, self.labels)
+
+    def test_booleans_cannot_masquerade_as_integer_positions_or_bits(self):
+        for field in ('list_position', 'score_float_bits'):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                decoded = self.decoded.copy()
+                decoded[0] = {**decoded[0], field: False}
                 self.reader.review_scores(self.raw, decoded, self.labels, self.labels)

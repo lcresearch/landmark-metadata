@@ -88,6 +88,7 @@ class VerifierTest(unittest.TestCase):
             commands = {
                 'install': [*prefix, 'install', str(apk)],
                 'instrumentation': [*prefix, 'shell', 'am', 'instrument', '-w', package + '/' + class_name],
+                'logcat': [*prefix, 'logcat', '-d', '-v', 'threadtime', 'tflite:I', 'AndroidRuntime:E', '*:S'],
                 'collect': [*prefix, 'exec-out', 'run-as', package, 'tar', '-C', 'files/evidence', '-cf', '-', '.'],
             }
             for i, (stage, command) in enumerate(commands.items()):
@@ -159,6 +160,19 @@ class VerifierTest(unittest.TestCase):
         self.assertEqual(report['logcat_recovery'], ['wrapper'])
         self.assertEqual(report['outcomes'][0]['controller_scientific_status'], 'NOT_REACHED')
         self.assertEqual(report['outcomes'][0]['scientific_status'], 'FAIL')
+
+    def test_normal_task_collection_cannot_hide_failed_or_wrong_logcat(self):
+        self.fallback()
+        path = self.root / 'executions/task/logcat/command.json'
+        original = json.loads(path.read_text())
+        for changes in ({'status': 'FAIL', 'exit_code': 9}, {'timeout': True},
+                        {'command': ['/bin/true']}, {'started_utc': '2026-11-10T00:00:00+00:00'}):
+            with self.subTest(changes=changes):
+                path.write_text(json.dumps({**original, **changes}))
+                self.assertEqual(MODULE.verify(self.root, review_logcat_recovery=True)['status'], 'FAIL')
+        path.unlink()
+        with self.assertRaises(FileNotFoundError):
+            MODULE.verify(self.root, review_logcat_recovery=True)
 
     def test_recovery_cannot_hide_instrumentation_timeout_or_mismatched_collection(self):
         folder = self.fallback()

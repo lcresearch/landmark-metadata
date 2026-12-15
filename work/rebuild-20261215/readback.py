@@ -64,6 +64,8 @@ def main():
             raise ValueError('P2 freeze mismatch: ' + row['path'])
     print(len(freeze['files']), 'P2 frozen files match')
     for label, command in [
+        ('invocations', [Path(__file__).with_name('invocations.py'), root,
+                         output / 'invocations.json', '--recorded-root', args.recorded_root]),
         ('android', [output / 'audit_android_results.py']),
         ('p2', [REPO / 'work/review-fixes-20261021/verify_p2_records.py',
                 '--round-root', root / 'focal/round', '--models', root / 'inputs/models',

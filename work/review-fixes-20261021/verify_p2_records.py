@@ -14,10 +14,13 @@ import math
 from pathlib import Path, PurePosixPath
 import re
 import struct
+import sys
 import zipfile
 
 
 REPOSITORY = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPOSITORY))
+from support.collected_evidence import collected_files, timestamp
 VARIANTS = ('original', 'description_control', 'label_deletion',
             'label_permutation', 'restoration')
 CONSUMERS = ('wrapper', 'task')
@@ -79,6 +82,8 @@ class Reader:
         self.raw = {}
         self.platforms = set()
         self.shared_cwd = None
+        self.execution_interval = None
+        self.freeze_time = None
         self.builds = {}
         self.executions = {}
 
@@ -134,6 +139,7 @@ class Reader:
         checks.append(services['status'] == 'PASS' and services['serial'] == 'emulator-5554' and
                       services['observations'][-1]['stable_observations'] >= 3)
         self.shared_cwd = base / 'round/P2'
+        self.execution_interval = (stamps[5], stamps[6])
         return self.check('coverage', 'shared launcher, readiness and execution provenance', all(checks))
 
     def inputs_and_freeze(self):
@@ -176,6 +182,7 @@ class Reader:
         self.check('coverage', 'original has 1000 labels', len(labels['original']) == 1000)
 
         execution = self.load(self.p2 / 'EXECUTION_INPUT_FREEZE.json')
+        self.freeze_time = timestamp(execution['utc'])
         frozen = execution['files']
         seen = set()
         for row in frozen:
@@ -249,6 +256,7 @@ class Reader:
         logs = self.p2 / relative / 'logs'
         install = self.load(logs / 'install.command.json')
         instrumentation = self.load(logs / 'instrumentation.command.json')
+        collection = self.load(logs / 'evidence-tar.command.json')
         cwd = PurePosixPath(install['cwd'])
         command = install['command']
         if (not cwd.is_absolute() or '..' in cwd.parts or str(cwd) != install['cwd'] or
@@ -268,6 +276,26 @@ class Reader:
                    type(instrumentation.get('exit_code')) is int and instrumentation['exit_code'] == 0 and
                    instrumentation.get('command') == [adb, '-s', serial, 'shell', 'am', 'instrument',
                        '-w', '-e', 'variant', variant, package + '/org.example.contract.' + instrument])
+        self.check('evidence_validity', prefix + ': successful selected collection',
+                   type(collection.get('exit_code')) is int and collection['exit_code'] == 0 and
+                   collection.get('cwd') == str(cwd) and collection.get('command') == [
+                       adb, '-s', serial, 'exec-out', 'run-as', package,
+                       'tar', '-C', 'files/evidence', '-cf', '-', '.'])
+        records = (install, instrumentation, collection)
+        self.check('evidence_validity', prefix + ': no transport timeout',
+                   all(not r.get('timeout') and 'timeout_seconds' not in r for r in records))
+        times = [timestamp(r['started_utc']) for r in records]
+        chronological = self.freeze_time <= times[0] and times == sorted(times)
+        if self.execution_interval is not None:
+            lower, upper = self.execution_interval
+            chronological = chronological and lower <= times[0] and times[-1] <= upper
+        self.check('evidence_validity', prefix + ': invocation follows freeze and execution window', chronological)
+        try:
+            collected_files(logs / 'evidence-tar.stdout', logs.parent / 'device', self.read_bytes)
+            matches = True
+        except (OSError, ValueError):
+            matches = False
+        self.check('evidence_validity', prefix + ': collected stream matches device files', matches)
         observations = report.get('observations', [])
         if not isinstance(observations, list) or any(not isinstance(row, dict) for row in observations):
             raise ValueError('Invalid controller observation schema')

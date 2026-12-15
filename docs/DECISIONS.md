@@ -409,3 +409,19 @@ authorize reviewer distribution or establish human verification.
 The [first verified receipt](../work/rebuild-20261215/BACKUP.md) covers the
 December reconstruction. Its [restore commands](../work/rebuild-20261215/README.md#verify-the-private-backup)
 apply to that selection. The missing historical packages remain unavailable.
+
+## 2026-12-15 UTC — Repair the five readback findings and integrate #25/#26
+
+The user approved all four proposed steps: repair the five findings and add
+negative tests, audit saved evidence without Android inference, update the
+records, then squash-merge #25 and #26 in order. The
+[review record](../work/rebuild-20261215/REVIEW_FIXES.md) documents the repairs,
+fresh checks and retained #770 collection limitation. Keep original sealed
+packages intact and store the new audit in a separate private R2 prefix with
+full download/hash/restore verification. Source and necessary text remain in Git.
+
+#25 was merged at `44a5f49423a171e2c2d24e9bd5fd08a56386bfd0`; its sole parent
+and reviewed tree match were verified. Retarget #26 to main, reconcile ancestry
+without a force push, then squash only its final reviewed head and verify the
+resulting parent and tree. This authorization covers these two PRs only.
+Human audit, reviewer distribution and submission remain separate decisions.

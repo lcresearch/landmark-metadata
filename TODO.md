@@ -5,11 +5,13 @@ Start with [MEMORY](MEMORY.md) and follow [AGENTS](AGENTS.md).
 
 ## Next actions, in order
 
-- [ ] **Review the source PRs.** December work starts from the reviewed head
-  of [#25](https://github.com/lcresearch/landmark-metadata/pull/25).
-  [#26](https://github.com/lcresearch/landmark-metadata/pull/26) adds the
-  reconstruction and archive receipts. Check its base after integrating #25. Keep the
-  fixes and pending items visible when integrating. Only merge on explicit instruction.
+- [x] **Review the source PRs and repair all five findings.** The
+  [new audit](work/rebuild-20261215/REVIEW_FIXES.md) passes 265 tests and the
+  saved-byte rechecks without new inference. #25 was squash-merged at `44a5f49`
+  with its sole parent and tree verified. #26 targets main and contains the
+  repairs and updated records; the user authorized its squash integration next.
+  Its [GitHub state](https://github.com/lcresearch/landmark-metadata/pull/26)
+  is the authoritative delivery status.
 - [ ] **Author verification.** Resolve the seven [inspection items](work/rebuild-20261215/ARTIFACT_HANDOFF.md)
   against the [current ledger](work/rebuild-20261215/CLAIM_EVIDENCE.md). Pay
   particular attention to the shared-launcher correction, the publisher reference
@@ -21,6 +23,9 @@ Start with [MEMORY](MEMORY.md) and follow [AGENTS](AGENTS.md).
 - [x] Retain the [private R2 backup](work/rebuild-20261215/BACKUP.md).
   Downloaded the complete object and receipt, checked every payload and
   re-ran the saved-byte reviews. Reviewer distribution is still pending.
+- [x] Back up the [review addendum](work/rebuild-20261215/review-receipt.json)
+  under a separate private prefix, then download and verify its full SHA-256
+  and all 78 manifest entries in a fresh directory. Preserve the original packs.
 - [x] Verify the [combined archive](work/rebuild-20261215/ARCHIVE.sha256) locally
   and pin the [four files](work/rebuild-20261215/DELIVERY.sha256), including the
   source snapshot and rendered draft. Keep device files and archives outside Git.

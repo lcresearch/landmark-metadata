@@ -68,6 +68,13 @@ python3 -B "$here/associations.py" "$review/early" "$review/early.json" --e1-onl
 
 The complete focal check redirects two digest-pinned Android audit programs to the restored files and fresh output directory. It emits the exact path changes as patches, checks the original install arguments, verifies the P2 build freeze, reads P2 with the relocated models, reconstructs the P3 reference, and joins 1,000 positions per successful getter to both the resource and the raw words. P3 uses a later publisher card and an unversioned list with pinned bytes. Its display-order comparison is narrower than a stable class-ID reference. The E1-only check uses the saved position table without recomputing P3.
 
+The [review repairs](REVIEW_FIXES.md) add E1/E2 invocation/collection checks
+before those outcome readers, per-invocation P2 chronology and tar consistency,
+and numeric-score agreement with the recorded/raw float32 words. The E1-only
+association command remains a partial check; use the complete focal command
+for the command and collection chain. Reports from this later reader revision
+are recorded separately from the original sealed readback ZIP.
+
 ### Inspect the separate segmentation case
 
 Use the same checkout and shell variables. Retain the strict failure in `deep/validation/strict.json` together with the controller summary. Run the supplementary check explicitly.
@@ -101,3 +108,8 @@ For the separate reported case use [the bounded generation and runtime procedure
 Creation modes are `bundle.py E1 RUN_ROOT OUT.zip`, `bundle.py focal RUN_ROOT OUT.zip` and `bundle.py deep RUN_ROOT OUT.zip`. This reconstruction uses sibling directories `inputs`, `refs2`, `sourcecheck`, `focal` and `deep`. The selection is specific to this layout. Use a new destination outside the run and source trees. Seal the local DeepLab archive first. Its selected manifest pins all original selected members, including the omitted Gradle transport record with a signed redirect. The portable ZIP index is authoritative for the distributed subset. Check the SHA-256 of every separate download against the receipt.
 
 The smaller selections omit installed SDKs, system images, emulator state, signing keys and build caches. Final classifier APKs, generated code, device observations, input bytes, and the initial failed P2 review are retained outside Git. Re-evaluation outputs can differ in timestamps and absolute paths. Compare their observations and recorded input identities. A locally verified copy does not assure continued storage. Keep an access-controlled second copy, recheck it at the destination, and review licensing, identifying data and access settings before any reviewer deposit. No repository release includes these files.
+
+The repaired selector applies credential and installation exclusions uniformly
+to E1, focal and DeepLab selections. The previously sealed DeepLab selection
+still contains 21 build-intermediate/cache files; preserve that old package and
+its digest. Filename exclusions do not establish absence of arbitrary secrets.

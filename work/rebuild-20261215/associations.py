@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 import hashlib
 import json
+import math
 from pathlib import Path
 import struct
 import zipfile
@@ -30,9 +31,20 @@ def review_scores(raw, decoded, labels, reference):
     scores = struct.unpack('<1000f', raw)
     require(len(decoded) == len(labels) == len(reference) == 1000, 'incomplete join')
     for i, (entry, word) in enumerate(zip(decoded, struct.unpack('<1000I', raw))):
-        require(entry['list_position'] == i and entry['category_index_field'] == -1,
+        require(type(entry['list_position']) is int and entry['list_position'] == i and
+                type(entry['category_index_field']) is int and entry['category_index_field'] == -1,
                 'unexpected list/index convention')
-        require(entry['score_float_bits'] & 0xffffffff == word, 'decoded bits')
+        bits = entry['score_float_bits']
+        require(type(bits) is int and -(2**31) <= bits < 2**32 and bits & 0xffffffff == word,
+                'decoded bits')
+        value = entry['score']
+        require(type(value) in (int, float), 'invalid numeric score')
+        try:
+            require(math.isfinite(value), 'nonfinite score')
+            serialized = struct.unpack('<I', struct.pack('<f', value))[0]
+        except (OverflowError, struct.error) as exc:
+            raise ValueError('Score cannot be represented as float32') from exc
+        require(serialized == word, 'numeric score differs from float32 bits')
         require(entry['label'] == labels[i], 'getter versus resource')
     indices = sorted(range(len(scores)), key=lambda i: (-scores[i], i))[:5]
     return {
@@ -120,7 +132,7 @@ def main():
         require(table == read(args.comparison), 'recomputed position table differs')
     result = review(args.copy, ['E1'] if args.e1_only else PHASES, table)
     with args.output.open('x') as stream:
-        json.dump(result, stream, indent=2)
+        json.dump(result, stream, indent=2, allow_nan=False)
     print(result['getter'])
 
 

@@ -7,6 +7,12 @@ and [restore commands](README.md). Historical raw packages were unavailable.
 Human inspection remains pending. The [later R2 receipt](BACKUP.md) documents
 a separate full download and restore of the portable selection.
 
+The subsequent [five-finding review and repairs](REVIEW_FIXES.md) supersede the
+reader coverage counts below for the maintained code: 265 tests, 396 P2 checks
+and 135 supplementary segmentation checks passed on unchanged saved bytes.
+The original reports and incomplete #770 collection remain preserved. This later
+audit did not run Android or model inference.
+
 ## Device work
 
 The following is the command pattern for fresh acquisition. Use a new external

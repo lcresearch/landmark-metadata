@@ -12,6 +12,9 @@ Follow the [GitHub and private R2 workflow](docs/DECISIONS.md#private-evidence-s
 The [December backup receipt](work/rebuild-20261215/BACKUP.md) identifies the
 bucket, object names and verified scope. Start there when the original workspace
 is unavailable. Use a new prefix for subsequent runs.
+The separate [review addendum](work/rebuild-20261215/review-receipt.json) has also
+passed full private-R2 download and fresh extraction. Its original input packs
+remain unchanged.
 
 ## Current code layout
 
@@ -47,6 +50,19 @@ was staged and frozen under Android. Retain the failed report alongside the
 corrected coverage check. The latter uses unchanged device files.
 The reported segmentation case has separate bounds, consumer configuration
 and evidence. Do not pool the unsupported route with classifier mutations.
+
+The [five review repairs](work/rebuild-20261215/REVIEW_FIXES.md) now bind the
+per-condition command and collection records to saved outputs, check P2 invocation
+timing, verify numeric scores against float32 words, share credential exclusions,
+and require normal Task logcat success. All 265 tests and 396 P2 checks pass.
+All 2,119 restored evidence files retain their contents and modification times.
+The #770 strict reader still fails; 135 supplementary checks retain the status
+`VERIFIED_DEVICE_RECORDS_COLLECTION_INCOMPLETE`. No inference was rerun.
+
+The user authorized squash integration of #25 then #26. #25 is merged at
+`44a5f49423a171e2c2d24e9bd5fd08a56386bfd0` with verified parent and tree.
+#26 now targets main and carries these repairs. Consult its GitHub merged state
+for delivery completion; repository integration does not sign the human audit.
 
 Use the [combined archive verification steps](work/rebuild-20261215/README.md#verify-the-private-backup)
 for the December transfer. The four files include the readback ZIP frozen at
@@ -247,7 +263,7 @@ The current paper/evidence pins and human PENDING statuses remain unchanged.
 The [delivery receipt](work/support770-reconstruction-20261111/delivery-record.json)
 binds locally retained evidence; a second durable copy/reviewer access remains open.
 This run is delivered in [PR #25](https://github.com/lcresearch/landmark-metadata/pull/25),
-which remains unmerged. Its [review fixes](work/support770-reconstruction-20261111/REVIEW_FIXES.md)
+which is now squash-merged at `44a5f49`. Its [historical review fixes](work/support770-reconstruction-20261111/REVIEW_FIXES.md)
 require reached outputs, bind install/instrument/collect records to the consumer,
 and enforce the 600-second build budget. A further boot-cleanup review repair
 stops/reaps the owned emulator on startup exceptions and delays PASS until handoff.

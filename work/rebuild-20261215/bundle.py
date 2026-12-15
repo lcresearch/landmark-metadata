@@ -8,6 +8,21 @@ import zipfile
 
 REPO = Path(__file__).resolve().parents[2]
 
+EXCLUDED_DIRS = {'sdk', '__pycache__', '.venv', 'venv', '.gradle', '.android',
+                 '.ssh', '.aws', 'node_modules', 'system-images', 'toolchains'}
+EXCLUDED_SUFFIXES = {'.keystore', '.jks', '.pem', '.key', '.p12', '.pfx', '.ppk',
+                     '.keytab', '.idsig'}
+
+
+def excluded(relative):
+    """Apply the same credential and installation exclusions to every selection."""
+    parts = tuple(p.lower() for p in relative.parts)
+    name = relative.name.lower()
+    return (bool(EXCLUDED_DIRS.intersection(parts)) or
+            name in {'aligned.apk', 'unsigned.apk', '.env', 'id_rsa', 'id_dsa',
+                     'id_ecdsa', 'id_ed25519', 'credentials'} or
+            name.startswith(('.env.', 'adbkey')) or relative.suffix.lower() in EXCLUDED_SUFFIXES)
+
 
 def digest(path):
     with path.open('rb') as stream:
@@ -36,7 +51,7 @@ def selection(root, phase):
             path = base / row['path']
             if not path.resolve().is_relative_to(base) or path.resolve() != path or digest(path) != row['sha256']:
                 raise ValueError('Bad sealed entry: ' + str(path))
-            if not row['path'].startswith('gradle-download/'):
+            if not row['path'].startswith('gradle-download/') and not excluded(path.relative_to(root)):
                 yield path
         yield manifest
         return
@@ -49,9 +64,7 @@ def selection(root, phase):
                 if rel.parts[2].startswith(('p2-', 'e2-')):
                     continue
             if (path.is_symlink() or not path.is_file() or path.resolve() != path or
-                    'sdk' in rel.parts or '__pycache__' in rel.parts or
-                    path.name in {'aligned.apk', 'unsigned.apk'} or
-                    path.suffix in {'.keystore', '.idsig'}):
+                    excluded(rel)):
                 continue
             paths.add(path)
     yield from sorted(paths)
