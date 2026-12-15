@@ -180,7 +180,10 @@
     "url": "https://github.com/lcresearch/landmark-metadata/pull/26",
     "base": "main",
     "head": "research/portable-evidence-20261215",
-    "status_source": "GitHub merged state; reviewed and authorized for squash integration"
+    "merged": true,
+    "merge_method": "squash",
+    "merge_commit_sha": "170ae51fab15b2c1f78b5e6bb4472a1848c19df5",
+    "sole_parent_and_tree_verified": true
   },
   "private_backup": {
     "path": "work/rebuild-20261215/BACKUP.md",
@@ -203,5 +206,45 @@
     "merge_commit_sha": "44a5f49423a171e2c2d24e9bd5fd08a56386bfd0",
     "merge_method": "squash",
     "sole_parent_and_tree_verified": true
+  },
+  "aist_short_candidate": {
+    "status": "PENDING_AUTHOR_REVIEW",
+    "reviewed_baseline_sha256": "da2d816ba86b55d7fca139ffa56f35a1ea4d169b6707e161c39c9185fc25c03b",
+    "reviewed_baseline_pdf_sha256": "38f603ece8e30ffbc480bcb8b0daf26f028786f97531fad2ff3529ebcfbd20c9",
+    "manuscript": {
+      "path": "work/aist-review-20261215/manuscript/paper.tex",
+      "sha256": "5224c3efd02ecbd84e96828a3d507850ea0edfb3fcca915ffc0681d10208a985",
+      "bytes": 21995
+    },
+    "review": {
+      "path": "work/aist-review-20261215/README.md",
+      "sha256": "09d513c8f8b2c695db7a198aafe655b56c1f8d373b7d3457915cf75acad02a5c",
+      "bytes": 6958
+    },
+    "paired_guide": {
+      "path": "work/aist-review-20261215/EVIDENCE.md",
+      "sha256": "6e50fe43a0e86b09bef0fb412fa6908de2827d45c4a887c05eebed7ca5f093ae",
+      "bytes": 5673
+    },
+    "paired_reader": {
+      "path": "work/aist-review-20261215/compare_returns.py",
+      "sha256": "e7077b3f5213917b116e27d7ae68f380f2656f32e20ae86fbeb29440956ca2b4",
+      "bytes": 5609
+    },
+    "regression_tests": {
+      "path": "tests/test_aist_returns.py",
+      "sha256": "25a77fd5ab98978d05adffbc01e794ef513effcf63a5afa65ed1c809fa958d96",
+      "bytes": 2768
+    },
+    "comparison_commit": "df05e194d7c3ae95ab29dbbf693325c6db68c77f",
+    "paired_json_sha256": "fdfec03f33ab34a84aab785c4906f2e1198e37fe2dec5dc6dace6207fb742063",
+    "new_android_or_model_inference": false,
+    "post_hoc_saved_return_comparison": true,
+    "pdf_name": "aist-short-candidate-20261215.pdf",
+    "pdf_sha256": "07b6fc9b2d899c6e9d102459acfda9cc2dbd524b54717afd3e9687503d6ab55b",
+    "pdf_pages": 4,
+    "author_block": "placeholder",
+    "human_verification": "PENDING",
+    "reviewer_access": "PENDING"
   }
 }

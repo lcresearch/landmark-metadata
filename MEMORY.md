@@ -6,6 +6,18 @@ Use the [repository map](docs/REPOSITORY_CLEANUP.md) to distinguish maintained
 code from preserved snapshots. This file summarizes current state; dated detail
 belongs in its work record and Git history.
 
+## AIST short-paper candidate
+
+The [simulated reviews](work/aist-review-20261215/README.md) cover the December
+baseline. The [candidate](work/aist-review-20261215/manuscript/paper.tex) adds
+a [post hoc comparison](work/aist-review-20261215/EVIDENCE.md) using the same
+eight successful P2 pairs. Iteration order gives 999 or 1,000 label differences
+even on the original. After alignment the two APIs agree on all score words
+and labels. Rotation differs from the external list at 999 positions per API.
+The archived PDF remains the baseline. Use the separate candidate pins in
+[the index](docs/CURRENT_MANUSCRIPT.json) for review. Prioritize H4 and H5.
+All seven human decisions and reviewer delivery remain open.
+
 ## Evidence storage
 
 Follow the [GitHub and private R2 workflow](docs/DECISIONS.md#private-evidence-storage).
@@ -61,8 +73,8 @@ The #770 strict reader still fails; 135 supplementary checks retain the status
 
 The user authorized squash integration of #25 then #26. #25 is merged at
 `44a5f49423a171e2c2d24e9bd5fd08a56386bfd0` with verified parent and tree.
-#26 now targets main and carries these repairs. Consult its GitHub merged state
-for delivery completion; repository integration does not sign the human audit.
+[#26](https://github.com/lcresearch/landmark-metadata/pull/26) was squash-merged at
+`170ae51fab15b2c1f78b5e6bb4472a1848c19df5` with verified parent and tree.
 
 Use the [combined archive verification steps](work/rebuild-20261215/README.md#verify-the-private-backup)
 for the December transfer. The four files include the readback ZIP frozen at

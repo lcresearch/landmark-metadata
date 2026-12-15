@@ -1,0 +1,92 @@
+# AIST 2027 short paper review and revision
+
+15 December 2026. [Revised candidate](manuscript/paper.tex) · [Table I evidence and instructions](EVIDENCE.md) · [Reviewed source](../rebuild-20261215/manuscript/paper.tex) · [Unsigned handoff](../rebuild-20261215/ARTIFACT_HANDOFF.md)
+
+**Editorial recommendation.** Continue with a short testing paper. The most
+useful result for a reviewer is the choice of comparison. Even on the original
+asset, comparing categories in the order two APIs return them can suggest a
+disagreement. Once the keys are aligned, the APIs can still agree on the same
+changed labels. A team approving a vocabulary change needs an authority outside
+the two returns. The existing Support label-count check is prior work.
+
+## What was reviewed
+
+Three separate sessions of the same AI model reviewed the same four-page PDF,
+without the project conversation or each other's reviews. Each received the
+[workshop criteria](https://conf.researchr.org/home/icst-2027/aist-2027) and a
+different emphasis. The call lists relevance, originality and potential for
+discussion. The vote labels below are an informal simulation. They carry no
+acceptance probability, independent human verification or venue endorsement.
+The sessions judged the paper as presented. They did not inspect the private
+archive or score this revision.
+
+The reviewed PDF is `paper-20261215.pdf` from the [previous delivery](../rebuild-20261215/DELIVERY.sha256),
+SHA-256 `38f603ece8e30ffbc480bcb8b0daf26f028786f97531fad2ff3529ebcfbd20c9`.
+The source digest is `da2d816ba86b55d7fca139ffa56f35a1ea4d169b6707e161c39c9185fc25c03b`.
+Page references in the review table refer to that version.
+
+| Emphasis and informal vote | What the reviewer found convincing | Main objection and requested change |
+|---|---|---|
+| Originality and relevance · weak accept | pp. 1–2. The real getter and nested Task cause make the stage contrast concrete. Unset indices and duplicate names matter to testers. | p. 3, Table II. The count rule is known and a top-one label check catches this rotation. Distinguish count checks from public access. Consider a swap outside the observed top five and improve evidence access. |
+| Validity · weak accept | pp. 1–2. Controls, reversal and preserved code support a bounded counterexample with two inputs. | p. 2, III-B–C. Specify the exact join and coverage requirements, including truncated outputs. Separate the observed top-one result from the logical benefit of inspecting all positions. Make the reference and claim map inspectable. |
+| Discussion potential · weak reject | pp. 2–3. Both APIs can agree at every index even though both disagree with the supplied order. This has direct implications for differential tests. | pp. 1–3. The central result was buried, the source of the reference needed qualification, and the unsupported segmentation case took too much space. Lead with the shared change, fix the broken call sequence and show a decision a release team faces. |
+
+## Response in the candidate
+
+| Concern | Response and remaining limit |
+|---|---|
+| Contribution beyond known checks | Abstract and §§I, IV lead with two ways an API comparison can mislead. Table I uses the same eight successful pairs for three comparisons. The post hoc readback uses existing P2 lists and the P3 reference. It adds no models or executions. |
+| Which operation fails | §§II–III give the generated call sequence and separate Task call, outer error and nested diagnosis. Table II separates resource length from getter access. The interpreter integrations still differ. |
+| Association and coverage | §§IV, VI spell out wrapper position, Task index, complete key sets, repeated names and background offset. They also explain how to report partial coverage. A hypothetical swap outside the top five remains unexecuted. We make no claim of superior detection for the observed rotation. |
+| Evidence access | The [guide](EVIDENCE.md) links a public source for the reference arithmetic and an offline reader for the saved returns. Public arithmetic cannot validate private device observations. Redistribution and reviewer access remain open. |
+| Space and scope | §V retains #770 as a separate decoder-axis example, including the failed strict collection check. §VII treats preflight as a possible earlier check. It makes no new E5 effectiveness claim. The December reconstruction excluded Hand and external screening. Their historical results stay outside this candidate. |
+
+The main remaining rejection risk is significance. A skeptical reader may
+still find both edits predictable. The paper asks who should approve a replacement
+mapping when two consumers agree and the package legitimately changes. It makes
+no claim about the frequency of that situation in deployment.
+
+## Author decisions before submission
+
+1. **H4.** Follow the catalog parent and artifact comparison in
+   [C8](../rebuild-20261215/CLAIM_EVIDENCE.md). Check the external file,
+   background instruction and date limitation. If the bridge is insufficient,
+   limit the abstract, Table I and conclusion to baseline-relative changes.
+2. **H5.** Use [the eight pairs](EVIDENCE.md) and inspect the
+   [wrapper](../../experiment/p2/ContractInstrumentation.java) and
+   [Task collector](../../experiment/p2/TaskInstrumentation.java). Verify the
+   raw comparison covers the wrapper alone, and trace the two deletion failures.
+3. **H1–H3 and H6.** Check execution identity, preservation, controls and
+   reversals. Inspect #770's fallback record and the retained collection failure
+   before deciding whether to keep that example.
+4. **H7.** Decide access rights, citations, author details, AI disclosure and
+   [venue logistics](../rebuild-20261215/venue.md). Recheck the deadline time
+   zone and physical attendance. Repeat the build with the final author block.
+
+All seven checks remain unsigned. Record the exact source digest under review
+in the [author form](../rebuild-20261215/ARTIFACT_HANDOFF.md). The original
+private archive contains the earlier PDF. Its receipt cannot attest to the new
+candidate.
+
+## Rebuild the candidate
+
+Use IEEEtran in conference mode. Run from the repository root with the class
+on the TeX search path. Keep build products outside the checkout.
+
+```sh
+set -eu
+out="$(mktemp -d)"
+for pass in 1 2
+do
+    pdflatex -interaction=nonstopmode -halt-on-error -file-line-error \
+        -output-directory="$out" work/aist-review-20261215/manuscript/paper.tex > "$out/pass$pass.txt"
+done
+pdfinfo "$out/paper.pdf"
+```
+
+The checked render uses pdfTeX 1.40.26 and IEEEtran.cls SHA-256
+`da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7`.
+It has four pages including references, with a placeholder author block.
+The second pass produced no undefined references or overfull boxes.
+The [index](../../docs/CURRENT_MANUSCRIPT.json) records this render and its source
+under `aist_short_candidate`. PDF time metadata can vary across builds.

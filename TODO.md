@@ -8,14 +8,17 @@ Start with [MEMORY](MEMORY.md) and follow [AGENTS](AGENTS.md).
 - [x] **Review the source PRs and repair all five findings.** The
   [new audit](work/rebuild-20261215/REVIEW_FIXES.md) passes 265 tests and the
   saved-byte rechecks without new inference. #25 was squash-merged at `44a5f49`
-  with its sole parent and tree verified. #26 targets main and contains the
-  repairs and updated records; the user authorized its squash integration next.
-  Its [GitHub state](https://github.com/lcresearch/landmark-metadata/pull/26)
-  is the authoritative delivery status.
+  and [#26](https://github.com/lcresearch/landmark-metadata/pull/26) at
+  `170ae51`. Both sole parents and reviewed trees were verified.
+- [x] **Simulate three AIST short-paper reviews and revise once.** Read the
+  [review and responses](work/aist-review-20261215/README.md), [new candidate](work/aist-review-20261215/manuscript/paper.tex)
+  and [paired readback](work/aist-review-20261215/EVIDENCE.md). The three AI
+  sessions reviewed the baseline PDF. No new inference or human sign-off.
 - [ ] **Author verification.** Resolve the seven [inspection items](work/rebuild-20261215/ARTIFACT_HANDOFF.md)
-  against the [current ledger](work/rebuild-20261215/CLAIM_EVIDENCE.md). Pay
-  particular attention to the shared-launcher correction, the publisher reference
-  and the separate #770 configuration. Record evidence, date and scope.
+  against the [current ledger](work/rebuild-20261215/CLAIM_EVIDENCE.md).
+  Start with H4 on the reference chain and H5 on the new Table I join and
+  deletion stages. Check the shared launcher and separate #770 configuration.
+  Record the actual manuscript digest, evidence, date and scope.
 - [ ] **Finalize the submission package.** Confirm the [working venue](work/rebuild-20261215/venue.md),
   attendance, registration, deadline time zone, disclosure, author block, citations
   and page count. Remove or independently substantiate historical E5 claims.
