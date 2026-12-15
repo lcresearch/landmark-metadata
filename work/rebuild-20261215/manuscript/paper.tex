@@ -1,0 +1,169 @@
+% Working short paper. Supply verified authors and affiliations before submission.
+\documentclass[10pt,conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\code}[1]{\texttt{#1}}
+\hypersetup{pdftitle={What Does a Passing Inference Test Guarantee? Testing Label Resources in Generated Android Interfaces}}
+\title{What Does a Passing Inference Test Guarantee?\\Testing Label Resources in Generated Android Interfaces}
+\author{\IEEEauthorblockN{Author information pending}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A passing inference test leaves two practical questions open. Can the application retrieve categories, and do their names follow the specified order? We test these properties separately on an Android classifier. With graph, weights, generated code and raw outputs held fixed, deleting one associated label causes the generated getter to throw after inference. A cyclic permutation returns all 1,000 scores with identical bits, yet 999 displayed strings disagree with an artifact-linked publisher reference. Reversals restore the lists. On the same virtual device, Task ImageClassifier rejects deletion at construction. A separate segmentation case illustrates why the selected decoder axis matters. We use these observations to specify what to assert when accepting a package for a given consumer.
+\end{abstract}
+
+\section{The Acceptance Decision}
+A mobile application displays a list of names and scores. Its release test loads a replacement classifier and compares every output score against the approved version. If the test passes, can the application still retrieve the list? Will each position display the name specified by the publisher?
+
+These questions involve different parts of a model package. A TensorFlow Lite graph specifies ordered outputs. Embedded metadata describes them and can refer to labels stored in an appended archive~\cite{schema}. A generator can use those descriptions to expose a Java method~\cite{codegen-doc}. The method may read the associated resource at run time, so even equal generated code leaves the displayed mapping open.
+
+We study two questions. \textbf{RQ1} asks which checks distinguish an inaccessible result from a successful but changed label association while computation stays fixed. \textbf{RQ2} asks at which public operation a specific consumer exposes an incompatible association. We connect each observation to a concrete acceptance assertion. The distinction matters when selecting an integration test for a new package, including a legitimate update for which a prior digest is no longer the expected value.
+
+\section{Contracts and Controls}
+We record three judgments separately. \emph{Structural acceptance} ($S$) names the operation that accepted a package, here metadata population. \emph{Reference agreement} ($I$) compares the ordered association with an external specification tied to the artifact. \emph{Decoder compatibility} ($D$) concerns the preconditions of the actual output path and library version. A missing reference leaves $I$ undecided even if the decoder succeeds. We use \emph{preservation} ($P$) separately to test whether an intervention held the intended factors fixed.
+
+\paragraph{Unit and interventions}
+We use one float32 EfficientNet Lite0 version-1 classifier~\cite{efficientnet} with input \code{[1,224,224,3]} and output \code{[1,1000]}. The unit is a model condition and consumer configuration. Replays and inputs are repeated observations. The description control changes the case of a single letter in embedded metadata. E1 deletes the final label. E2 rotates the list left one position, preserving its filename and multiset. Each intervention has a reversal. The two reversals restore the label payload and share one package identity, yielding five distinct byte conditions including the original. Repacking can change ZIP bytes even after restoration.
+
+\paragraph{Executable path}
+Support 0.4.4 generates Java for a small instrumented application. We compile the emitted source unchanged with JDK 17 targeting Java 8 and TFLite 2.13.0. Each test invokes
+\begin{quote}\small\ttfamily\raggedright
+ContractModel.newInstance(...)\\
+\(\rightarrow\) process(TensorImage)\\
+\(\rightarrow\) Outputs.getProbabilityAsCategoryList()
+\end{quote}
+Construction reads the labels. After \code{process}, the harness copies output zero through a duplicate byte buffer and then calls the public getter. We retain raw float32 words and the ordered categories or exception stack. An API-30 x86\_64 software Android virtual device (AVD) runs the classifier configurations with one CPU inference thread. The two UINT8 RGB images use constant 127 or byte $(37j+17)\bmod256$ at zero-based offset $j$, followed by the default generated preprocessing. Neither requires an image-level class judgment.
+
+\paragraph{Preservation checks}
+For each condition we compare the working model with the asset extracted from the APK and the resource read through Android's AssetManager. We remove the embedded metadata entry and clear its buffer before comparing reserialized graph digests. We also compare every other buffer, the original bytes preceding the ZIP for label edits, the metadata itself, and the uncompressed labels. Finally we check the emitted Java, all class files, DEX and native payloads separately. Whole-APK equality would conflate code with the intentionally changed asset.
+
+\section{What the Tests Observe}
+\subsection{A missing label reaches the public getter}
+Across E1 and E2, eight builds share one canonical graph, all 165 other buffers and identical code payloads. Only the description control changes embedded metadata. All conditions pass the tested \code{MetadataPopulator.populate()} operation, generation, build, loading and \code{process}. Every raw output equals the original 4,000 bytes for its input. Table~\ref{tab:core} reports what happens next.
+
+In E1, removing the final label leaves 999 names for 1,000 positions. The generated getter throws \code{IllegalArgumentException} with the message “Label number 999 mismatch the shape on axis 1”. The stack passes through the generated method in all four deletion observations across the two inputs and two phases. The harness catches the exception. Original, description control and restoration each return all categories. These controls localize the change in access to the label edit under the tested conditions.
+
+\begin{table}[t]
+\caption{Actual classifier getter on both inputs. Repeated conditions share one graph. Strings are compared by output position with the original.}
+\label{tab:core}
+\centering\small
+\begin{tabular}{@{}l@{\hspace{0.8em}}r@{\hspace{0.8em}}l@{\hspace{0.8em}}l@{}}
+\toprule
+Condition & Labels & Getter & Display strings\\
+\midrule
+Original & 1,000 & returns & baseline\\
+Description & 1,000 & returns & same\\
+Deletion & 999 & throws & not returned\\
+Permutation & 1,000 & returns & 999 changed\\
+Restoration & 1,000 & returns & restored\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{A successful call can return a different association}
+In E2 a one-position shift retains all 1,000 names with their multiplicities. The getter returns 1,000 entries whose score bits agree with the raw tensor at every position. Its Category index field is unset ($-1$), so we use list positions. The top-five positions stay fixed. On the patterned input, position 904 remains first with score 0.23542051, but its label changes from “window screen” to “window shade”. Exactly 999 strings change because two adjacent positions both display “maillot”. Inverse rotation restores the lists.
+
+Across E1 and E2, 16 phase--condition records yield 32 input observations, including 28 successful lists. Replays on the same APKs check repeatability. A comparison with the original establishes a change. Assessing agreement requires a separate specification.
+
+\paragraph{Publisher reference}
+We compare the publisher model with a TFHub Lite0 fp32/2 artifact. The ordered graph, all 165 non-metadata buffers and label payload match. The pinned Lite card names classification/1 as its parent~\cite{tfhub-lite-card}. That card specifies an external label list and removal of the background entry~\cite{tfhub-parent-card,imagenet-display}. This fixes output $i$ to file line $i+2$ using zero-based positions and one-based lines. We compare all 1,000 positions, including duplicates.
+
+The original and restoration agree at every position. The rotation agrees at one. The six pinned inputs to this comparison establish a qualified display-order reference. We pin a later catalog snapshot and the retrieved bytes of the unversioned external label URL. We abstain on stable class identifiers and training lineage. The reference supplies no image-level truth.
+
+\subsection{The same deletion surfaces at different calls}
+We install separate generated-wrapper and Task Vision/Base 0.4.4 APKs for each of the five conditions on the same AVD. Each pair embeds byte-identical models. The wrapper again exposes deletion at its getter. Task ImageClassifier rejects it in \code{createFromFileAndOptions}, before \code{classify}. The outer \code{IllegalStateException} mentions a native address. Its nested \code{IllegalArgumentException} identifies the mismatch between 1,000 classes and 999 labels. Retaining the cause chain distinguishes a resource diagnosis from the outer initialization error.
+
+The ten configurations reach 18 input observations with 16 returned lists. On all eight shared successful condition--input pairs, matching Task indices to wrapper positions yields identical labels and score bits. We observe ten wrapper raw tensors. Task combines inference and decoding behind \code{classify}, so we compare its returned scores only.
+
+The source explains where each check occurs. Task calls \code{CheckAndSetOutputs} during initialization and compares class count with label-map size~\cite{task-classifier}. The wrapper loads labels earlier but constructs \code{TensorLabel} inside the getter. The list constructor selects the first axis larger than one and checks its length. Conversion to a category list also requires this axis to be final~\cite{tensorlabel}. Device, OS and ABI are fixed. Native integrations differ and Task's embedded interpreter version is unknown. The comparison concerns the two complete configurations.
+
+\begin{table*}[t]
+\caption{Classifier acceptance decisions. Each row identifies the observable needed by a test. The last row is an implication of changed package bytes.}
+\label{tab:scope}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{0.25\textwidth}Xll@{}}
+\toprule
+Requirement & Assertion & Deleted label & Rotated list\\
+\midrule
+Structural acceptance ($S$) & Populate the embedded metadata & Returns & Returns\\
+Numerical regression & Compare raw output zero for each input & Identical & Identical\\
+Category access ($D$) & Call the actual generated getter after process & Throws & Returns\\
+Task initialization & Construct the configured classifier and retain causes & Rejects & Returns\\
+Display agreement ($I$) & Compare ordered names with the linked reference & Unassessed & 999 disagreements\\
+Approved package identity & Check a trusted digest covering associated files & Would differ & Would differ\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Boundary Case from a Published Report}
+Support issue \#770 reported a segmentation getter exception in 2022. A project member explained that this Android Studio generation route was unsupported and recommended Task Library~\cite{support770,support770reply}. We use this report to ask whether counting labels against the final dimension suffices to predict category access. The reporter's precise input, artifact digest and versions are unknown.
+
+We take the linked DeepLabv3 model unchanged. Its output is \code{[1,257,257,21]} with 21 labels. We invoke Android Gradle Plugin 7.4.2 ML Model Binding through Gradle 7.5.1 once, then compile its emitted Java unchanged in our explicit APK harness. This generator differs from the classifier's standalone generator. Both paths use the same Support decoder version. The segmentation getter passes the postprocessed output and label list into \code{TensorLabel}.
+
+We run each consumer once on a fresh API-30 AVD with the same $257\times257$ constant-gray image. The wrapper completes \code{process}. We read its filled output by reflection and retain 5,548,116 bytes. The actual generated getter throws “Label number 21 mismatch the shape on axis 1”. Task ImageSegmenter 0.4.4 returns one 66,049-byte category mask and 21 names. The two endpoints expose different kinds of data.
+
+\paragraph{Collection exception}
+The wrapper instrumentation completed, but subsequent \code{logcat} retrieval timed out. The controller marked collection failed and its scientific field unreached. A fallback transfer recovered the completed device record, raw buffer and stack. We checked the transfer bytes, command sequence, artifact and input hashes separately. We retain the failed collection status and report the device result with that qualification. No inference was repeated.
+
+The final dimension equals the label count. The selected constructor instead tests axis 1, whose size is 257. It can reject the call before conversion to categories even with all 21 class labels present. A segmentation mask and a flat list have different contracts. This reconstruction examines an unsupported pairing and cannot establish a defect in a supported deployment or a version effect.
+
+\section{Implications for Integration Tests}
+Table~\ref{tab:scope} gives a practical test selection rule. For a release that displays categories, exercise the same construction and output-access operations as the application. Record the first failed public call and its nested cause. A wrapper test ending at inference would accept both interventions. Adding the getter distinguishes deletion. A test checking only success, count and scores still accepts the permutation. If names matter, assert their ordered association against a specification independent of the edited resource. Checking only the highest-scoring name leaves all other positions untested.
+
+A trusted digest covering the complete approved package detects either label edit. It would also flag the harmless description control in this case. When deciding whether to approve new bytes, the consumer test and reference comparison answer which required behavior survives. They complement ordinary integrity checks. We measure neither cost savings nor the frequency with which developers omit these assertions.
+
+\section{Related Work and Scope}
+MLGuard studies wrapper contracts~\cite{mlguard}. DocTer and ACETest derive constraints from documentation and validation code~\cite{docter,acetest}. DARA examines consistency of model naming information~\cite{dara}. DeepMutation studies label errors in training examples~\cite{deepmutation}. Our intervention targets the deployed resource after training. Numerical differential tests such as NNSmith~\cite{nnsmith} motivate checking computational agreement. Here that agreement is a control, allowing us to isolate what a caller observes beyond the tensor.
+
+The count rule already exists in Support. The contribution is paired execution evidence for choosing an assertion and locating its enforcement. A preflight diagnostic can compare the selected axis size with the effective label count when the generated path and resource are known. It has no basis to approve class order from shape alone. We treat our earlier preflight tool as auxiliary support and make no claim of improved detection.
+
+\paragraph{Evidence limits}
+We knew the previous outcomes before executing this December 2026 reconstruction. Earlier October and November raw packages were unavailable. The accompanying claim map identifies new records separately from historical summaries. Three readiness probes fell short before the fourth passed on the same boot. The initial P2 reader expected a separate launcher. We retained its failed coverage check and verified the actual shared launcher against its pre-execution freeze and invocation, using the same device records. The reference calculation covers the six pinned inputs only. The classifier edits are injected. The results characterize specific configurations and synthetic inputs, with no estimate of prevalence, prediction accuracy or user impact. AI assisted programming, analysis and writing. Human author verification and durable evidence access are pending.
+
+\section{Conclusion}
+A test can preserve every output score and still miss a failed method call or a changed name at a fixed score position. Exercise the selected consumer through the operation the application needs. For displayed labels, check the ordered association separately.
+
+\IEEEtriggeratref{11}
+\begin{thebibliography}{16}\small\raggedright
+\bibitem{schema} TensorFlow Lite Support. \emph{Metadata schema}, v0.4.4. \url{https://github.com/tensorflow/tflite-support/blob/v0.4.4/tensorflow_lite_support/metadata/metadata_schema.fbs}.
+\bibitem{codegen-doc} Google AI Edge. \emph{Generate model interfaces with metadata}. \url{https://developers.google.com/edge/litert/android/metadata/codegen}.
+\bibitem{tensorlabel} TensorFlow Lite Support. \emph{TensorLabel.java}, v0.4.4. Selected source/binary identities are recorded in the evidence map. \url{https://github.com/tensorflow/tflite-support/blob/v0.4.4/tensorflow_lite_support/java/src/java/org/tensorflow/lite/support/label/TensorLabel.java}.
+\bibitem{efficientnet} MediaPipe Models. \emph{EfficientNet Lite0, float32, version 1}. \url{https://storage.googleapis.com/mediapipe-models/image_classifier/efficientnet_lite0/float32/1/efficientnet_lite0.tflite}.
+\bibitem{tfhub-lite-card} TensorFlow Hub. \emph{EfficientNet Lite0 fp32/2 model card}. Catalog commit \code{81fdea8ffa53b5acbd66a012d17fb8f9602c714b}. \url{https://github.com/tensorflow/tfhub.dev/blob/81fdea8ffa53b5acbd66a012d17fb8f9602c714b/assets/docs/tensorflow/models/efficientnet/lite0/fp32/lite/2.md}.
+\bibitem{tfhub-parent-card} TensorFlow Hub. \emph{EfficientNet Lite0 classification/1 model card}. The same catalog commit specifies output order and the background rule. \url{https://github.com/tensorflow/tfhub.dev/blob/81fdea8ffa53b5acbd66a012d17fb8f9602c714b/assets/docs/tensorflow/models/efficientnet/lite0/classification/1.md}.
+\bibitem{imagenet-display} TensorFlow. \emph{ImageNetLabels.txt}. Retrieved reference snapshot, SHA-256 prefix \code{536feacc519d}. The claim map gives the full digest. \url{https://storage.googleapis.com/download.tensorflow.org/data/ImageNetLabels.txt}.
+\bibitem{task-classifier} TensorFlow Lite Support. \emph{ImageClassifier Java/JNI/C++ implementation}, v0.4.4, commit \code{133228616ca14e1b64c03f6a0ea8610f41a60783}. The evidence map records selected source/dependency identities. \url{https://github.com/tensorflow/tflite-support/blob/133228616ca14e1b64c03f6a0ea8610f41a60783/tensorflow_lite_support/cc/task/vision/image_classifier.cc}.
+\bibitem{mlguard} Sheng Wong et al. MLGuard: Defend Your Machine Learning Model! In \emph{Proceedings of the 1st International Workshop on Dependability and Trustworthiness of Safety-Critical Systems with Machine Learned Components (SE4SafeML)}, 2023. \href{https://doi.org/10.1145/3617574.3617859}{doi:10.1145/3617574.3617859}.
+
+\bibitem{docter} Danning Xie et al. DocTer: Documentation-Guided Fuzzing for Testing Deep Learning API Functions. In \emph{Proceedings of the 31st ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA)}, 2022. \href{https://doi.org/10.1145/3533767.3534220}{doi:10.1145/3533767.3534220}.
+
+\bibitem{acetest} Jingyi Shi et al. ACETest: Automated Constraint Extraction for Testing Deep Learning Operators. In \emph{Proceedings of the 32nd ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA)}, 2023. \href{https://doi.org/10.1145/3597926.3598088}{doi:10.1145/3597926.3598088}.
+
+\bibitem{dara} W. Jiang et al. ``I see models being a whole other thing'': an empirical study of pre-trained model naming conventions and a tool for enhancing naming consistency. \emph{Empirical Software Engineering}, 30:155, 2025. \href{https://doi.org/10.1007/s10664-025-10711-4}{doi:10.1007/s10664-025-10711-4}.
+\bibitem{deepmutation} Lei Ma et al.
+DeepMutation: Mutation Testing of Deep Learning Systems.
+\href{https://arxiv.org/abs/1805.05206v2}{arXiv:1805.05206v2}, 2018.
+
+\bibitem{nnsmith} Jiawei Liu et al.
+NNSmith: Generating Diverse and Valid Test Cases for Deep Learning Compilers.
+In \emph{Proceedings of the 28th ACM International Conference on Architectural
+Support for Programming Languages and Operating Systems (ASPLOS)}, Volume 2,
+2023.
+\href{https://doi.org/10.1145/3575693.3575707}{doi:10.1145/3575693.3575707}.
+Earlier review used \href{https://arxiv.org/abs/2207.13066v2}{arXiv:2207.13066v2}.
+
+\bibitem{support770} TensorFlow Lite Support issue \#770.
+Semantic Segementation Example ``Label number 21 mismatch'' exception.
+Opened March 28, 2022.
+\url{https://github.com/tensorflow/tflite-support/issues/770}.
+
+\bibitem{support770reply} lu-wang-g.
+Reply to TensorFlow Lite Support issue \#770, April 25, 2022.
+Project member reply.
+\url{https://github.com/tensorflow/tflite-support/issues/770#issuecomment-1108777779}.
+\end{thebibliography}
+\end{document}

@@ -371,3 +371,57 @@ the successful device alive for its separately authorized consumer controller.
 Validate with mocked processes and fresh saved-byte readback; preserve the sealed
 run, archive, delivery receipt and original executed sources. No real emulator,
 build, inference, manuscript expansion or merge is authorized by this repair.
+
+## 2026-12-15 UTC — Rebuild after loss of the original machine
+
+Use the December [receipts](../work/rebuild-20261215/evidence-index.json) for
+the current claims. Earlier external paths and checksums identify unavailable
+history. The app and model interventions ran from the reviewed #25 tree.
+The maintained P2 reader now verifies a shared launcher through its pre-run
+source freeze and actual stage commands. Keep the standalone requirement
+for old layouts. Preserve both the original coverage failure and recheck.
+The separate segmentation reconstruction informs the decoder-axis question.
+It does not increase the classifier denominator. Keep backup, reviewer
+access, author verification and submission as separate decisions.
+
+## Private evidence storage
+
+Adopted 15 December 2026 UTC after loss of access to the original machine.
+The November checksums could identify files but could not restore their contents.
+Use the following division for subsequent research runs.
+
+| Location | What to retain |
+|---|---|
+| GitHub, through a pull request | Source, protocols, manuscript text, SHA-256 manifests, recovery commands and a dated verification receipt |
+| Cloudflare R2 Standard, private bucket `landmark-metadata-evidence` | Selected evidence packages and their checksum files under a new dated prefix for each run |
+
+Keep older objects intact. If several runs share a date, add a unique run
+identifier. Keep keys, signed links, installed SDKs and emulator images out of
+the portable selection. Keep public access disabled.
+
+For each authorized backup, record the source revision, object keys, sizes,
+digests and exclusions. Download the complete objects, verify them against
+the committed manifests, restore into a fresh directory and compare the
+saved observations. Record any differences and unresolved failures. Update
+the project checklist with the actual outcome. A private backup does not
+authorize reviewer distribution or establish human verification.
+
+The [first verified receipt](../work/rebuild-20261215/BACKUP.md) covers the
+December reconstruction. Its [restore commands](../work/rebuild-20261215/README.md#verify-the-private-backup)
+apply to that selection. The missing historical packages remain unavailable.
+
+## 2026-12-15 UTC — Repair the five readback findings and integrate #25/#26
+
+The user approved all four proposed steps: repair the five findings and add
+negative tests, audit saved evidence without Android inference, update the
+records, then squash-merge #25 and #26 in order. The
+[review record](../work/rebuild-20261215/REVIEW_FIXES.md) documents the repairs,
+fresh checks and retained #770 collection limitation. Keep original sealed
+packages intact and store the new audit in a separate private R2 prefix with
+full download/hash/restore verification. Source and necessary text remain in Git.
+
+#25 was merged at `44a5f49423a171e2c2d24e9bd5fd08a56386bfd0`; its sole parent
+and reviewed tree match were verified. Retarget #26 to main, reconcile ancestry
+without a force push, then squash only its final reviewed head and verify the
+resulting parent and tree. This authorization covers these two PRs only.
+Human audit, reviewer distribution and submission remain separate decisions.

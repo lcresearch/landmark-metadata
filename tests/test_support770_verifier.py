@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import tarfile
 import tempfile
+import shutil
 import unittest
 import zipfile
 
@@ -87,6 +88,7 @@ class VerifierTest(unittest.TestCase):
             commands = {
                 'install': [*prefix, 'install', str(apk)],
                 'instrumentation': [*prefix, 'shell', 'am', 'instrument', '-w', package + '/' + class_name],
+                'logcat': [*prefix, 'logcat', '-d', '-v', 'threadtime', 'tflite:I', 'AndroidRuntime:E', '*:S'],
                 'collect': [*prefix, 'exec-out', 'run-as', package, 'tar', '-C', 'files/evidence', '-cf', '-', '.'],
             }
             for i, (stage, command) in enumerate(commands.items()):
@@ -127,6 +129,73 @@ class VerifierTest(unittest.TestCase):
         report = MODULE.verify(self.root)
         self.assertEqual(report['status'], 'PASS')
         self.assertEqual([o['scientific_status'] for o in report['outcomes']], ['FAIL', 'PASS'])
+
+    def fallback(self):
+        folder = self.root / 'executions/wrapper'
+        (folder / 'device').rename(folder / 'partial-device')
+        (folder / 'collect').rename(folder / 'collect-incomplete')
+        prefix = [str(self.root / 'sdk/platform-tools/adb'), '-s', 'emulator-5556']
+        stage = dict(cwd=str(self.root), started_utc='2026-11-11T00:02:02+00:00',
+                     finished_utc='2026-11-11T00:02:03+00:00')
+        self.write('executions/wrapper/instrumentation/stdout', b'INSTRUMENTATION_CODE: -1\n')
+        self.save('executions/wrapper/logcat/command.json', dict(stage, command=[
+            *prefix, 'logcat', '-d', '-v', 'threadtime', 'tflite:I', 'AndroidRuntime:E', '*:S'],
+            status='FAIL', timeout=True, timeout_seconds=90, exit_code=-9))
+        stage.update(started_utc='2026-11-11T00:02:04+00:00', finished_utc='2026-11-11T00:02:05+00:00')
+        self.save('executions/wrapper/stop-incomplete/command.json', dict(stage, command=[
+            *prefix, 'shell', 'am', 'force-stop', 'org.example.support770.wrapper'], status='PASS', exit_code=0))
+        row = self.results[0]
+        row.update(partial_observed=row.pop('observed'), collection_status='FAIL',
+                   scientific_status='NOT_REACHED', incomplete_package_stopped=True,
+                   error="RuntimeError('logcat transport failed; retained without inference retry')")
+        self.save('runtime-results.json', self.results)
+        return folder
+
+    def test_log_timeout_requires_explicit_review_and_keeps_transport_failure(self):
+        self.fallback()
+        with self.assertRaisesRegex(ValueError, 'Incomplete collection'):
+            MODULE.verify(self.root)
+        report = MODULE.verify(self.root, review_logcat_recovery=True)
+        self.assertEqual(report['status'], 'VERIFIED_DEVICE_RECORDS_COLLECTION_INCOMPLETE')
+        self.assertEqual(report['logcat_recovery'], ['wrapper'])
+        self.assertEqual(report['outcomes'][0]['controller_scientific_status'], 'NOT_REACHED')
+        self.assertEqual(report['outcomes'][0]['scientific_status'], 'FAIL')
+
+    def test_normal_task_collection_cannot_hide_failed_or_wrong_logcat(self):
+        self.fallback()
+        path = self.root / 'executions/task/logcat/command.json'
+        original = json.loads(path.read_text())
+        for changes in ({'status': 'FAIL', 'exit_code': 9}, {'timeout': True},
+                        {'command': ['/bin/true']}, {'started_utc': '2026-11-10T00:00:00+00:00'}):
+            with self.subTest(changes=changes):
+                path.write_text(json.dumps({**original, **changes}))
+                self.assertEqual(MODULE.verify(self.root, review_logcat_recovery=True)['status'], 'FAIL')
+        path.unlink()
+        with self.assertRaises(FileNotFoundError):
+            MODULE.verify(self.root, review_logcat_recovery=True)
+
+    def test_recovery_cannot_hide_instrumentation_timeout_or_mismatched_collection(self):
+        folder = self.fallback()
+        for stage, changes in [('instrumentation', {'timeout': True}), ('logcat', {'timeout': False}),
+                               ('stop-incomplete', {'status': 'FAIL'}), ('collect-incomplete', {'exit_code': 1})]:
+            with self.subTest(stage=stage):
+                path = folder / stage / 'command.json'
+                before = path.read_bytes()
+                path.write_text(json.dumps({**json.loads(before), **changes}))
+                self.assertEqual(MODULE.verify(self.root, review_logcat_recovery=True)['status'], 'FAIL')
+                path.write_bytes(before)
+        (folder / 'partial-device/raw_output.bin').write_bytes(b'bad bytes')
+        self.assertEqual(MODULE.verify(self.root, review_logcat_recovery=True)['status'], 'FAIL')
+
+    def test_relocated_copy_keeps_commands_and_reads_only_local_dependencies(self):
+        with tempfile.TemporaryDirectory() as folder:
+            copy_root = Path(folder) / 'moved'
+            shutil.copytree(self.root, copy_root)
+            self.assertEqual(MODULE.verify(copy_root, self.root)['status'], 'PASS')
+            with self.assertRaises(ValueError):
+                MODULE.verify(copy_root, self.root.parent / 'other')
+            (copy_root / 'deps/task/dependency.jar').write_bytes(b'wrong jar')
+            self.assertEqual(MODULE.verify(copy_root, self.root)['status'], 'FAIL')
 
     def test_removing_output_descriptors_cannot_reduce_required_coverage(self):
         originals = copy.deepcopy(self.results)

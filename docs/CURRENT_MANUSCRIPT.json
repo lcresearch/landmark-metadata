@@ -1,19 +1,19 @@
 {
-  "repository_path": "work/acceptance-paper-revision-20261111/manuscript/paper.tex",
-  "sha256": "d3876b7d9279528e479807a8ef2d655ac8061b86b28558e3dafea61a3e4a42aa",
-  "bytes": 22617,
+  "repository_path": "work/rebuild-20261215/manuscript/paper.tex",
+  "sha256": "da2d816ba86b55d7fca139ffa56f35a1ea4d169b6707e161c39c9185fc25c03b",
+  "bytes": 21452,
   "derived_from_repository_path": "research/20261004-p2-p3/manuscript/paper.tex",
   "derived_from_sha256": "118ccc9820454f8ac1d3b0416ba456401e5ef3f9e9d0199ba1c59991103ec5a9",
-  "base_commit": "8005274e9eccbea30fb3189779f03e8d693b3720",
-  "review_anchor": "8005274e9eccbea30fb3189779f03e8d693b3720",
-  "scope": "Acceptance-check engineering implications with compressed evidence history; unchanged November observations and evidence index; no new execution, raw-evidence audit or human signoff.",
-  "editorial_predecessor_repository_path": "work/rerun-paper-revision-20261111/manuscript/paper.tex",
-  "editorial_predecessor_sha256": "30890778c7264174f9b1ef0e3ee6801d4bdf8b9d15416503d0f76f03880f3ed1",
-  "editorial_predecessor_bytes": 21351,
   "editorial_predecessor_companion": {
     "path": "work/label-resource-revision-20261020/manuscript/paper-full.tex",
     "sha256": "3ad2458ff34619d7a34a79bc2e439563f960dad0ed03cdef1d62cdcfdadd0adb",
     "bytes": 45270
+  },
+  "full_companion": {
+    "path": "work/label-resource-revision-20261020/manuscript/paper-full.tex",
+    "sha256": "3ad2458ff34619d7a34a79bc2e439563f960dad0ed03cdef1d62cdcfdadd0adb",
+    "bytes": 45270,
+    "role": "Historical October companion; not updated or newly verified as a whole"
   },
   "historical_artifacts": [
     {
@@ -50,67 +50,35 @@
       "path": "work/rerun-paper-revision-20261111/ARTIFACT_HANDOFF.md",
       "sha256": "500f46ba30698df201ca1d11f42eb4f9b16b1530a963127d4b6af93477bbef8a",
       "bytes": 5690
+    },
+    {
+      "path": "work/acceptance-paper-revision-20261111/CLAIM_EVIDENCE.md",
+      "sha256": "cbc13267b0f1dcd8a9f39ebc7e23389e4cbc51ccbc63a5dc7a7bb98bd27f62d9",
+      "bytes": 18565
+    },
+    {
+      "path": "work/acceptance-paper-revision-20261111/ARTIFACT_HANDOFF.md",
+      "sha256": "1733f21cb16a0cae2e9eef2718af2140a20d3669c8f632edcdf62fec765c0031",
+      "bytes": 6244
+    },
+    {
+      "path": "work/rerun-paper-revision-20261111/evidence-index.json",
+      "sha256": "7e83eb567e9e6d35efec7f81ffdad37e573d289e15452b034a604555c639bd34",
+      "bytes": 438793
+    },
+    {
+      "path": "work/focal-rerun-20261110/delivery-record.json",
+      "sha256": "4680384ebef75b5b462ce8e24522e08745fcf218a85ef1626ccae7b38fcf211a",
+      "bytes": 4280
+    },
+    "work/acceptance-paper-revision-20261111/REVISION_NOTES.md",
+    "work/acceptance-paper-revision-20261111/VALIDATION.md",
+    {
+      "path": "work/rerun-paper-revision-20261111/manuscript/paper.tex",
+      "bytes": 21351,
+      "sha256": "30890778c7264174f9b1ef0e3ee6801d4bdf8b9d15416503d0f76f03880f3ed1"
     }
   ],
-  "full_companion": {
-    "path": "work/label-resource-revision-20261020/manuscript/paper-full.tex",
-    "sha256": "3ad2458ff34619d7a34a79bc2e439563f960dad0ed03cdef1d62cdcfdadd0adb",
-    "bytes": 45270,
-    "role": "Historical October companion; not updated or newly verified as a whole"
-  },
-  "full_companion_status": "HISTORICAL_CONTEXT_ONLY_NOT_UPDATED_FOR_NOVEMBER",
-  "claim_ledger": "work/acceptance-paper-revision-20261111/CLAIM_EVIDENCE.md",
-  "claim_crosswalk": {
-    "path": "work/acceptance-paper-revision-20261111/CLAIM_EVIDENCE.md",
-    "sha256": "cbc13267b0f1dcd8a9f39ebc7e23389e4cbc51ccbc63a5dc7a7bb98bd27f62d9",
-    "bytes": 18565
-  },
-  "artifact_handoff": {
-    "path": "work/acceptance-paper-revision-20261111/ARTIFACT_HANDOFF.md",
-    "sha256": "1733f21cb16a0cae2e9eef2718af2140a20d3669c8f632edcdf62fec765c0031",
-    "bytes": 6244
-  },
-  "evidence_index": {
-    "path": "work/rerun-paper-revision-20261111/evidence-index.json",
-    "sha256": "7e83eb567e9e6d35efec7f81ffdad37e573d289e15452b034a604555c639bd34",
-    "bytes": 438793
-  },
-  "execution_receipt": {
-    "path": "work/focal-rerun-20261110/delivery-record.json",
-    "sha256": "4680384ebef75b5b462ce8e24522e08745fcf218a85ef1626ccae7b38fcf211a",
-    "bytes": 4280
-  },
-  "revision_notes": "work/acceptance-paper-revision-20261111/REVISION_NOTES.md",
-  "validation": "work/acceptance-paper-revision-20261111/VALIDATION.md",
-  "feature_branch": "codex/acceptance-checks-cases-20261111",
-  "pr_base": "main",
-  "merge_policy": "The user subsequently authorized review and squash merge of PR #23. Evidence publication and paper submission remain unauthorized.",
-  "delivery_status": "PR #23 squash-merged at fd9ce5d27b5add8c4fe2242450bfaa8db45ed16f; its sole parent and complete reviewed tree were verified.",
-  "human_audit": {
-    "status": "PENDING",
-    "reviewer": null,
-    "signed_at": null
-  },
-  "durable_anonymous_deposit": false,
-  "new_android_or_model_inference": false,
-  "new_jvm_probe": false,
-  "new_saved_byte_review": false,
-  "historical_full_p3_search_rerun": false,
-  "predecessor_pull_request": {
-    "number": 22,
-    "url": "https://github.com/lcresearch/landmark-metadata/pull/22",
-    "base": "main",
-    "head": "codex/paper-rerun-evidence-20261111",
-    "merged": true
-  },
-  "pull_request": {
-    "number": 23,
-    "url": "https://github.com/lcresearch/landmark-metadata/pull/23",
-    "base": "main",
-    "head": "codex/acceptance-checks-cases-20261111",
-    "merged": true,
-    "merge_commit_sha": "fd9ce5d27b5add8c4fe2242450bfaa8db45ed16f"
-  },
   "candidate_screening": {
     "status": "FEASIBILITY_ONLY_NO_NEW_EXECUTION",
     "shortlist": {
@@ -124,8 +92,116 @@
       "sha256": "ed1c212ed6d8dc27d5e18c8b9e76cb225992cf0017b0814a8bfbd3d1bc7e4c7a"
     }
   },
+  "human_audit": {
+    "status": "PENDING",
+    "reviewer": null,
+    "signed_at": null
+  },
+  "base_commit": "88aed79cccfde6aa9e08ac695384ceca940b05b4",
+  "review_anchor": "88aed79cccfde6aa9e08ac695384ceca940b05b4",
+  "editorial_predecessor_repository_path": "work/acceptance-paper-revision-20261111/manuscript/paper.tex",
+  "editorial_predecessor_sha256": "d3876b7d9279528e479807a8ef2d655ac8061b86b28558e3dafea61a3e4a42aa",
+  "editorial_predecessor_bytes": 22617,
+  "scope": "December classifier execution, six-body reference, same-Android comparison and separate #770 case. November raw evidence unavailable.",
+  "full_companion_status": "HISTORICAL_OCTOBER_ONLY",
+  "claim_ledger": {
+    "path": "work/rebuild-20261215/CLAIM_EVIDENCE.md",
+    "sha256": "c8b727a2609b38fffefe597b0eb36b328a8612faa2029c791eec9457c7d0bb81",
+    "bytes": 9024
+  },
+  "claim_crosswalk": {
+    "path": "work/rebuild-20261215/CLAIM_EVIDENCE.md",
+    "sha256": "c8b727a2609b38fffefe597b0eb36b328a8612faa2029c791eec9457c7d0bb81",
+    "bytes": 9024
+  },
+  "artifact_handoff": {
+    "path": "work/rebuild-20261215/ARTIFACT_HANDOFF.md",
+    "sha256": "51cb9dbe94e31513966ed8c024390a4881dbde128ca5fa4ba81c77a82b536053",
+    "bytes": 3717
+  },
+  "evidence_index": {
+    "path": "work/rebuild-20261215/evidence-index.json",
+    "sha256": "87513d3904f4e0cfd44776bf92ca12c98243948b5932c689c7c7d3c843f682c6",
+    "bytes": 13508
+  },
+  "execution_receipt": {
+    "path": "work/rebuild-20261215/evidence-index.json",
+    "sha256": "87513d3904f4e0cfd44776bf92ca12c98243948b5932c689c7c7d3c843f682c6",
+    "bytes": 13508
+  },
+  "revision_notes": {
+    "path": "work/rebuild-20261215/README.md",
+    "sha256": "ec6ff3b9c4bc159280f035c52385ad7446f53b3c36649ea64d27d11db9507fb6",
+    "bytes": 10352
+  },
+  "validation": {
+    "path": "work/rebuild-20261215/VALIDATION.md",
+    "sha256": "6ca7e83e405a797da512e76e3da3a235ae413a3f82bd2e41dd94b05a75974b68",
+    "bytes": 6473
+  },
+  "venue": {
+    "path": "work/rebuild-20261215/venue.md",
+    "sha256": "21e8374f63cc7441615305af14cf6bf1b77b35cbc2c896049d6c00a13133771a",
+    "bytes": 1836
+  },
+  "feature_branch": "research/portable-evidence-20261215",
+  "pr_base": "main",
+  "merge_policy": "PR only. Explicit authorization required to squash and merge.",
+  "delivery_status": "Private R2 copy downloaded and restored on 2026-12-15. Human review and reviewer deposit pending.",
+  "durable_anonymous_deposit": false,
+  "new_android_or_model_inference": true,
+  "new_saved_byte_review": true,
+  "new_jvm_probe": false,
+  "historical_full_p3_search_rerun": false,
+  "predecessor_pull_request": {
+    "number": 23,
+    "url": "https://github.com/lcresearch/landmark-metadata/pull/23",
+    "base": "main",
+    "head": "codex/acceptance-checks-cases-20261111",
+    "merged": true,
+    "merge_commit_sha": "fd9ce5d27b5add8c4fe2242450bfaa8db45ed16f"
+  },
   "external_report_reconstruction": {
-    "record": "work/support770-reconstruction-20261111/RESULTS.md",
-    "scope": "Separate #770 fixed-configuration mechanism reconstruction; not incorporated into current manuscript observations or pins; no LiteRT version effect established."
+    "earlier": "work/support770-reconstruction-20261111/RESULTS.md",
+    "scope": "New reconstruction reported separately in the December short manuscript. No version effect."
+  },
+  "transfer_manifest": {
+    "path": "work/rebuild-20261215/DELIVERY.sha256",
+    "sha256": "a110f1d70ca23572eb559f244234dec07dd0b9e939c401fb7701bd580f2a7618",
+    "bytes": 342
+  },
+  "combined_archive_receipt": {
+    "path": "work/rebuild-20261215/ARCHIVE.sha256",
+    "sha256": "0e290d9cae9162753f7d69fe2ff8a4314e1c2e985c24686c7dfa47bbd02680ac",
+    "bytes": 97
+  },
+  "pull_request": {
+    "number": 26,
+    "url": "https://github.com/lcresearch/landmark-metadata/pull/26",
+    "base": "main",
+    "head": "research/portable-evidence-20261215",
+    "status_source": "GitHub merged state; reviewed and authorized for squash integration"
+  },
+  "private_backup": {
+    "path": "work/rebuild-20261215/BACKUP.md",
+    "sha256": "5768e58fc0ed84bbaf0c4bdf14bd1e1db9bdd057574b9b7d02d8c750a966f7c1",
+    "bytes": 2868
+  },
+  "review_fixes": {
+    "path": "work/rebuild-20261215/REVIEW_FIXES.md",
+    "sha256": "04f2218dc5882d80de3bcd67b0cc0ed4da6b8c012b7d931d24a18db02ac0386e",
+    "bytes": 5579
+  },
+  "review_addendum_receipt": {
+    "path": "work/rebuild-20261215/review-receipt.json",
+    "sha256": "2fd853b5026e4663ff986fd344ef848c7cccce6948ca28b8d1d180e3db30c6d2",
+    "bytes": 3428
+  },
+  "prerequisite_pull_request": {
+    "number": 25,
+    "reviewed_head": "88aed79cccfde6aa9e08ac695384ceca940b05b4",
+    "merge_commit_sha": "44a5f49423a171e2c2d24e9bd5fd08a56386bfd0",
+    "merge_method": "squash",
+    "sole_parent_and_tree_verified": true
   }
 }

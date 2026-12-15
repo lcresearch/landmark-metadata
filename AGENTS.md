@@ -38,6 +38,18 @@ Record external evidence paths/digests when useful, but never claim that a
 source-only import is a complete archived experiment. Do not upload excluded
 files to Releases or LFS as a workaround for the user's scope.
 
+## Private evidence storage
+
+Use the [storage decision](docs/DECISIONS.md#private-evidence-storage) for
+future experiment packages. Keep the code, checksum manifests and recovery
+instructions in GitHub through a PR. Use private Cloudflare R2 Standard for
+authorized evidence backups. Give each run a fresh object prefix and preserve
+earlier objects. Exclude credentials, signed URLs and machine installations.
+
+Mark a backup verified only after downloading it, comparing SHA-256 against
+the Git receipt and testing restoration in a fresh directory. Record gaps
+and failures in the run receipt. Keep reviewer access and publication separate.
+
 ## Research integrity
 
 - Historical imports remain byte-preserved in the working tree or the fixed Git

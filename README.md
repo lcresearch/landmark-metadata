@@ -1,35 +1,39 @@
 # landmark-metadata
 
-Source repository for **Validation Boundaries for Model Label Resources:
-A Controlled Classifier Case Study**.
+Source repository for **What Does a Passing Inference Test Guarantee?
+Testing Label Resources in Generated Android Interfaces**.
+
+## Current state — 15 December 2026 UTC
+
+The new [short paper](work/rebuild-20261215/manuscript/paper.tex) uses fresh
+classifier executions, after loss of access to the October and November raw
+packages. The original machine is unavailable and no backup was identified.
+The [December record](work/rebuild-20261215/README.md) explains the rerun,
+the initial P2 coverage failure, the shared-launcher correction and the
+[portable evidence receipts](work/rebuild-20261215/evidence-index.json).
+The [private R2 backup](work/rebuild-20261215/BACKUP.md) passed a complete
+download, checksum comparison and restore. Follow the
+[verification steps](work/rebuild-20261215/README.md#verify-the-private-backup)
+to check a fresh copy against the committed digests.
+
+One classifier, five package conditions and two synthetic inputs separate
+structural acceptance (S), reference-backed display agreement (I) and selected
+decoder compatibility (D). P checks whether the intended intervention preserved
+computation and code. Deletion fails at the actual getter after process, while
+Task rejects it at construction on the same Android device. Rotation changes
+999 displayed names under equal score bits. The reference concerns display
+order. These observations establish neither task accuracy nor prevalence.
+E5 remains supporting context.
+
+[Support #770](https://github.com/tensorflow/tflite-support/issues/770) concerns
+a segmentation route that the project member described as unsupported. Its
+December reconstruction is a separate boundary case. See the [claim map](work/rebuild-20261215/CLAIM_EVIDENCE.md)
+for the exact observed stages and limitations.
 
 This repository contains research code, manuscript source and necessary text.
 Models, SDKs, emulators, builds, raw observations and evidence archives stay
-outside Git. It is not a complete evidence archive or an offline reproduction kit.
-
-## Current state — 11 November 2026
-
-The current **11 November short-paper revision** incorporates the known-outcome
-10 November rerun: E1/E2, paired Android P2 and the six-input P3 core. The follow-up
-centers on four acceptance decisions and condenses evidence history. It discloses
-the unavailable old cloud execution evidence, two interrupted collections and
-selected continuations. The evidence map binds claims to concrete archived files
-and newly checked bytes; matching results do not recover the lost provenance.
-The October full companion remains explicitly historical context. Human
-verification and durable external evidence delivery remain pending.
-
-The study concerns one classifier graph, five byte conditions and two synthetic
-inputs. Keep structural acceptance S, reference-backed association I and selected
-decoder compatibility D separate; P checks intervention preservation. E5 remains
-a supporting tool with no additional rejection over the audited simple/Task
-baseline. These data do not establish natural defects, prevalence or task accuracy.
-
-A separate [Support #770 reconstruction](work/support770-reconstruction-20261111/RESULTS.md)
-uses the unmodified reported segmentation asset and actual AGP generation. In one
-fixed configuration, process returns but the generated category getter fails;
-Task ImageSegmenter returns a category mask on the same synthetic input. This
-unsupported-consumer example has separate evidence and does not enlarge the
-current manuscript's classifier sample or establish a LiteRT version effect.
+outside Git. The [human handoff](work/rebuild-20261215/ARTIFACT_HANDOFF.md)
+and reviewer access decision remain open.
 
 ## Current code
 
@@ -42,12 +46,12 @@ auxiliary evidence readers are separated from the focal execution in [support](s
 
 | Task | Entry point |
 |---|---|
-| Read the current paper | [Current manuscript source](work/acceptance-paper-revision-20261111/manuscript/paper.tex), [claim–evidence map](work/acceptance-paper-revision-20261111/CLAIM_EVIDENCE.md), [historical October companion](work/label-resource-revision-20261020/manuscript/paper-full.tex) |
-| Inspect reported-case work | [#770 reconstruction](work/support770-reconstruction-20261111/RESULTS.md), [original screening/stop rules](work/case-screening-20261111/SHORTLIST.md); #319 remains unexecuted |
-| Inspect the new execution | [Observed results](work/focal-rerun-20261110/RESULTS.md), [runbook and prerequisites](work/focal-rerun-20261110/README.md), [local archive receipt](work/focal-rerun-20261110/delivery-record.json) |
+| Read the current paper | [Current manuscript source](work/rebuild-20261215/manuscript/paper.tex), [claim–evidence map](work/rebuild-20261215/CLAIM_EVIDENCE.md), [historical October companion](work/label-resource-revision-20261020/manuscript/paper-full.tex) |
+| Inspect historical reported-case work | [#770 reconstruction](work/support770-reconstruction-20261111/RESULTS.md), [original screening/stop rules](work/case-screening-20261111/SHORTLIST.md); #319 remains unexecuted |
+| Inspect the historical November execution | [Observed results](work/focal-rerun-20261110/RESULTS.md), [runbook and prerequisites](work/focal-rerun-20261110/README.md), [local archive receipt](work/focal-rerun-20261110/delivery-record.json) |
 | Continue the project | [Active TODO](TODO.md), [current memory](MEMORY.md), [decisions](docs/DECISIONS.md), [repository policy](AGENTS.md) |
 | Locate current code or historical versions | [Current experiment](experiment/README.md), [archive and restore](archive/README.md), [repository map](docs/REPOSITORY_CLEANUP.md) |
-| Check provenance and author questions | [Current manuscript pins](docs/CURRENT_MANUSCRIPT.json), [unsigned author handoff](work/acceptance-paper-revision-20261111/ARTIFACT_HANDOFF.md), [exact evidence identities](work/rerun-paper-revision-20261111/evidence-index.json), [input recovery](work/input-recovery-20261110/README.md) |
+| Check provenance and author questions | [Current manuscript pins](docs/CURRENT_MANUSCRIPT.json), [unsigned author handoff](work/rebuild-20261215/ARTIFACT_HANDOFF.md), [exact evidence identities](work/rebuild-20261215/evidence-index.json), [input recovery](work/input-recovery-20261110/README.md) |
 | Trace historical sources | [Original import index](docs/SOURCE_IMPORT.json), [P2/P3 import index](docs/SOURCE_P2P3.json), [historical reading notes](docs/HISTORICAL_README_NOTES.md) |
 
 ## Source checks
@@ -68,20 +72,13 @@ Archive verification requires local Git history containing the fixed pre-cleanup
 
 ## Reproduction and manuscript builds
 
-Use the [current focal runbook](experiment/RUNBOOK.md) for a new source layout.
-The [November record](work/focal-rerun-20261110/README.md) preserves the executed
-sequence and its external prerequisites. The layout change was source-staged and
-regression-tested; no Android build or inference was repeated. The [historical guide and
-input/toolchain inventories](docs/reproduction/README.md) remain provenance
-references. Imported absolute `/workspace` paths are intentional historical facts;
-new runs require separate directories and recorded path adaptations. Never run
-historical sealing/finalization tools over retained evidence.
-
-The [current validation record](work/acceptance-paper-revision-20261111/VALIDATION.md)
-documents the four-page short-paper build, actual saved-byte readbacks and their
-limits. Build outside the checkout. The October companion is unchanged and its
-old eight-page build is historical. No venue has been selected; the manuscript
-revision adds no Android/model execution or human signoff.
+Use the [December readback guide](work/rebuild-20261215/README.md) for the
+portable packages and the [focal runbook](experiment/RUNBOOK.md) for a fresh
+execution. The [validation record](work/rebuild-20261215/VALIDATION.md) covers
+the rendered draft and tests. [AIST 2027](work/rebuild-20261215/venue.md) is a
+working target. Venue, authors and submission are unconfirmed. The
+[historical reproduction inventory](docs/reproduction/README.md) preserves
+original external locators and older commands. Choose fresh external directories.
 
 Publish source changes on a feature branch through a PR. Merging requires an
 explicit instruction; use squash by default. Keep excluded evidence outside the

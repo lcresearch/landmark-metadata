@@ -7,16 +7,20 @@ Task comparisons concern returned category scores, never native raw tensors.
 """
 import argparse
 from collections import Counter
+from datetime import datetime
 import hashlib
 import json
 import math
 from pathlib import Path, PurePosixPath
 import re
 import struct
+import sys
 import zipfile
 
 
 REPOSITORY = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPOSITORY))
+from support.collected_evidence import collected_files, timestamp
 VARIANTS = ('original', 'description_control', 'label_deletion',
             'label_permutation', 'restoration')
 CONSUMERS = ('wrapper', 'task')
@@ -67,7 +71,8 @@ def word(value):
 
 
 class Reader:
-    def __init__(self, root):
+    def __init__(self, root, models=None):
+        self.models = Path(models).resolve() if models is not None else None
         self.root = Path(root).resolve()
         self.p2 = self.root / 'P2'
         self.checks = []
@@ -76,6 +81,9 @@ class Reader:
         self.decoded = {}
         self.raw = {}
         self.platforms = set()
+        self.shared_cwd = None
+        self.execution_interval = None
+        self.freeze_time = None
         self.builds = {}
         self.executions = {}
 
@@ -93,6 +101,47 @@ class Reader:
     def load(self, path):
         return json.loads(self.read_bytes(path), parse_constant=reject_constant)
 
+    def shared_launcher(self, execution):
+        """Current focal layout uses the already running E1/E2 AVD for P2."""
+        focal = self.root.parent
+        source = self.load(focal / 'provenance/pre-execution-source-freeze.json')
+        plan = self.load(self.p2 / 'PLAN_FREEZE.json')
+        boot, ready, run = [self.load(focal / 'stages' / stage / 'command.json')
+                            for stage in ('android-boot', 'p2-readiness', 'p2-primary')]
+        base = PurePosixPath(boot['cwd'])
+        if not base.is_absolute() or '..' in base.parts:
+            raise ValueError('Unsafe shared Android cwd')
+        launcher = 'android/scripts/start_emulator.py'
+        probe = 'android/scripts/check_android_ready.py'
+        checks = [source['model_execution_started'] is False, plan['new_run'] is True,
+                  source['created_utc'] == plan['created_utc'],
+                  source['protocol_sha256'] == plan['protocol_sha256'] == sha(self.read_bytes(focal / 'PROTOCOL.md')),
+                  execution['status'] == 'before_first_model_execution']
+        for name in (launcher, probe, 'round/P2/scripts/run.py'):
+            path = focal / name
+            checks.append(path.resolve() == path and sha(self.read_bytes(path)) == source['source_files'][name])
+        for stage in (boot, ready, run):
+            checks.append(stage['status'] == 'COMPLETED' and type(stage['exit_code']) is int and
+                          stage['exit_code'] == 0 and stage['cwd'] == str(base))
+        times = [source['created_utc'], boot['started_utc'], boot['completed_utc'],
+                 ready['started_utc'], ready['completed_utc'], run['started_utc'], run['completed_utc']]
+        stamps = list(map(datetime.fromisoformat, times))
+        frozen = datetime.fromisoformat(execution['utc'])
+        checks.append(all(t.tzinfo for t in stamps) and stamps == sorted(stamps) and
+                      stamps[0] <= frozen <= stamps[5])
+        checks.append(boot['command'][1:] == [str(base / launcher)])
+        checks.append(run['command'][1:] == [str(base / 'round/P2/scripts/run.py')])
+        checks.append(ready['command'][1:] == [
+            str(base / probe), '--adb', str(base / 'android/sdk/platform-tools/adb'),
+            '--serial', 'emulator-5554', '--evidence',
+            str(base / 'round/P2/prerequisites/functional-readiness.json'), '--timeout', '90'])
+        services = self.load(self.p2 / 'prerequisites/functional-readiness.json')
+        checks.append(services['status'] == 'PASS' and services['serial'] == 'emulator-5554' and
+                      services['observations'][-1]['stable_observations'] >= 3)
+        self.shared_cwd = base / 'round/P2'
+        self.execution_interval = (stamps[5], stamps[6])
+        return self.check('coverage', 'shared launcher, readiness and execution provenance', all(checks))
+
     def inputs_and_freeze(self):
         rows = self.load(self.root / 'INPUTS.json')['input_models']
         if not self.check('coverage', 'exact five model identities',
@@ -105,6 +154,13 @@ class Reader:
         for variant in VARIANTS:
             row = inputs[variant]
             path = self.root / row['path']
+            if self.models is not None:
+                expected = variant + '.tflite'
+                if path.name != expected:
+                    raise ValueError('Model path does not identify the selected condition')
+                path = self.models / expected
+                if path.is_symlink():
+                    raise ValueError('Expected an archived model file')
             data = self.read_bytes(path)
             self.check('evidence_validity', variant + ': source model digest', sha(data) == row['sha256'])
             with zipfile.ZipFile(path) as archive:
@@ -125,7 +181,9 @@ class Reader:
                 self.check('historical_outcomes', variant + ': original resource bytes', payload == base_payload)
         self.check('coverage', 'original has 1000 labels', len(labels['original']) == 1000)
 
-        frozen = self.load(self.p2 / 'EXECUTION_INPUT_FREEZE.json')['files']
+        execution = self.load(self.p2 / 'EXECUTION_INPUT_FREEZE.json')
+        self.freeze_time = timestamp(execution['utc'])
+        frozen = execution['files']
         seen = set()
         for row in frozen:
             relative = Path(row['path'])
@@ -138,6 +196,12 @@ class Reader:
                        sha(self.read_bytes(path)) == row['sha256'])
         required = set(REQUIRED_INPUTS) | {'scripts/' + name for name in REQUIRED_SCRIPTS} | {
             f'build/{consumer}/{variant}/consumer.apk' for consumer in CONSUMERS for variant in VARIANTS}
+        # Keep the original requirement for standalone P2 runs and any local launcher.
+        if (not (self.p2 / 'scripts/start_emulator.py').exists() and
+                'scripts/start_emulator.py' not in seen and
+                (self.root.parent / 'provenance/pre-execution-source-freeze.json').is_file() and
+                self.shared_launcher(execution)):
+            required.remove('scripts/start_emulator.py')
         postprocessing = {'scripts/' + name for name in POSTPROCESSING_SCRIPTS}
         required.update(str(path.relative_to(self.p2)) for path in (self.p2 / 'scripts').rglob('*')
                         if path.is_file() and str(path.relative_to(self.p2)) not in postprocessing)
@@ -192,6 +256,7 @@ class Reader:
         logs = self.p2 / relative / 'logs'
         install = self.load(logs / 'install.command.json')
         instrumentation = self.load(logs / 'instrumentation.command.json')
+        collection = self.load(logs / 'evidence-tar.command.json')
         cwd = PurePosixPath(install['cwd'])
         command = install['command']
         if (not cwd.is_absolute() or '..' in cwd.parts or str(cwd) != install['cwd'] or
@@ -199,6 +264,9 @@ class Reader:
                 not isinstance(command[2], str) or not re.fullmatch(r'emulator-[0-9]+', command[2])):
             raise ValueError('Invalid recorded install cwd or command')
         adb, serial = str(cwd / 'sdk/platform-tools/adb'), command[2]
+        if self.shared_cwd is not None:
+            self.check('evidence_validity', prefix + ': shared AVD and recorded cwd',
+                       cwd == self.shared_cwd and serial == 'emulator-5554')
         self.check('evidence_validity', prefix + ': successful install of selected APK',
                    type(install.get('exit_code')) is int and install['exit_code'] == 0 and
                    command == [adb, '-s', serial, 'install', '-r',
@@ -208,6 +276,26 @@ class Reader:
                    type(instrumentation.get('exit_code')) is int and instrumentation['exit_code'] == 0 and
                    instrumentation.get('command') == [adb, '-s', serial, 'shell', 'am', 'instrument',
                        '-w', '-e', 'variant', variant, package + '/org.example.contract.' + instrument])
+        self.check('evidence_validity', prefix + ': successful selected collection',
+                   type(collection.get('exit_code')) is int and collection['exit_code'] == 0 and
+                   collection.get('cwd') == str(cwd) and collection.get('command') == [
+                       adb, '-s', serial, 'exec-out', 'run-as', package,
+                       'tar', '-C', 'files/evidence', '-cf', '-', '.'])
+        records = (install, instrumentation, collection)
+        self.check('evidence_validity', prefix + ': no transport timeout',
+                   all(not r.get('timeout') and 'timeout_seconds' not in r for r in records))
+        times = [timestamp(r['started_utc']) for r in records]
+        chronological = self.freeze_time <= times[0] and times == sorted(times)
+        if self.execution_interval is not None:
+            lower, upper = self.execution_interval
+            chronological = chronological and lower <= times[0] and times[-1] <= upper
+        self.check('evidence_validity', prefix + ': invocation follows freeze and execution window', chronological)
+        try:
+            collected_files(logs / 'evidence-tar.stdout', logs.parent / 'device', self.read_bytes)
+            matches = True
+        except (OSError, ValueError):
+            matches = False
+        self.check('evidence_validity', prefix + ': collected stream matches device files', matches)
         observations = report.get('observations', [])
         if not isinstance(observations, list) or any(not isinstance(row, dict) for row in observations):
             raise ValueError('Invalid controller observation schema')
@@ -404,13 +492,13 @@ class Reader:
                 'scope': 'Saved-file consistency against P2 historical targets; no execution authentication, new inference, or native Task raw-tensor comparison.'}
 
 
-def verify(round_root, output):
+def verify(round_root, output, models=None):
     root, output = Path(round_root).resolve(), Path(output)
     if output.exists() or output.is_symlink():
         raise FileExistsError('Preserve previous reviews; choose a fresh output path')
     if output.resolve().is_relative_to(root) or output.resolve().is_relative_to(REPOSITORY):
         raise ValueError('Write the review outside both the evidence round and source checkout')
-    result = Reader(root).run()
+    result = Reader(root, models).run()
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open('x') as stream:
         json.dump(result, stream, indent=2, allow_nan=False)
@@ -422,9 +510,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--round-root', type=Path, required=True, help='Saved round containing INPUTS.json and P2/')
     parser.add_argument('--output', type=Path, required=True, help='New JSON report outside evidence and checkout')
+    parser.add_argument('--models', type=Path, help='Relocated variant.tflite directory, checked against INPUTS.json')
     args = parser.parse_args(argv)
     try:
-        result = verify(args.round_root, args.output)
+        result = verify(args.round_root, args.output, args.models)
     except (OSError, ValueError) as exc:
         parser.exit(1, f'{type(exc).__name__}: {exc}\n')
     print(json.dumps({'status': result['status'], 'sections': result['sections'], 'output': str(args.output)}, indent=2))

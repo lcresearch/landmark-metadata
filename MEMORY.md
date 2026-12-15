@@ -1,10 +1,20 @@
 # Project continuation
 
-Current as of 11 November 2026 (America/Los_Angeles). Read [TODO](TODO.md),
+Current as of 15 December 2026 UTC. Read [TODO](TODO.md),
 [decisions](docs/DECISIONS.md) and [repository policy](AGENTS.md) before work.
 Use the [repository map](docs/REPOSITORY_CLEANUP.md) to distinguish maintained
 code from preserved snapshots. This file summarizes current state; dated detail
 belongs in its work record and Git history.
+
+## Evidence storage
+
+Follow the [GitHub and private R2 workflow](docs/DECISIONS.md#private-evidence-storage).
+The [December backup receipt](work/rebuild-20261215/BACKUP.md) identifies the
+bucket, object names and verified scope. Start there when the original workspace
+is unavailable. Use a new prefix for subsequent runs.
+The separate [review addendum](work/rebuild-20261215/review-receipt.json) has also
+passed full private-R2 download and fresh extraction. Its original input packs
+remain unchanged.
 
 ## Current code layout
 
@@ -22,7 +32,55 @@ were squash-merged; their reviewed trees and sole parents were verified. The
 and paper readback/index paths without changing the paper/evidence pins or
 performing new inference.
 
-## Current manuscript and research boundary
+## December execution and research boundary
+
+Start with the [December run](work/rebuild-20261215/README.md), [claim map](work/rebuild-20261215/CLAIM_EVIDENCE.md)
+and [archive checksums](work/rebuild-20261215/evidence-index.json). The original
+machine is inaccessible. No known November backup exists. New execution from
+`88aed79cccfde6aa9e08ac695384ceca940b05b4` used the fixed sources, matched
+model/input/reference bytes and new APKs. Outcomes were already known.
+Do not recreate historical execution records from the new observations.
+
+The classifier getter threw on the four E1 deletion observations after process.
+The other 28 E1/E2 lists preserve all score bits. A one-position rotation changes
+999 names. P3 covers the six-body publisher reference for display order only.
+The wrapper and Task reject deletion at different public operations on one AVD.
+The P2 reader originally expected a standalone launcher. The shared launcher
+was staged and frozen under Android. Retain the failed report alongside the
+corrected coverage check. The latter uses unchanged device files.
+The reported segmentation case has separate bounds, consumer configuration
+and evidence. Do not pool the unsupported route with classifier mutations.
+
+The [five review repairs](work/rebuild-20261215/REVIEW_FIXES.md) now bind the
+per-condition command and collection records to saved outputs, check P2 invocation
+timing, verify numeric scores against float32 words, share credential exclusions,
+and require normal Task logcat success. All 265 tests and 396 P2 checks pass.
+All 2,119 restored evidence files retain their contents and modification times.
+The #770 strict reader still fails; 135 supplementary checks retain the status
+`VERIFIED_DEVICE_RECORDS_COLLECTION_INCOMPLETE`. No inference was rerun.
+
+The user authorized squash integration of #25 then #26. #25 is merged at
+`44a5f49423a171e2c2d24e9bd5fd08a56386bfd0` with verified parent and tree.
+#26 now targets main and carries these repairs. Consult its GitHub merged state
+for delivery completion; repository integration does not sign the human audit.
+
+Use the [combined archive verification steps](work/rebuild-20261215/README.md#verify-the-private-backup)
+for the December transfer. The four files include the readback ZIP frozen at
+`ca277d4`. Later checksum documentation lives in the repository. Preserve the
+original source snapshot inside the ZIP.
+
+Human verification is pending against the [December checklist](work/rebuild-20261215/ARTIFACT_HANDOFF.md).
+The [private R2 backup](work/rebuild-20261215/BACKUP.md) passed full download
+and restore on 15 December. Its receipt updates the earlier local-only status.
+Reviewer distribution, submission and merger remain separate decisions. Keep PR-only delivery,
+squash only with explicit authorization, and keep binaries out of Git.
+
+## Earlier records and unavailable locators
+
+The following November account is historical. Its use of “current”, “retained”
+or “available” refers to that time. It cannot establish access to those bytes today.
+
+### November manuscript and research boundary
 
 **Validation Boundaries for Model Label Resources: A Controlled Classifier Case
 Study** now uses the [11 November short-paper revision](work/acceptance-paper-revision-20261111/REVISION_NOTES.md).
@@ -46,7 +104,7 @@ over the matched simple baseline or Task initialization. Do not infer prevalence
 natural defects, prediction accuracy, production crashes or a new detector advantage.
 Hand/E4/parser history is auxiliary and was not recreated by the focal rerun.
 
-## New focal execution — 10 November 2026
+### Focal execution — 10 November 2026
 
 The user authorized rerunning experiments after losing the former cloud evidence.
 [Input recovery](work/input-recovery-20261110/README.md) matched all five model
@@ -80,7 +138,7 @@ pinned. The run used a software AVD with `-accel off`. The execution host saw
 `/dev/kvm`; acceleration usability was not established. All phases finished,
 the owned emulator was stopped and 176 source/regression tests passed.
 
-## Evidence availability and retention
+### Historical evidence availability and retention
 
 Current external locations, recorded by the November run:
 
@@ -123,7 +181,7 @@ be verified from this source-only checkout:
 | `/workspace/metadata-contract-p2p3-20261004T073824Z/P3` | Reference inquiry `SHA256SUMS` SHA-256: `77345fcadf085095d23722ac7a16ef7c4d5d34c202e4f32b7046750cad919de3` |
 | `/workspace/metadata-contract-p2p3-20261004T073824Z` | Final 1,159-entry `SHA256SUMS` SHA-256: `aed26d18de158a3eebf5dcd7a3996356da99419779b689addd1f083a6a0cec27`; excludes P2 SDK/AVD operational state |
 
-## Repository delivery and next work
+### Historical repository delivery
 
 The user subsequently authorized review and squash integration of the cleanup
 and its prerequisites. On 11 November, both prerequisite PRs were squash-merged
@@ -185,7 +243,7 @@ model execution or natural defect; the paper sample is unchanged.
 Fresh public responses and availability prefixes are retained outside Git at
 `/home/hsz/landmark-evidence/case-screening-20261111/`.
 
-## Support #770 reconstruction — 11 November 2026
+### Support #770 reconstruction — 11 November 2026
 
 The [separate bounded run](work/support770-reconstruction-20261111/RESULTS.md) acquired
 the full metadata/2 model (`9711334d…`, 2,780,051 bytes), with output
@@ -205,7 +263,7 @@ The current paper/evidence pins and human PENDING statuses remain unchanged.
 The [delivery receipt](work/support770-reconstruction-20261111/delivery-record.json)
 binds locally retained evidence; a second durable copy/reviewer access remains open.
 This run is delivered in [PR #25](https://github.com/lcresearch/landmark-metadata/pull/25),
-which remains unmerged. Its [review fixes](work/support770-reconstruction-20261111/REVIEW_FIXES.md)
+which is now squash-merged at `44a5f49`. Its [historical review fixes](work/support770-reconstruction-20261111/REVIEW_FIXES.md)
 require reached outputs, bind install/instrument/collect records to the consumer,
 and enforce the 600-second build budget. A further boot-cleanup review repair
 stops/reaps the owned emulator on startup exceptions and delays PASS until handoff.
