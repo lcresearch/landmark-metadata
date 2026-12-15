@@ -4,6 +4,43 @@ Read [the results and limitations](CLAIM_EVIDENCE.md), [archive identities](evid
 
 The source for device execution is commit `88aed79cccfde6aa9e08ac695384ceca940b05b4`. The original machine was unavailable. No known backup of the November packages could be identified. We made new observations on 15 December 2026 UTC with prior results known. The two earlier archive receipts identify unavailable material. They cannot be used to regenerate timestamps, historical executions, traces or signatures. The December receipts describe new bytes.
 
+## Verify the private backup
+
+The single download `landmark-evidence-20261215.zip` is 489,321,023 bytes.
+It contains the four files below and a copy of [DELIVERY.sha256](DELIVERY.sha256).
+The separate [ARCHIVE.sha256](ARCHIVE.sha256) identifies the entire ZIP.
+Check a fresh download against these two files from a trusted checkout.
+An integrity result from the original workspace cannot verify a remote copy.
+
+| File | Bytes | Purpose |
+|---|---:|---|
+| `focal-20261215.zip` | 433,259,757 | E1, E2, P2, P3 and the first P2 audit |
+| `deep-20261215.zip` | 54,495,750 | Separate segmentation case, including the collection exception |
+| `readback-20261215.zip` | 1,419,205 | Review outputs, author checklist and source snapshot at `ca277d40592095cedc1acfea0d6a3aa7d674b11a` |
+| `paper-20261215.pdf` | 145,389 | Four-page working draft |
+
+Run from the repository root on a machine with GNU coreutils and unzip.
+Point `download` at the directory holding the combined ZIP.
+
+```sh
+set -eu
+here="$PWD/work/rebuild-20261215"
+download=/path/to/private/download
+pack="$(mktemp -d)"
+(cd "$download" && sha256sum --check --strict "$here/ARCHIVE.sha256")
+unzip -q "$download/landmark-evidence-20261215.zip" -d "$pack"
+cmp "$here/DELIVERY.sha256" "$pack/DELIVERY.sha256"
+(cd "$pack" && sha256sum --check --strict "$here/DELIVERY.sha256")
+```
+
+For four separate downloads use just the final command with their directory as
+`pack`. It must check all four files. The smaller E1 checkpoint duplicates a
+subset of the focal data. It is optional and excluded from the combined download.
+The original local seals and machine environment remain separate. This selection
+contains APKs, models, traces and working paths. Keep it private pending a
+separate access and redistribution review. No keys, access URLs or account IDs
+belong in the public repository.
+
 ## Inspect the portable copies
 
 Use a checkout of the revision containing this guide for readback. Set `run_python` to the absolute Python interpreter path described below. Place the external files outside the checkout. The focal ZIP includes the E1 data, so the smaller E1 checkpoint and the initial input ZIP are optional. The separate DeepLab ZIP has a distinct protocol. The ZIPs use a content-addressed layout. Read `index.json` for relative paths and SHA-256 digests. Use the committed receipt from a trusted checkout when restoring. Each destination must be absent.
@@ -11,7 +48,7 @@ Use a checkout of the revision containing this guide for readback. Set `run_pyth
 ```sh
 set -eu
 here="$PWD/work/rebuild-20261215"
-pack=/path/to/downloads
+pack="${pack:-/path/to/downloads}"
 review="$(mktemp -d)"
 recorded=/workspace/run-20261215T0544Z
 python3 -B "$here/bundle.py" restore "$review/focal-copy" "$pack/focal-20261215.zip" \

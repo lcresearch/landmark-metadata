@@ -131,8 +131,8 @@
   },
   "revision_notes": {
     "path": "work/rebuild-20261215/README.md",
-    "sha256": "bd25439daf78c988e52c6e927d6efc159071b811bb64ef4d418e38274f315714",
-    "bytes": 7681
+    "sha256": "dec4fc5086aa2f4455e0adc211b988e633c4689da946f052ae3e86a82d35d958",
+    "bytes": 9529
   },
   "validation": {
     "path": "work/rebuild-20261215/VALIDATION.md",
@@ -164,5 +164,22 @@
   "external_report_reconstruction": {
     "earlier": "work/support770-reconstruction-20261111/RESULTS.md",
     "scope": "New reconstruction reported separately in the December short manuscript. No version effect."
+  },
+  "transfer_manifest": {
+    "path": "work/rebuild-20261215/DELIVERY.sha256",
+    "sha256": "a110f1d70ca23572eb559f244234dec07dd0b9e939c401fb7701bd580f2a7618",
+    "bytes": 342
+  },
+  "combined_archive_receipt": {
+    "path": "work/rebuild-20261215/ARCHIVE.sha256",
+    "sha256": "0e290d9cae9162753f7d69fe2ff8a4314e1c2e985c24686c7dfa47bbd02680ac",
+    "bytes": 97
+  },
+  "pull_request": {
+    "number": 26,
+    "url": "https://github.com/lcresearch/landmark-metadata/pull/26",
+    "base": "codex/support770-reconstruction-20261111",
+    "head": "research/portable-evidence-20261215",
+    "merged": false
   }
 }

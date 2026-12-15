@@ -41,6 +41,11 @@ corrected coverage check. The latter uses unchanged device files.
 The reported segmentation case has separate bounds, consumer configuration
 and evidence. Do not pool the unsupported route with classifier mutations.
 
+Use the [combined archive verification steps](work/rebuild-20261215/README.md#verify-the-private-backup)
+for the December transfer. The four files include the readback ZIP frozen at
+`ca277d4`. Later checksum documentation lives in the repository. Preserve the
+original source snapshot inside the ZIP.
+
 Human verification is pending against the [December checklist](work/rebuild-20261215/ARTIFACT_HANDOFF.md).
 Prioritize a second verified copy under an approved access policy. No publication,
 submission or merger follows from local evidence preparation. Keep PR-only delivery,
