@@ -1,0 +1,9 @@
+# Workshop fit checked 15 December 2026
+
+Working target for formatting and editorial scope: [AIST 2027, ICST](https://conf.researchr.org/home/icst-2027/aist-2027), Short Papers. Its CFP explicitly lists testing of AI systems, new ideas or preliminary results, a four-page maximum, IEEE two-column format, single-blind review and three reviewers. Budget four pages including references. The scientific question here concerns test assertions for the interface used by an application. This fits the testing-of-AI topic even though the project does not use AI to generate tests.
+
+The page lists 4 February 2027 for submission, 4 March for notification and 18 March for the camera-ready version. The workshop date is TBA on this page. No deadline time zone was established from this text. Recheck the live call and its submission system before submission. This is a physical workshop in San Sebastián, Spain. At least one author must register and present an accepted paper. Accepted papers are to appear in ICST proceedings.
+
+The short paper is a working draft. The author block is a placeholder. The author must verify the content, supply names/affiliations, decide whether attendance and registration are feasible, confirm originality and no concurrent submission, confirm the AI disclosure and artifact rules in force and approve submission. Single-blind review does not require an anonymous supplement in the inspected CFP. Keep author backups private. Any reviewer-facing release requires its own access and redistribution review.
+
+The earlier [SQA4AI](https://sqa4ai-ws.github.io/2027/index.html), [VST](https://vstworkshop.github.io/vst2027/) and [PeRConAI](https://perconai.iit.cnr.it/call-for-papers/) calls have already passed their listed paper dates, including November extensions. No venue registration or submission was made.

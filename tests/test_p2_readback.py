@@ -112,7 +112,7 @@ class P2ReadbackTests(unittest.TestCase):
                 self.write(folder / 'result.json', report)
         self.write(self.p2 / 'build-results.json', builds)
         executions = []
-        recorded = '/original/p2-round/P2'
+        recorded = '/original/round/P2'
         adb = recorded + '/sdk/platform-tools/adb'
         for build in builds:
             consumer, variant = build['consumer'], build['variant']
@@ -177,6 +177,13 @@ class P2ReadbackTests(unittest.TestCase):
         row = next(r for r in rows if (r['consumer'], r['variant']) == (consumer, variant))
         row['observed'] = json.loads((self.folder(consumer, variant) / 'result.json').read_text())
         self.write(path, rows)
+
+    def test_model_relocation_uses_only_the_selected_copy(self):
+        moved = self.scratch / 'other'
+        (self.p2 / 'models').rename(moved)
+        self.assertEqual(self.module.Reader(self.root, moved).run()['status'], 'PASS')
+        (moved / 'original.tflite').write_bytes((moved / 'label_deletion.tflite').read_bytes())
+        self.assertEqual(self.module.Reader(self.root, moved).run()['status'], 'FAIL')
 
     def test_complete_control_aligns_task_by_index_and_passes_all_sections(self):
         result = self.readback('PASS')
@@ -357,6 +364,67 @@ class P2ReadbackTests(unittest.TestCase):
         data[0]['categories'][1]['category_index_field'] = data[0]['categories'][0]['category_index_field']
         self.write(path, data)
         self.readback()
+
+    def shared_fixture(self):
+        (self.p2 / 'scripts/start_emulator.py').unlink()
+        (self.scratch / 'PROTOCOL.md').write_text('shared device')
+        protocol = digest((self.scratch / 'PROTOCOL.md').read_bytes())
+        files = {}
+        for name in ['android/scripts/start_emulator.py', 'android/scripts/check_android_ready.py',
+                     'round/P2/scripts/run.py']:
+            path = self.scratch / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            if not path.is_file():
+                path.write_text('synthetic Android source')
+            files[name] = digest(path.read_bytes())
+
+        def stamp(t):
+            return f'2026-12-15T00:00:0{t}+00:00'
+
+        self.write(self.scratch / 'provenance/pre-execution-source-freeze.json',
+                   dict(model_execution_started=False, source_files=files,
+                        created_utc=stamp(0), protocol_sha256=protocol))
+        self.write(self.p2 / 'PLAN_FREEZE.json', dict(new_run=True, created_utc=stamp(0),
+                                                     protocol_sha256=protocol))
+        self.freeze()
+        freeze = self.p2 / 'EXECUTION_INPUT_FREEZE.json'
+        self.write(freeze, dict(json.loads(freeze.read_text()), status='before_first_model_execution',
+                                utc=stamp(2)))
+        self.write(self.p2 / 'prerequisites/functional-readiness.json',
+                   dict(status='PASS', serial='emulator-5554', observations=[dict(stable_observations=3)]))
+        for i, (stage, args) in enumerate([
+                ('android-boot', ['/original/android/scripts/start_emulator.py']),
+                ('p2-readiness', ['/original/android/scripts/check_android_ready.py',
+                                  '--adb', '/original/android/sdk/platform-tools/adb', '--serial',
+                                  'emulator-5554', '--evidence',
+                                  '/original/round/P2/prerequisites/functional-readiness.json', '--timeout', '90']),
+                ('p2-primary', ['/original/round/P2/scripts/run.py'])]):
+            self.write(self.scratch / 'stages' / stage / 'command.json',
+                       dict(status='COMPLETED', cwd='/original', exit_code=0, command=['python3', *args],
+                            started_utc=stamp(2*i+1), completed_utc=stamp(2*i+2)))
+
+    def test_shared_launcher_is_covered_by_prior_source_freeze(self):
+        self.shared_fixture()
+        self.readback('PASS')
+
+    def test_missing_standalone_launcher_without_shared_freeze_still_fails(self):
+        (self.p2 / 'scripts/start_emulator.py').unlink()
+        self.freeze()
+        self.readback()
+
+    def test_shared_launcher_drift_fails(self):
+        self.shared_fixture()
+        (self.scratch / 'android/scripts/start_emulator.py').write_text('changed')
+        self.readback()
+
+    def test_shared_probe_wrong_device_or_time_fails(self):
+        self.shared_fixture()
+        path = self.scratch / 'stages/p2-readiness/command.json'
+        original = path.read_text()
+        for before, after in [('emulator-5554', 'emulator-5556'), ('00:00:04', '00:00:08')]:
+            with self.subTest(before=before):
+                path.write_text(original.replace(before, after))
+                self.assertEqual(self.module.Reader(self.root).run()['status'], 'FAIL')
 
     def test_empty_freeze_does_not_pass(self):
         self.write(self.p2 / 'EXECUTION_INPUT_FREEZE.json', {'files': []})

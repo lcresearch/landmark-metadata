@@ -371,3 +371,15 @@ the successful device alive for its separately authorized consumer controller.
 Validate with mocked processes and fresh saved-byte readback; preserve the sealed
 run, archive, delivery receipt and original executed sources. No real emulator,
 build, inference, manuscript expansion or merge is authorized by this repair.
+
+## 2026-12-15 UTC — Rebuild after loss of the original machine
+
+Use the December [receipts](../work/rebuild-20261215/evidence-index.json) for
+the current claims. Earlier external paths and checksums identify unavailable
+history. The app and model interventions ran from the reviewed #25 tree.
+The maintained P2 reader now verifies a shared launcher through its pre-run
+source freeze and actual stage commands. Keep the standalone requirement
+for old layouts. Preserve both the original coverage failure and recheck.
+The separate segmentation reconstruction informs the decoder-axis question.
+It does not increase the classifier denominator. Keep backup, reviewer
+access, author verification and submission as separate decisions.
