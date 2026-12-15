@@ -4,7 +4,8 @@ This is a known-outcome, automated rebuild from commit
 `88aed79cccfde6aa9e08ac695384ceca940b05b4` and a review of copies created on
 the same host. See the [observations](CLAIM_EVIDENCE.md), [file identities](evidence-index.json)
 and [restore commands](README.md). Historical raw packages were unavailable.
-Human inspection and verification at a second storage location are pending.
+Human inspection remains pending. The [later R2 receipt](BACKUP.md) documents
+a separate full download and restore of the portable selection.
 
 ## Device work
 

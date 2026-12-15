@@ -131,13 +131,13 @@
   },
   "revision_notes": {
     "path": "work/rebuild-20261215/README.md",
-    "sha256": "dec4fc5086aa2f4455e0adc211b988e633c4689da946f052ae3e86a82d35d958",
-    "bytes": 9529
+    "sha256": "065811d52f874a89caf871fb7a9ee46d0ebc0e64afbc5f5e5603feaadd02725e",
+    "bytes": 9584
   },
   "validation": {
     "path": "work/rebuild-20261215/VALIDATION.md",
-    "sha256": "36008366a24f4dcffb5e74635260012079031bcf349febe4668ce56c1118a053",
-    "bytes": 6045
+    "sha256": "6703743b2823eca9486ae82a635f97035865bebbbc074e1409cdcbdcfd1d01ba",
+    "bytes": 6111
   },
   "venue": {
     "path": "work/rebuild-20261215/venue.md",
@@ -147,7 +147,7 @@
   "feature_branch": "research/portable-evidence-20261215",
   "pr_base": "codex/support770-reconstruction-20261111",
   "merge_policy": "PR only. Explicit authorization required to squash and merge.",
-  "delivery_status": "Local readback. No verified remote deposit or human signature.",
+  "delivery_status": "Private R2 copy downloaded and restored on 2026-12-15. Human review and reviewer deposit pending.",
   "durable_anonymous_deposit": false,
   "new_android_or_model_inference": true,
   "new_saved_byte_review": true,
@@ -181,5 +181,10 @@
     "base": "codex/support770-reconstruction-20261111",
     "head": "research/portable-evidence-20261215",
     "merged": false
+  },
+  "private_backup": {
+    "path": "work/rebuild-20261215/BACKUP.md",
+    "sha256": "5768e58fc0ed84bbaf0c4bdf14bd1e1db9bdd057574b9b7d02d8c750a966f7c1",
+    "bytes": 2868
   }
 }

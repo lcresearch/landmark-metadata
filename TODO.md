@@ -5,10 +5,6 @@ Start with [MEMORY](MEMORY.md) and follow [AGENTS](AGENTS.md).
 
 ## Next actions, in order
 
-- [ ] **Retain a verified off-machine copy now.** Save the December focal and
-  DeepLab selections, review reports and SHA-256 receipts from the delivery.
-  Verify destination digests and rehearse [restore and readback](work/rebuild-20261215/README.md).
-  The current workspace is one failure domain. No backup or public upload is confirmed.
 - [ ] **Review the source PRs.** December work starts from the reviewed head
   of [#25](https://github.com/lcresearch/landmark-metadata/pull/25).
   [#26](https://github.com/lcresearch/landmark-metadata/pull/26) adds the
@@ -22,6 +18,9 @@ Start with [MEMORY](MEMORY.md) and follow [AGENTS](AGENTS.md).
   attendance, registration, deadline time zone, disclosure, author block, citations
   and page count. Remove or independently substantiate historical E5 claims.
   Decide reviewer access separately from backup after a redistribution and privacy review.
+- [x] Retain the [private R2 backup](work/rebuild-20261215/BACKUP.md).
+  Downloaded the complete object and receipt, checked every payload and
+  re-ran the saved-byte reviews. Reviewer distribution is still pending.
 - [x] Verify the [combined archive](work/rebuild-20261215/ARCHIVE.sha256) locally
   and pin the [four files](work/rebuild-20261215/DELIVERY.sha256), including the
   source snapshot and rendered draft. Keep device files and archives outside Git.

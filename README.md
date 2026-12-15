@@ -11,8 +11,10 @@ packages. The original machine is unavailable and no backup was identified.
 The [December record](work/rebuild-20261215/README.md) explains the rerun,
 the initial P2 coverage failure, the shared-launcher correction and the
 [portable evidence receipts](work/rebuild-20261215/evidence-index.json).
-Follow [private backup verification](work/rebuild-20261215/README.md#verify-the-private-backup)
-to check the combined ZIP and its four payloads against the committed digests.
+The [private R2 backup](work/rebuild-20261215/BACKUP.md) passed a complete
+download, checksum comparison and restore. Follow the
+[verification steps](work/rebuild-20261215/README.md#verify-the-private-backup)
+to check a fresh copy against the committed digests.
 
 One classifier, five package conditions and two synthetic inputs separate
 structural acceptance (S), reference-backed display agreement (I) and selected
@@ -30,8 +32,8 @@ for the exact observed stages and limitations.
 
 This repository contains research code, manuscript source and necessary text.
 Models, SDKs, emulators, builds, raw observations and evidence archives stay
-outside Git. The [human handoff](work/rebuild-20261215/ARTIFACT_HANDOFF.md),
-a second verified copy and a reviewer access decision remain open.
+outside Git. The [human handoff](work/rebuild-20261215/ARTIFACT_HANDOFF.md)
+and reviewer access decision remain open.
 
 ## Current code
 

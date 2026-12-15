@@ -47,8 +47,9 @@ for the December transfer. The four files include the readback ZIP frozen at
 original source snapshot inside the ZIP.
 
 Human verification is pending against the [December checklist](work/rebuild-20261215/ARTIFACT_HANDOFF.md).
-Prioritize a second verified copy under an approved access policy. No publication,
-submission or merger follows from local evidence preparation. Keep PR-only delivery,
+The [private R2 backup](work/rebuild-20261215/BACKUP.md) passed full download
+and restore on 15 December. Its receipt updates the earlier local-only status.
+Reviewer distribution, submission and merger remain separate decisions. Keep PR-only delivery,
 squash only with explicit authorization, and keep binaries out of Git.
 
 ## Earlier records and unavailable locators

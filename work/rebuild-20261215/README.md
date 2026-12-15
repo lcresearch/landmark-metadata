@@ -1,6 +1,6 @@
 # December reconstruction and portable evidence
 
-Read [the results and limitations](CLAIM_EVIDENCE.md), [archive identities](evidence-index.json), [author checklist](ARTIFACT_HANDOFF.md), [validation](VALIDATION.md) and [workshop check](venue.md). The [short paper](manuscript/paper.tex) has a placeholder author block. No upload, submission or human verification is implied.
+Read [the results and limitations](CLAIM_EVIDENCE.md), [archive identities](evidence-index.json), [author checklist](ARTIFACT_HANDOFF.md), [validation](VALIDATION.md) and [workshop check](venue.md). The [short paper](manuscript/paper.tex) has a placeholder author block. See the [verified private backup](BACKUP.md) for the later transfer. Author review and submission are pending.
 
 The source for device execution is commit `88aed79cccfde6aa9e08ac695384ceca940b05b4`. The original machine was unavailable. No known backup of the November packages could be identified. We made new observations on 15 December 2026 UTC with prior results known. The two earlier archive receipts identify unavailable material. They cannot be used to regenerate timestamps, historical executions, traces or signatures. The December receipts describe new bytes.
 
