@@ -383,3 +383,29 @@ for old layouts. Preserve both the original coverage failure and recheck.
 The separate segmentation reconstruction informs the decoder-axis question.
 It does not increase the classifier denominator. Keep backup, reviewer
 access, author verification and submission as separate decisions.
+
+## Private evidence storage
+
+Adopted 15 December 2026 UTC after loss of access to the original machine.
+The November checksums could identify files but could not restore their contents.
+Use the following division for subsequent research runs.
+
+| Location | What to retain |
+|---|---|
+| GitHub, through a pull request | Source, protocols, manuscript text, SHA-256 manifests, recovery commands and a dated verification receipt |
+| Cloudflare R2 Standard, private bucket `landmark-metadata-evidence` | Selected evidence packages and their checksum files under a new dated prefix for each run |
+
+Keep older objects intact. If several runs share a date, add a unique run
+identifier. Keep keys, signed links, installed SDKs and emulator images out of
+the portable selection. Keep public access disabled.
+
+For each authorized backup, record the source revision, object keys, sizes,
+digests and exclusions. Download the complete objects, verify them against
+the committed manifests, restore into a fresh directory and compare the
+saved observations. Record any differences and unresolved failures. Update
+the project checklist with the actual outcome. A private backup does not
+authorize reviewer distribution or establish human verification.
+
+The [first verified receipt](../work/rebuild-20261215/BACKUP.md) covers the
+December reconstruction. Its [restore commands](../work/rebuild-20261215/README.md#verify-the-private-backup)
+apply to that selection. The missing historical packages remain unavailable.

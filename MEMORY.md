@@ -6,6 +6,13 @@ Use the [repository map](docs/REPOSITORY_CLEANUP.md) to distinguish maintained
 code from preserved snapshots. This file summarizes current state; dated detail
 belongs in its work record and Git history.
 
+## Evidence storage
+
+Follow the [GitHub and private R2 workflow](docs/DECISIONS.md#private-evidence-storage).
+The [December backup receipt](work/rebuild-20261215/BACKUP.md) identifies the
+bucket, object names and verified scope. Start there when the original workspace
+is unavailable. Use a new prefix for subsequent runs.
+
 ## Current code layout
 
 The 11 November code cleanup puts the focal dependency closure in
