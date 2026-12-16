@@ -6,6 +6,7 @@ the existing execution and publisher-chain audits. It runs no model.
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 import struct
 import zipfile
@@ -22,11 +23,22 @@ def require(ok, reason):
         raise ValueError(reason)
 
 
+def score_word(value):
+    require(type(value) in (int, float), 'Expected a numeric score')
+    try:
+        require(math.isfinite(value), 'Nonfinite score')
+        return struct.unpack('<i', struct.pack('<f', value))[0]
+    except (OverflowError, struct.error) as exc:
+        raise ValueError('Score outside float32 range') from exc
+
+
 def compare(wrapper, heads, raw, reference):
     """Use the position of each wrapper entry and the index of each Task entry."""
-    require(len(heads) == 1 and heads[0]['head_index'] == 0, 'Expected only head zero')
+    require(len(heads) == 1 and type(heads[0]['head_index']) is int
+            and heads[0]['head_index'] == 0, 'Expected only head zero')
     task = heads[0]['categories']
     require(len(wrapper) == len(task) == len(reference) == SIZE, 'Incomplete category coverage')
+    require(len(raw) == SIZE * 4, 'Incomplete wrapper tensor')
     words = struct.unpack(f'<{SIZE}i', raw)
     by_index = {}
     for item in task:
@@ -37,11 +49,12 @@ def compare(wrapper, heads, raw, reference):
     aligned = [by_index[i] for i in range(SIZE)]
     for i, (left, right) in enumerate(zip(wrapper, aligned)):
         require(type(left['list_position']) is int and left['list_position'] == i
+                and type(left['category_index_field']) is int
                 and left['category_index_field'] == -1, 'Unexpected wrapper order or index')
         for item in (left, right):
             require(isinstance(item['label'], str), 'Missing label')
             require(type(item['score_float_bits']) is int
-                    and item['score_float_bits'] == struct.unpack('<i', struct.pack('<f', item['score']))[0],
+                    and item['score_float_bits'] == score_word(item['score']),
                     'Inconsistent score fields')
         require(left['score_float_bits'] == words[i], 'Wrapper raw score differs')
     top = max(range(SIZE), key=lambda i: wrapper[i]['score'])

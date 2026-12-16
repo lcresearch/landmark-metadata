@@ -24,6 +24,10 @@ The last two columns use the same external order. A label is the string from
    starts at 649 on gray and 904 on the patterned input. Comparing the first
    entries pairs different outputs, including on the original package.
 2. Key the wrapper by zero-based tensor order. Its category index field is −1.
+   The packaged getter uses the label iterator and successive float-array
+   positions. We checked all 8,000 wrapper score words in the successful pairs
+   against the corresponding wrapper raw bytes. Task returns categories in
+   descending score order in these records. Use its indices even at tied scores.
    Key Task head 0 by each category's returned index. Require every index from 0
    through 999 exactly once in each list. After this join the returned float32
    words also agree at all positions of all eight pairs. Only the wrapper has
@@ -96,3 +100,32 @@ execution and reference checks remain necessary. The [regression tests](../../te
 use synthetic lists and require no private files. Device records remain private.
 Reviewer access and [human checks H4 and H5](../rebuild-20261215/ARTIFACT_HANDOFF.md)
 are pending.
+
+## Cross-check from the collection streams
+
+After the complete [execution readback](../rebuild-20261215/README.md#inspect-the-portable-copies),
+use a second calculation from the repository root with the same `pack` and
+a fresh external output directory.
+
+```sh
+set -eu
+out="$(mktemp -d)"
+python3 -B work/aist-review-20261215/crosscheck_streams.py "$pack/focal-20261215.zip" > "$out/streams.json"
+sha256sum "$out/streams.json"
+```
+
+The [second reader](crosscheck_streams.py) reads the ten original collection
+streams under `focal/round/P2/executions/primary/*/*/logs/evidence-tar.stdout`.
+It extracts the associated file from each frozen APK, verifies the asset digest
+seen on the device, and joins each returned score directly to its wrapper raw
+bytes. It checks both deletion stacks in the wrapper and the Task cause chain.
+It uses no extracted device JSON, earlier paired output or P3 position table.
+On the same archive its output SHA-256 was
+`e418557147b1c92e32f04077e57a267e8876d6209c3dcea1e07a0e105bc0de9d`.
+
+The extra FlatBuffer byte comparison is specific to the two pinned files.
+Their metadata vectors have different lengths. The reader checks the
+corresponding pointer adjustments and the identical suffix after those vectors.
+Retain the schema-aware P3 graph comparison and the separate card check.
+Both calculations share the same device observations. Neither authenticates
+their historical origin or supplies independent human verification.
