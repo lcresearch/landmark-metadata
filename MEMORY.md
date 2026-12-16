@@ -1,12 +1,20 @@
 # Project continuation
 
-Current as of 15 December 2026 UTC. Read [TODO](TODO.md),
+Current as of 16 December 2026 UTC. Read [TODO](TODO.md),
 [decisions](docs/DECISIONS.md) and [repository policy](AGENTS.md) before work.
 Use the [repository map](docs/REPOSITORY_CLEANUP.md) to distinguish maintained
 code from preserved snapshots. This file summarizes current state; dated detail
 belongs in its work record and Git history.
 
 ## AIST short-paper candidate
+
+The [16 December review](work/aist-review-20261215/REVIEW_20261216.md)
+covered the candidate at `54c5e2f`. The fresh H4 public acquisition reproduces
+the sealed graph comparison and ordered strings. H5 also passes a separate
+calculation from the ten APKs and raw collection streams. The revised draft
+explains the separate execution counts, wrapper key and gray score ties.
+Retain the generated calls and external reference distinction. Reviewer
+access remains the priority. Keep the outside-top-five swap hypothetical.
 
 The [simulated reviews](work/aist-review-20261215/README.md) cover the December
 baseline. The [candidate](work/aist-review-20261215/manuscript/paper.tex) adds

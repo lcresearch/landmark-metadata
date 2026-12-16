@@ -1,6 +1,10 @@
 # AIST 2027 short paper review and revision
 
-15 December 2026. [Revised candidate](manuscript/paper.tex) · [Table I evidence and instructions](EVIDENCE.md) · [Reviewed source](../rebuild-20261215/manuscript/paper.tex) · [Unsigned handoff](../rebuild-20261215/ARTIFACT_HANDOFF.md)
+16 December 2026. [Revised candidate](manuscript/paper.tex) · [Table I evidence and instructions](EVIDENCE.md) · [Original source](../rebuild-20261215/manuscript/paper.tex) · [Unsigned handoff](../rebuild-20261215/ARTIFACT_HANDOFF.md)
+
+Start with the [second round of simulated reviews and H4/H5 audit](REVIEW_20261216.md).
+The review table below covers the original December paper. The second round
+covers the candidate before the 16 December clarifications.
 
 **Editorial recommendation.** Continue with a short testing paper. The most
 useful result for a reviewer is the choice of comparison. Even on the original
@@ -9,7 +13,7 @@ disagreement. Once the keys are aligned, the APIs can still agree on the same
 changed labels. A team approving a vocabulary change needs an authority outside
 the two returns. The existing Support label-count check is prior work.
 
-## What was reviewed
+## First review round on 15 December
 
 Three separate sessions of the same AI model reviewed the same four-page PDF,
 without the project conversation or each other's reviews. Each received the

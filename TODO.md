@@ -1,6 +1,6 @@
 # Current research TODO
 
-Updated 15 December 2026 UTC. This is the single active checklist.
+Updated 16 December 2026 UTC. This is the single active checklist.
 Start with [MEMORY](MEMORY.md) and follow [AGENTS](AGENTS.md).
 
 ## Next actions, in order
@@ -14,15 +14,23 @@ Start with [MEMORY](MEMORY.md) and follow [AGENTS](AGENTS.md).
   [review and responses](work/aist-review-20261215/README.md), [new candidate](work/aist-review-20261215/manuscript/paper.tex)
   and [paired readback](work/aist-review-20261215/EVIDENCE.md). The three AI
   sessions reviewed the baseline PDF. No new inference or human sign-off.
+- [x] **Review [PR #27](https://github.com/lcresearch/landmark-metadata/pull/27)
+  and audit the revised candidate.** The [16 December report](work/aist-review-20261215/REVIEW_20261216.md)
+  records three fresh simulated reviews, malformed-input fixes and automated
+  H4/H5 checks on newly acquired public materials and sealed Android records.
+  No new model execution. A second label swap remains an untested example.
 - [ ] **Author verification.** Resolve the seven [inspection items](work/rebuild-20261215/ARTIFACT_HANDOFF.md)
   against the [current ledger](work/rebuild-20261215/CLAIM_EVIDENCE.md).
   Start with H4 on the reference chain and H5 on the new Table I join and
   deletion stages. Check the shared launcher and separate #770 configuration.
   Record the actual manuscript digest, evidence, date and scope.
+- [ ] **Prepare reviewer access.** Check privacy and redistribution rights
+  for the 16 returned lists, ten wrapper tensors, deletion traces and input
+  identities behind [Table I](work/aist-review-20261215/EVIDENCE.md). Test an
+  approved minimal package separately from the private archive before release.
 - [ ] **Finalize the submission package.** Confirm the [working venue](work/rebuild-20261215/venue.md),
   attendance, registration, deadline time zone, disclosure, author block, citations
-  and page count. Remove or independently substantiate historical E5 claims.
-  Decide reviewer access separately from backup after a redistribution and privacy review.
+  and page count. Keep preflight as supporting context.
 - [x] Retain the [private R2 backup](work/rebuild-20261215/BACKUP.md).
   Downloaded the complete object and receipt, checked every payload and
   re-ran the saved-byte reviews. Reviewer distribution is still pending.

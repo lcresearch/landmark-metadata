@@ -3,11 +3,11 @@
 Source repository for **What Does a Passing Inference Test Guarantee?
 Testing Label Resources in Generated Android Interfaces**.
 
-## Current state — 15 December 2026 UTC
+## Current state — 16 December 2026 UTC
 
 The [AIST short-paper candidate](work/aist-review-20261215/manuscript/paper.tex)
 compares label lists in iteration order, by output index and against an external
-reference. See the [simulated reviews](work/aist-review-20261215/README.md) and
+reference. See the [candidate reviews and H4/H5 audit](work/aist-review-20261215/REVIEW_20261216.md) and
 [paired comparison](work/aist-review-20261215/EVIDENCE.md). This is an editorial
 revision and a post hoc readback of saved returns. Author review is pending.
 

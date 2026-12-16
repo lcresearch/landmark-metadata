@@ -12,7 +12,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-After we rotated a classifier's label file, two Android APIs returned the same label and the same score bits at every output index. Both disagreed with a publisher-linked reference at 999 of 1,000 positions. The edit preserved the graph, weights, generated code and observed wrapper tensors. Deleting one label instead let the generated wrapper finish inference before its category getter threw. Task ImageClassifier rejected the same deletion at construction. Even the original model appeared to disagree across APIs when we compared list order directly. We show how to align the returned categories, where to test access, and when a release decision needs a reference outside the package.
+After we rotated a classifier's label file, two Android APIs returned the same label and the same score bits at every output index. Both disagreed with a publisher-linked reference at 999 of 1,000 positions. The edit preserved the graph, weights, generated code and observed wrapper tensors. When we deleted one label, the generated wrapper completed inference and then threw at its category getter. Task ImageClassifier rejected the same deletion at construction. Even the original model appeared to disagree across APIs when we compared list order directly. We show how to align the returned categories, where to test access, and when a release decision needs a reference outside the package.
 \end{abstract}
 
 \section{The Acceptance Decision}
@@ -26,7 +26,7 @@ We examine one classifier through two Android interfaces. \textbf{RQ1} asks whic
 We distinguish the result of a named structural operation ($S$), agreement of an ordered association with a supplied reference ($I$), and compatibility with the selected decoder ($D$). A decoder can require one label per score without specifying which label belongs first. A missing reference leaves $I$ unresolved. Preservation checks ($P$) establish which factors the intervention held fixed.
 
 \paragraph{Unit and interventions}
-We use one float32 EfficientNet Lite0 version-1 classifier~\cite{efficientnet} with input \code{[1,224,224,3]} and output \code{[1,1000]}. The unit is a model condition and consumer configuration. Replays and inputs are repeated observations. The description control changes the case of a single letter in embedded metadata. E1 deletes the final label. E2 rotates the list left one position, preserving its filename and multiset. Each intervention has a reversal. The two reversals restore the label payload and share one package identity, yielding five distinct byte conditions including the original. Repacking can change ZIP bytes even after restoration.
+We use one float32 EfficientNet Lite0 version-1 classifier~\cite{efficientnet} with input \code{[1,224,224,3]} and output \code{[1,1000]}. The unit is a model condition and consumer configuration. Replays and inputs are repeated observations. The description control changes the case of a single letter in embedded metadata. E1 deletes the final label. E2 rotates the list left one position, preserving its filename and multiset. For each edit we build four wrappers using the original, description control, edited file and reversal. The two reversals restore the label payload and produce identical model packages. Thus eight builds use five distinct model files. Repacking can change ZIP bytes even after restoration.
 
 \paragraph{Executable path}
 Support 0.4.4 generates the Java wrapper. We compile it unchanged with JDK 17 targeting Java 8 and TFLite 2.13.0. The harness calls the generated interface in three steps.
@@ -46,10 +46,10 @@ We compare each working model with the asset in the APK and the bytes read throu
 The eight wrapper builds share one canonical graph and identical code payloads. All 165 non-metadata buffers match. Only the description control changes embedded metadata. In each condition, \code{MetadataPopulator.}\allowbreak\code{populate()} succeeds. So do generation, compilation, packaging, loading and \code{process}. Each raw output equals the original 4,000 bytes for its input.
 
 \paragraph{Generated wrapper}
-Deletion leaves 999 labels for 1,000 scores. In all four deletion observations (two inputs, two phases), the stack passes through the generated category getter. The harness catches an \code{IllegalArgumentException} with the message “Label number 999 mismatch the shape on axis 1”. The 28 remaining observations return 1,000 categories each, including the description control and both reversals. The second phase reuses the same APKs.
+We run each of the eight builds on two inputs and replay the same APKs once, yielding 32 observations. Deletion leaves 999 labels for 1,000 scores. All four deletion calls reach the generated getter after \code{process}. The harness catches an \code{IllegalArgumentException} with the message “Label number 999 mismatch the shape on axis 1”. Each of the other 28 calls returns 1,000 categories.
 
 \paragraph{Same-device comparison}
-We compare two APKs on the same AVD for each of five conditions. One uses the wrapper and the other uses Task Vision/Base 0.4.4. Each pair embeds byte-identical models. On deletion the wrapper again fails at its getter. Task ImageClassifier fails during construction, before \code{classify}. These three entries summarize the Task trace.
+We build two further APKs per condition and run them on the same AVD. One uses the wrapper and the other uses Task Vision/Base 0.4.4. Each pair embeds byte-identical models. On deletion the wrapper again fails at its getter. Task ImageClassifier fails during construction, before \code{classify}. These three entries summarize the Task trace.
 \begin{quote}\small\ttfamily\raggedright
 Call: createFromFileAndOptions\\
 Error: IllegalStateException\\
@@ -78,13 +78,13 @@ Restoration & 999 / 1,000 & 0 / 0 & 0 / 0\\
 \end{table}
 
 \section{When Both APIs Agree}
-The same-device comparison comprises ten configurations. Task rejects deletion before either input, leaving 18 input observations, ten wrapper raw tensors and 16 returned lists. Task combines inference and decoding behind \code{classify}. We compare its returned scores only. Throughout, a label means the string from \code{Category.getLabel()}. Task's separate localized display-name field was empty.
+Table~\ref{tab:pairs} uses only the ten configurations in the separate run. Task rejects deletion before either input, leaving 18 input observations, ten wrapper raw tensors and 16 returned lists. Task combines inference and decoding behind \code{classify}. We compare its returned scores only. Throughout, a label means the string from \code{Category.getLabel()}. Task's separate localized display-name field was empty.
 
 \subsection{List order can create a disagreement}
-Table~\ref{tab:pairs} compares the eight successful pairs. We compared list order and joined these paired returns to the external reference after data collection. On the original package, comparing the first wrapper entry with the first Task entry, then the second with the second, and so on, yields 999 unequal labels on the gray input and 1,000 on the patterned input. The wrapper starts at output zero, “tench”. Task starts at index 649 for gray and 904 for the pattern. A release test that equates these list positions would flag a disagreement even on the original.
+After data collection we compared list order and joined the eight successful pairs to the external reference. On the original package, comparing entries at the same list position yields 999 unequal labels on the gray input and 1,000 on the patterned input. The wrapper starts at output zero, “tench”. Task starts at index 649 for gray and 904 for the pattern. A release test that equates these list positions would flag a disagreement even on the original.
 
 \subsection{Output indices resolve it}
-The generated getter leaves its category index at $-1$ and returns the labels in tensor order. We key each wrapper entry by its zero-based list position. For Task we call \code{setMaxResults(1000)} and key entries from head zero by their returned indices. We require each key from 0 to 999 exactly once on each side. After alignment, all eight pairs agree at every key on both the label and the float32 score bits. This includes both pairs for the rotated package.
+The wrapper's category index is $-1$. In the packaged code, \code{TensorLabel} iterates over labels and takes consecutive scores from the float array~\cite{tensorlabel}. We key the wrapper by zero-based list position and check each score against that position in the raw buffer. Task returns categories in descending score order. The gray input has only 998 distinct score words, so scores cannot serve as unique keys. We call \code{setMaxResults(1000)} and use the indices returned for head zero. We require each key from 0 to 999 exactly once per list. Across all eight pairs, every aligned label and float32 score word agrees.
 
 \subsection{The consumers share a changed association}
 On the patterned input, position 904 keeps the highest score, 0.23542051. Both APIs return “window screen” there on the original and “window shade” after rotation. Across all 1,000 positions, rotation changes 999 strings. Two adjacent positions both contain “maillot”, so position 638 retains its name. The top-five indices stay fixed on both inputs. Inverse rotation restores both complete lists.
@@ -121,10 +121,10 @@ The output shape is \code{[1,257,257,21]} with 21 labels. A rule counting agains
 
 We compiled the generated source unchanged. On a fresh API-30 AVD we ran both consumers once using the same constant-gray image. The wrapper completed \code{process}, then its getter threw “Label number 21 mismatch the shape on axis 1”. Task ImageSegmenter 0.4.4 returned one category mask and 21 labels. These endpoints serve different purposes.
 
-After wrapper instrumentation completed, log retrieval timed out. The controller recorded failed collection and left the scientific result unreached. A fallback transfer preserved the device record, raw buffer and stack. The strict audit still fails. A separate check verified those device bytes against the transfer. We retained the failed audit and report the recovered observation separately. We did not repeat inference.
+After instrumentation, wrapper log retrieval timed out. The controller marked collection failed and the scientific result unreached. A fallback transfer preserved the device record, raw buffer and stack. We verified their bytes against that transfer. The strict audit still fails. We report the recovered observation separately and did not repeat inference.
 
 \section{Implications for Integration Tests}
-Table~\ref{tab:scope} separates three release decisions. First, invoke the operation the application needs. A resource-length check can expose this deletion before inference, but exercising the real call also identifies the point at which the application must handle failure. Record the nested cause.
+Table~\ref{tab:scope} separates three release decisions. First, a static comparison of the packaged list with an approved list can detect both edits here. Calling the actual API additionally tests which labels the application can retrieve and where it must handle a failure. Record the nested cause.
 
 Second, establish a common key before comparing APIs. On the patterned input, a test should compare the first Task category with wrapper entry 904. A test that pairs it with wrapper entry zero compares the labels for two different scores. If an API filters its results, compare the intersection of the key sets, report missing keys on each side and check whether the application requires complete coverage.
 
@@ -138,7 +138,7 @@ The test oracle problem is well established~\cite{oracle}. Numerical differentia
 \paragraph{Evidence and limitations}
 After losing access to the October and November raw packages, we reconstructed these configurations in December 2026. We knew the earlier outcomes. We retained failed readiness probes and a failed coverage check that expected a separate launcher. A revised reader verified the shared launcher against its source freeze and recorded invocation. The list comparisons reuse saved device records. The classifier edits are injected. One classifier and two synthetic inputs support no frequency or accuracy estimate.
 
-We provide a \href{https://github.com/lcresearch/landmark-metadata/blob/df05e194d7c3ae95ab29dbbf693325c6db68c77f/work/aist-review-20261215/EVIDENCE.md}{comparison script and evidence guide}~\cite{audit}. Readers can check the rotation count directly from the external list. Verifying the Android results requires the private archive. Reviewer access and human author verification remain pending. AI assisted programming, analysis and writing.
+Our \href{https://github.com/lcresearch/landmark-metadata/blob/b024c0c5914d8093359fa0e23b4cf11b1be39aee/work/aist-review-20261215/EVIDENCE.md}{evidence guide}~\cite{audit} links both scripts. Readers can verify the rotation count from the external list. Verifying the Android results requires the private archive. Reviewer access and author verification remain pending. AI assisted programming, analysis and writing.
 
 \section{Conclusion}
 A passing inference test can precede a failed category call. Even two successful APIs that agree on every score and label can share a changed mapping. Exercise the required call, match categories by output index and check the labels against a separately approved order.
@@ -180,6 +180,6 @@ Support for Programming Languages and Operating Systems (ASPLOS)}, Volume 2,
 DeepMutation: Mutation Testing of Deep Learning Systems.
 \href{https://arxiv.org/abs/1805.05206v2}{arXiv:1805.05206v2}, 2018.
 
-\bibitem{audit} Study materials. Paired-list comparison, claim map and readback instructions. Revision \code{df05e19}. \url{https://github.com/lcresearch/landmark-metadata/blob/df05e194d7c3ae95ab29dbbf693325c6db68c77f/work/aist-review-20261215/EVIDENCE.md}.
+\bibitem{audit} Study materials. Paired-list comparison, claim map and readback instructions. Revision \code{b024c0c}. \url{https://github.com/lcresearch/landmark-metadata/blob/b024c0c5914d8093359fa0e23b4cf11b1be39aee/work/aist-review-20261215/EVIDENCE.md}.
 \end{thebibliography}
 \end{document}
