@@ -1,10 +1,30 @@
 # Project continuation
 
-Current as of 15 December 2026 UTC. Read [TODO](TODO.md),
+Current as of 16 December 2026 UTC. Read [TODO](TODO.md),
 [decisions](docs/DECISIONS.md) and [repository policy](AGENTS.md) before work.
 Use the [repository map](docs/REPOSITORY_CLEANUP.md) to distinguish maintained
 code from preserved snapshots. This file summarizes current state; dated detail
 belongs in its work record and Git history.
+
+## AIST short-paper candidate
+
+The [16 December review](work/aist-review-20261215/REVIEW_20261216.md)
+covered the candidate at `54c5e2f`. The fresh H4 public acquisition reproduces
+the sealed graph comparison and ordered strings. H5 also passes a separate
+calculation from the ten APKs and raw collection streams. The revised draft
+explains the separate execution counts, wrapper key and gray score ties.
+Retain the generated calls and external reference distinction. Reviewer
+access remains the priority. Keep the outside-top-five swap hypothetical.
+
+The [simulated reviews](work/aist-review-20261215/README.md) cover the December
+baseline. The [candidate](work/aist-review-20261215/manuscript/paper.tex) adds
+a [post hoc comparison](work/aist-review-20261215/EVIDENCE.md) using the same
+eight successful P2 pairs. Iteration order gives 999 or 1,000 label differences
+even on the original. After alignment the two APIs agree on all score words
+and labels. Rotation differs from the external list at 999 positions per API.
+The archived PDF remains the baseline. Use the separate candidate pins in
+[the index](docs/CURRENT_MANUSCRIPT.json) for review. Prioritize H4 and H5.
+All seven human decisions and reviewer delivery remain open.
 
 ## Evidence storage
 
@@ -61,8 +81,8 @@ The #770 strict reader still fails; 135 supplementary checks retain the status
 
 The user authorized squash integration of #25 then #26. #25 is merged at
 `44a5f49423a171e2c2d24e9bd5fd08a56386bfd0` with verified parent and tree.
-#26 now targets main and carries these repairs. Consult its GitHub merged state
-for delivery completion; repository integration does not sign the human audit.
+[#26](https://github.com/lcresearch/landmark-metadata/pull/26) was squash-merged at
+`170ae51fab15b2c1f78b5e6bb4472a1848c19df5` with verified parent and tree.
 
 Use the [combined archive verification steps](work/rebuild-20261215/README.md#verify-the-private-backup)
 for the December transfer. The four files include the readback ZIP frozen at

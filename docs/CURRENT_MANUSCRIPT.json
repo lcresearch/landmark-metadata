@@ -180,7 +180,10 @@
     "url": "https://github.com/lcresearch/landmark-metadata/pull/26",
     "base": "main",
     "head": "research/portable-evidence-20261215",
-    "status_source": "GitHub merged state; reviewed and authorized for squash integration"
+    "merged": true,
+    "merge_method": "squash",
+    "merge_commit_sha": "170ae51fab15b2c1f78b5e6bb4472a1848c19df5",
+    "sole_parent_and_tree_verified": true
   },
   "private_backup": {
     "path": "work/rebuild-20261215/BACKUP.md",
@@ -203,5 +206,63 @@
     "merge_commit_sha": "44a5f49423a171e2c2d24e9bd5fd08a56386bfd0",
     "merge_method": "squash",
     "sole_parent_and_tree_verified": true
+  },
+  "aist_short_candidate": {
+    "status": "PENDING_AUTHOR_REVIEW",
+    "reviewed_baseline_sha256": "da2d816ba86b55d7fca139ffa56f35a1ea4d169b6707e161c39c9185fc25c03b",
+    "reviewed_baseline_pdf_sha256": "38f603ece8e30ffbc480bcb8b0daf26f028786f97531fad2ff3529ebcfbd20c9",
+    "manuscript": {
+      "path": "work/aist-review-20261215/manuscript/paper.tex",
+      "sha256": "c25ba2213d52d708dabe511283bf31a1c8bb0cffde9ffef0aa52aa2934ec558a",
+      "bytes": 22002
+    },
+    "review": {
+      "path": "work/aist-review-20261215/README.md",
+      "sha256": "1f53b1cdcd9e13f5892807046b82197e1278f5649320a524ca4553a21b36ed7b",
+      "bytes": 7199
+    },
+    "paired_guide": {
+      "path": "work/aist-review-20261215/EVIDENCE.md",
+      "sha256": "246a09370a698cf2a68a2c69fbb19881c00690492762a4a40cc157965ca7077b",
+      "bytes": 7438
+    },
+    "paired_reader": {
+      "path": "work/aist-review-20261215/compare_returns.py",
+      "sha256": "e7183033959d3ad57e1e8611e4b5586b791a23bf3db6183e16c38a6ab5cbb7f5",
+      "bytes": 6105
+    },
+    "regression_tests": {
+      "path": "tests/test_aist_returns.py",
+      "sha256": "fd02888f571eeba008f21793f826f4a46eefb401c197652e8fbaa1dc1a95dafd",
+      "bytes": 6082
+    },
+    "comparison_commit": "b024c0c5914d8093359fa0e23b4cf11b1be39aee",
+    "paired_json_sha256": "fdfec03f33ab34a84aab785c4906f2e1198e37fe2dec5dc6dace6207fb742063",
+    "new_android_or_model_inference": false,
+    "post_hoc_saved_return_comparison": true,
+    "pdf_name": "aist-short-candidate-20261216.pdf",
+    "pdf_sha256": "54c59dfd136588f369b310d7825c444af48ff464a8146681cbc46290b68dce05",
+    "pdf_pages": 4,
+    "author_block": "placeholder",
+    "human_verification": "PENDING",
+    "reviewer_access": "PENDING",
+    "reviewed_candidate": {
+      "commit": "54c5e2f49d2214bcc859539aa4336b4bef81cd7c",
+      "source_sha256": "5224c3efd02ecbd84e96828a3d507850ea0edfb3fcca915ffc0681d10208a985",
+      "pdf_sha256": "07b6fc9b2d899c6e9d102459acfda9cc2dbd524b54717afd3e9687503d6ab55b",
+      "date_utc": "2026-12-16",
+      "scope": "AI reviews of candidate before clarifications"
+    },
+    "stream_reader": {
+      "path": "work/aist-review-20261215/crosscheck_streams.py",
+      "sha256": "57512fd5a0ccd50c94b039707e3c05bceab131bfefa3c40dcc81cfe69ab2fa05",
+      "bytes": 11448
+    },
+    "technical_review": {
+      "path": "work/aist-review-20261215/REVIEW_20261216.md",
+      "sha256": "475f38f618362a3d5371a2beab93956f6bdaa42d69d98b9df28ee9309f5b2c13",
+      "bytes": 9405
+    },
+    "stream_json_sha256": "e418557147b1c92e32f04077e57a267e8876d6209c3dcea1e07a0e105bc0de9d"
   }
 }
