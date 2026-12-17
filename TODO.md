@@ -16,8 +16,8 @@ P0–P4 denote priority here. P in the study denotes preservation.
 
 ### P1 · Strengthen the paper
 
-- [ ] **T04** Recompute the exploratory stable score-sort comparison on the eight saved pairs and document the tie rule.
-- [ ] **T05** Add regression tests for tied scores, duplicate labels and sorting.
+- [x] **T04** Recompute [stable score sorting](work/aist-review-20261215/SCORE_ORDER.md) on eight saved pairs. Keeping wrapper tensor order on ties left four label differences per gray pair and none on the pattern.
+- [x] **T05** Add [regression tests](tests/test_aist_score_order.py) for tied scores, duplicate labels, sorting and malformed inputs.
 - [ ] **T06** Explain the separate metadata population check and which bytes reach generation.
 - [ ] **T07** Qualify the #770 model identity and distinguish the decoder conditions.
 - [ ] **T08** Compare ordered-label and package-digest checks.
@@ -27,7 +27,7 @@ P0–P4 denote priority here. P in the study denotes preservation.
 
 ### P2 · Enable reviewer verification
 
-- [ ] **T12** Assemble a minimal private candidate for [Table I](work/aist-review-20261215/EVIDENCE.md) covering 16 lists, ten wrapper tensors, input identities and deletion traces.
+- [ ] **T12** Assemble a minimal private candidate for [Table I](work/aist-review-20261215/SCORE_ORDER.md) covering 16 lists, ten wrapper tensors, input identities and deletion traces.
 - [ ] **T13** Provide a reader that works without the full private archive.
 - [ ] **T14** Test extraction, checksums and recomputation in a clean environment.
 - [ ] **T15** Review privacy, licenses and redistribution rights with the authors.

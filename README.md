@@ -5,10 +5,12 @@ Source repository for **Testing Android Classifier Labels Beyond Inference and C
 ## Current state — 17 December 2026 UTC
 
 The [AIST short-paper candidate](work/aist-review-20261215/manuscript/paper.tex)
-compares label lists in iteration order, by output index and against an external
-reference. See the [candidate reviews and H4/H5 audit](work/aist-review-20261215/REVIEW_20261216.md) and
-[paired comparison](work/aist-review-20261215/EVIDENCE.md). This is an editorial
-revision and a post hoc readback of saved returns. Author review is pending.
+compares the saved Android lists by position, [score rank](work/aist-review-20261215/SCORE_ORDER.md)
+and [class index](work/aist-review-20261215/EVIDENCE.md). On gray, sorting
+left four unequal labels at tied scores. Matching by index resolved all four.
+After rotation, both APIs agreed by index while each differed from the external
+order at 999 positions. This post hoc comparison follows the [candidate reviews
+and H4/H5 audit](work/aist-review-20261215/REVIEW_20261216.md). Author review is pending.
 
 The [15 December baseline](work/rebuild-20261215/manuscript/paper.tex) uses fresh
 classifier executions, after loss of access to the October and November raw
@@ -52,7 +54,7 @@ auxiliary evidence readers are separated from the focal execution in [support](s
 
 | Task | Entry point |
 |---|---|
-| Read the current paper | [Current manuscript source](work/aist-review-20261215/manuscript/paper.tex), [build instructions](work/aist-review-20261215/README.md#rebuild-the-candidate), [Table I](work/aist-review-20261215/EVIDENCE.md), [claim–evidence map](work/rebuild-20261215/CLAIM_EVIDENCE.md) |
+| Read the current paper | [Current manuscript source](work/aist-review-20261215/manuscript/paper.tex), [build instructions](work/aist-review-20261215/README.md#rebuild-the-candidate), [Table I and rank check](work/aist-review-20261215/SCORE_ORDER.md), [claim–evidence map](work/rebuild-20261215/CLAIM_EVIDENCE.md) |
 | Inspect historical reported-case work | [#770 reconstruction](work/support770-reconstruction-20261111/RESULTS.md), [original screening/stop rules](work/case-screening-20261111/SHORTLIST.md); #319 remains unexecuted |
 | Inspect the historical November execution | [Observed results](work/focal-rerun-20261110/RESULTS.md), [runbook and prerequisites](work/focal-rerun-20261110/README.md), [local archive receipt](work/focal-rerun-20261110/delivery-record.json) |
 | Continue the project | [Active TODO](TODO.md), [current memory](MEMORY.md), [decisions](docs/DECISIONS.md), [repository policy](AGENTS.md) |

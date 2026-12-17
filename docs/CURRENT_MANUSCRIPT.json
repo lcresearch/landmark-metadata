@@ -1,7 +1,7 @@
 {
   "repository_path": "work/aist-review-20261215/manuscript/paper.tex",
-  "sha256": "273d0523ec0f9b8d3c974e518b665e59bfdb0e077d4ae9b3b45b718edff8e5a3",
-  "bytes": 22246,
+  "sha256": "d969d20bde6666e658cb929bc8bc3b727f50dc5db225555863c2bfa6b0320b36",
+  "bytes": 22841,
   "derived_from_repository_path": "research/20261004-p2-p3/manuscript/paper.tex",
   "derived_from_sha256": "118ccc9820454f8ac1d3b0416ba456401e5ef3f9e9d0199ba1c59991103ec5a9",
   "editorial_predecessor_companion": {
@@ -100,22 +100,22 @@
   "editorial_predecessor_repository_path": "work/acceptance-paper-revision-20261111/manuscript/paper.tex",
   "editorial_predecessor_sha256": "d3876b7d9279528e479807a8ef2d655ac8061b86b28558e3dafea61a3e4a42aa",
   "editorial_predecessor_bytes": 22617,
-  "scope": "AIST short paper for author review. The comparison commit identifies the evidence guide and readers. The December baseline identifies the archived manuscript and execution.",
+  "scope": "AIST short paper for author review. The cited snapshot covers list, index and reference checks. The current checkout adds score ranks. The December baseline identifies the archived manuscript and execution.",
   "full_companion_status": "HISTORICAL_OCTOBER_ONLY",
   "claim_ledger": {
     "path": "work/rebuild-20261215/CLAIM_EVIDENCE.md",
-    "sha256": "54d22c73ea6c65589abb96052aaad6308b0b64a017e13a46c678935b17ec1e73",
-    "bytes": 9569
+    "sha256": "2d9ecfc251e4ab4c489914b27b6ee1f0e57bc4daf338d9a3764609092de2e4a2",
+    "bytes": 9884
   },
   "claim_crosswalk": {
     "path": "work/rebuild-20261215/CLAIM_EVIDENCE.md",
-    "sha256": "54d22c73ea6c65589abb96052aaad6308b0b64a017e13a46c678935b17ec1e73",
-    "bytes": 9569
+    "sha256": "2d9ecfc251e4ab4c489914b27b6ee1f0e57bc4daf338d9a3764609092de2e4a2",
+    "bytes": 9884
   },
   "artifact_handoff": {
     "path": "work/rebuild-20261215/ARTIFACT_HANDOFF.md",
-    "sha256": "bf3ac1ecd438518b33d97e69cdc534b621e8b0372e8e9290797b50b6c2a53029",
-    "bytes": 4519
+    "sha256": "1f1772fc0145274f681abd3e7de36557a5612d675fb39a40bc0ff93095f32d0b",
+    "bytes": 4715
   },
   "evidence_index": {
     "path": "work/rebuild-20261215/evidence-index.json",
@@ -196,13 +196,13 @@
     "reviewed_baseline_pdf_sha256": "38f603ece8e30ffbc480bcb8b0daf26f028786f97531fad2ff3529ebcfbd20c9",
     "manuscript": {
       "path": "work/aist-review-20261215/manuscript/paper.tex",
-      "sha256": "273d0523ec0f9b8d3c974e518b665e59bfdb0e077d4ae9b3b45b718edff8e5a3",
-      "bytes": 22246
+      "sha256": "d969d20bde6666e658cb929bc8bc3b727f50dc5db225555863c2bfa6b0320b36",
+      "bytes": 22841
     },
     "review": {
       "path": "work/aist-review-20261215/README.md",
-      "sha256": "556d1d95cd3f47810cfdbb96c4722f2fd72aaec495a07d2e1344de1f224d90b5",
-      "bytes": 8003
+      "sha256": "62700e6a9a50c03a744e650cad88cfe2f43eb4fae1c505d24f607a8895c17550",
+      "bytes": 8399
     },
     "paired_guide": {
       "path": "work/aist-review-20261215/EVIDENCE.md",
@@ -223,8 +223,8 @@
     "paired_json_sha256": "fdfec03f33ab34a84aab785c4906f2e1198e37fe2dec5dc6dace6207fb742063",
     "new_android_or_model_inference": false,
     "post_hoc_saved_return_comparison": true,
-    "pdf_name": "aist-short-candidate-20261217.pdf",
-    "pdf_sha256": "1530557bd333f864838a8cc4994b6c7685cb3cffeaef85435c3e217f8006d5eb",
+    "pdf_name": "aist-short-candidate-20261217-t04-t05.pdf",
+    "pdf_sha256": "e9204f2ae23c4460dbdf126fa611d911e10dd74895a17610d8156c9f035c0530",
     "pdf_pages": 4,
     "author_block": "placeholder",
     "human_verification": "PENDING",
@@ -248,15 +248,43 @@
     },
     "stream_json_sha256": "e418557147b1c92e32f04077e57a267e8876d6209c3dcea1e07a0e105bc0de9d",
     "previous_candidate": {
-      "commit": "00c049c454c27b55b524290d313283ddc7058eec",
-      "source_sha256": "c25ba2213d52d708dabe511283bf31a1c8bb0cffde9ffef0aa52aa2934ec558a",
-      "source_bytes": 22002,
-      "pdf_name": "aist-short-candidate-20261216.pdf",
-      "pdf_sha256": "54c59dfd136588f369b310d7825c444af48ff464a8146681cbc46290b68dce05"
+      "commit": "ebd7b9619ee3489a52435491136184f7a422d8f9",
+      "source_sha256": "273d0523ec0f9b8d3c974e518b665e59bfdb0e077d4ae9b3b45b718edff8e5a3",
+      "source_bytes": 22246,
+      "pdf_name": "aist-short-candidate-20261217.pdf",
+      "pdf_sha256": "1530557bd333f864838a8cc4994b6c7685cb3cffeaef85435c3e217f8006d5eb"
+    },
+    "earlier_candidates": [
+      {
+        "commit": "00c049c454c27b55b524290d313283ddc7058eec",
+        "source_sha256": "c25ba2213d52d708dabe511283bf31a1c8bb0cffde9ffef0aa52aa2934ec558a",
+        "source_bytes": 22002,
+        "pdf_name": "aist-short-candidate-20261216.pdf",
+        "pdf_sha256": "54c59dfd136588f369b310d7825c444af48ff464a8146681cbc46290b68dce05"
+      }
+    ],
+    "score_order": {
+      "scope": "Post hoc Table I rank comparison of eight saved P2 pairs. Stable descending wrapper float32 order against the actual Task return.",
+      "guide": {
+        "path": "work/aist-review-20261215/SCORE_ORDER.md",
+        "sha256": "a3d245154f0ba97a473eab4e9a282e61bbbcd028cd8e1764d65d9e5e0975f72d",
+        "bytes": 5491
+      },
+      "reader": {
+        "path": "work/aist-review-20261215/score_order.py",
+        "sha256": "114fddd1a15baa05cb3a0c9bd7288f7c65ccbacab2196e9c7aedc1dbbd5423f9",
+        "bytes": 6968
+      },
+      "regression_tests": {
+        "path": "tests/test_aist_score_order.py",
+        "sha256": "910d9ab29e7589025187d3397631c5fd3ab761b28dd53a93a6fc1236b76724b4",
+        "bytes": 7738
+      },
+      "json_sha256": "bda0ad281a3ebb379526aa83f73a25c0cd91abdd0ec4a3b11d0e05ea3de60381"
     }
   },
-  "base_commit": "00c049c454c27b55b524290d313283ddc7058eec",
-  "feature_branch": "codex/aist-t01-t03",
+  "base_commit": "ebd7b9619ee3489a52435491136184f7a422d8f9",
+  "feature_branch": "codex/aist-t04-t05",
   "new_android_or_model_inference": false,
   "december_baseline": {
     "manuscript": {

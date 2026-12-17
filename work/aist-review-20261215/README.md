@@ -1,6 +1,6 @@
 # AIST 2027 short paper review and revision
 
-17 December 2026. [Current manuscript source](manuscript/paper.tex) · [Table I evidence and instructions](EVIDENCE.md) · [Original source](../rebuild-20261215/manuscript/paper.tex) · [Unsigned handoff](../rebuild-20261215/ARTIFACT_HANDOFF.md)
+17 December 2026. [Current manuscript source](manuscript/paper.tex) · [Table I and score ranks](SCORE_ORDER.md) · [List, index and reference checks](EVIDENCE.md) · [Original source](../rebuild-20261215/manuscript/paper.tex) · [Unsigned handoff](../rebuild-20261215/ARTIFACT_HANDOFF.md)
 
 For author review, use the [current index](../../docs/CURRENT_MANUSCRIPT.json)
 and the [unsigned H1–H7 checklist](../rebuild-20261215/ARTIFACT_HANDOFF.md).
@@ -8,8 +8,11 @@ The review table below covers the 15 December baseline. The
 [second round and technical audit](REVIEW_20261216.md) predate this revision.
 
 The 17 December revision cites the [verified evidence snapshot](https://github.com/lcresearch/landmark-metadata/blob/00c049c454c27b55b524290d313283ddc7058eec/work/aist-review-20261215/EVIDENCE.md).
-That commit identifies the comparison materials. For the manuscript under review,
-use the source in this checkout. RQ1 now asks which public call rejects the
+That commit covers list order, class index and the external reference.
+The [rank supplement](SCORE_ORDER.md) in this checkout recomputes the
+additional column. A stable descending sort of the wrapper leaves four
+unequal labels on gray and none on the pattern. Both gray ties appear in the
+opposite order in Task. Use the manuscript and supplement in this checkout. RQ1 now asks which public call rejects the
 mismatch. Both wrapper harnesses record the label count before inference and
 continue with 999 labels. See C4, C5 and C9 in the [ledger](../rebuild-20261215/CLAIM_EVIDENCE.md).
 This revision uses the saved records. We ran no new inference.
@@ -47,7 +50,7 @@ Page references in the review table refer to that version.
 
 | Concern | Response and remaining limit |
 |---|---|
-| Contribution beyond known checks | Abstract and §§I, IV lead with two ways an API comparison can mislead. Table I uses the same eight successful pairs for three comparisons. The post hoc readback uses existing P2 lists and the P3 reference. It adds no models or executions. |
+| Contribution beyond known checks | Abstract and §§I, IV lead with two ways an API comparison can mislead. Table I compares the same eight pairs three ways across APIs and checks each API against the reference. The post hoc readback uses existing P2 lists and the P3 reference. It adds no models or executions. |
 | Which operation fails | §§II–III give the generated call sequence and separate Task call, outer error and nested diagnosis. Table II separates resource length from getter access. The interpreter integrations still differ. |
 | Association and coverage | §§IV, VI spell out wrapper position, Task index, complete key sets, repeated names and background offset. They also explain how to report partial coverage. A hypothetical swap outside the top five remains unexecuted. We make no claim of superior detection for the observed rotation. |
 | Evidence access | The [guide](EVIDENCE.md) links a public source for the reference arithmetic and an offline reader for the saved returns. Public arithmetic cannot validate private device observations. Redistribution and reviewer access remain open. |
@@ -67,7 +70,8 @@ no claim about the frequency of that situation in deployment.
 2. **H5.** Use [the eight pairs](EVIDENCE.md) and inspect the
    [wrapper](../../experiment/p2/ContractInstrumentation.java) and
    [Task collector](../../experiment/p2/TaskInstrumentation.java). Verify the
-   raw comparison covers the wrapper alone, and trace the two deletion failures.
+   raw comparison covers the wrapper alone. Recheck [the two tied pairs](SCORE_ORDER.md)
+   in each gray list and trace the two deletion failures.
 3. **H1–H3 and H6.** Check execution identity, preservation, controls and
    reversals. Inspect #770's fallback record and the retained collection failure
    before deciding whether to keep that example.
