@@ -191,6 +191,13 @@ class SourceTreeChecks(unittest.TestCase):
         self.assertIn('candidate differs from current manuscript',
                       [f['issue'] for f in self.report()['failures']])
 
+    def test_aist_manuscript_requires_candidate_section(self):
+        name = 'work/aist-review-20261215/manuscript/paper.tex'
+        self.write(name, 'Current source\n')
+        self.current_pointer(name)
+        self.assertIn('missing AIST candidate section',
+                      [f['issue'] for f in self.report()['failures']])
+
     def test_candidate_handoff_cannot_link_an_existing_older_draft(self):
         self.candidate_index(wrong_target=True)
         self.assertIn('candidate review link mismatch', [f['issue'] for f in self.report()['failures']])

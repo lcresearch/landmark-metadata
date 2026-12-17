@@ -216,7 +216,11 @@ def check_current_manuscript(root, rows, counts, failures):
                     nested_pins(child)
         for value in current.values():
             nested_pins(value)
-        if 'aist_short_candidate' in current and not failures:
+        # Earlier manuscript indexes have no AIST section.
+        if ('aist_short_candidate' not in current
+                and Path(current['repository_path']).match('work/aist-review-*/manuscript/paper.tex')):
+            failures.append({'path': str(index.relative_to(root)), 'issue': 'missing AIST candidate section'})
+        elif 'aist_short_candidate' in current and not failures:
             check_candidate(root, current, failures)
     except (KeyError, TypeError, ValueError, OSError) as exc:
         failures.append({'path':str(index.relative_to(root)), 'issue':type(exc).__name__})
