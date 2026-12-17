@@ -1,6 +1,6 @@
 # Project continuation
 
-Current as of 16 December 2026 UTC. Read [TODO](TODO.md),
+Current as of 17 December 2026 UTC. Read [TODO](TODO.md),
 [decisions](docs/DECISIONS.md) and [repository policy](AGENTS.md) before work.
 Use the [repository map](docs/REPOSITORY_CLEANUP.md) to distinguish maintained
 code from preserved snapshots. This file summarizes current state; dated detail
@@ -8,13 +8,24 @@ belongs in its work record and Git history.
 
 ## AIST short-paper candidate
 
+[T01–T03](TODO.md#submission-tasks) identify a single [candidate](work/aist-review-20261215/manuscript/paper.tex)
+for [H1–H7](work/rebuild-20261215/ARTIFACT_HANDOFF.md). Use the top-level source
+and matching `aist_short_candidate` in the [index](docs/CURRENT_MANUSCRIPT.json).
+The 15 December baseline and 16 December draft retain their own identities.
+The paper cites [00c049c](https://github.com/lcresearch/landmark-metadata/commit/00c049c454c27b55b524290d313283ddc7058eec)
+for the comparison materials. Its clean checkout passed the source check and
+both saved-output readers reproduced the indexed digests. In E1 and P2 the
+wrapper recorded 999 labels before inference and rejected deletion at category
+access. Task rejected it at construction. No new inference or human review.
+The next task is T04 on score sorting.
+
 The [16 December review](work/aist-review-20261215/REVIEW_20261216.md)
 covered the candidate at `54c5e2f`. The fresh H4 public acquisition reproduces
 the sealed graph comparison and ordered strings. H5 also passes a separate
 calculation from the ten APKs and raw collection streams. The revised draft
 explains the separate execution counts, wrapper key and gray score ties.
 Retain the generated calls and external reference distinction. Reviewer
-access remains the priority. Keep the outside-top-five swap hypothetical.
+access remains open. Keep the outside-top-five swap hypothetical.
 
 The [simulated reviews](work/aist-review-20261215/README.md) cover the December
 baseline. The [candidate](work/aist-review-20261215/manuscript/paper.tex) adds
@@ -89,7 +100,7 @@ for the December transfer. The four files include the readback ZIP frozen at
 `ca277d4`. Later checksum documentation lives in the repository. Preserve the
 original source snapshot inside the ZIP.
 
-Human verification is pending against the [December checklist](work/rebuild-20261215/ARTIFACT_HANDOFF.md).
+Human verification is pending against the [AIST checklist](work/rebuild-20261215/ARTIFACT_HANDOFF.md).
 The [private R2 backup](work/rebuild-20261215/BACKUP.md) passed full download
 and restore on 15 December. Its receipt updates the earlier local-only status.
 Reviewer distribution, submission and merger remain separate decisions. Keep PR-only delivery,

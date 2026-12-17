@@ -1,9 +1,54 @@
 # Current research TODO
 
-Updated 16 December 2026 UTC. This is the single active checklist.
+Updated 17 December 2026 UTC. This is the single active checklist.
 Start with [MEMORY](MEMORY.md) and follow [AGENTS](AGENTS.md).
 
-## Next actions, in order
+## Submission tasks
+
+Keep each T number after completion. Assign new tasks from T26 onward.
+P0–P4 denote priority here. P in the study denotes preservation.
+
+### P0 · Fix the review target
+
+- [x] **T01** Cite the [verified comparison snapshot](https://github.com/lcresearch/landmark-metadata/blob/00c049c454c27b55b524290d313283ddc7058eec/work/aist-review-20261215/EVIDENCE.md). Check its source tree and both saved-output digests.
+- [x] **T02** Separate observing 999 loaded labels before inference from automatic rejection in [RQ1 and Table II](work/aist-review-20261215/manuscript/paper.tex).
+- [x] **T03** Align the [current index](docs/CURRENT_MANUSCRIPT.json), [build instructions](work/aist-review-20261215/README.md#rebuild-the-candidate) and [unsigned author checklist](work/rebuild-20261215/ARTIFACT_HANDOFF.md). Retain the December baseline separately.
+
+### P1 · Strengthen the paper
+
+- [ ] **T04** Recompute the exploratory stable score-sort comparison on the eight saved pairs and document the tie rule.
+- [ ] **T05** Add regression tests for tied scores, duplicate labels and sorting.
+- [ ] **T06** Explain the separate metadata population check and which bytes reach generation.
+- [ ] **T07** Qualify the #770 model identity and distinguish the decoder conditions.
+- [ ] **T08** Compare ordered-label and package-digest checks.
+- [ ] **T09** Refine the contribution, practical significance and integration-test guidance.
+- [ ] **T10** Review the complete revised four-page layout, citations and tables.
+- [ ] **T11** Submit and independently review the P1 PR and run the full regression suite.
+
+### P2 · Enable reviewer verification
+
+- [ ] **T12** Assemble a minimal private candidate for [Table I](work/aist-review-20261215/EVIDENCE.md) covering 16 lists, ten wrapper tensors, input identities and deletion traces.
+- [ ] **T13** Provide a reader that works without the full private archive.
+- [ ] **T14** Test extraction, checksums and recomputation in a clean environment.
+- [ ] **T15** Review privacy, licenses and redistribution rights with the authors.
+- [ ] **T16** Agree on reviewer access and any private R2 update before sharing.
+
+### P3 · Prepare the submission
+
+- [ ] **T17** Run another independent simulated review of the revised candidate.
+- [ ] **T18** Obtain human decisions on [H1–H7](work/rebuild-20261215/ARTIFACT_HANDOFF.md). Start with H4 and H5. Inspect the shared launcher and separate #770 configuration. Record the reviewed digests, evidence, scope and date.
+- [ ] **T19** Confirm [AIST requirements](work/rebuild-20261215/venue.md), deadline time zone, attendance and registration cost.
+- [ ] **T20** Complete author details, AI disclosure, final materials and page check with the authors.
+- [ ] **T21** Obtain final author approval and submit.
+
+### P4 · Optional research after the short paper
+
+- [ ] **T22** Test explicit axis selection on the #770 decoder path.
+- [ ] **T23** Investigate distinct natural cases under the stopping rules below.
+- [ ] **T24** Assess a consumer-specific extension to E5. Keep preflight ancillary in this paper.
+- [ ] **T25** Consider another framework or runtime.
+
+## Completed reconstruction and reviews
 
 - [x] **Review the source PRs and repair all five findings.** The
   [new audit](work/rebuild-20261215/REVIEW_FIXES.md) passes 265 tests and the
@@ -19,18 +64,6 @@ Start with [MEMORY](MEMORY.md) and follow [AGENTS](AGENTS.md).
   records three fresh simulated reviews, malformed-input fixes and automated
   H4/H5 checks on newly acquired public materials and sealed Android records.
   No new model execution. A second label swap remains an untested example.
-- [ ] **Author verification.** Resolve the seven [inspection items](work/rebuild-20261215/ARTIFACT_HANDOFF.md)
-  against the [current ledger](work/rebuild-20261215/CLAIM_EVIDENCE.md).
-  Start with H4 on the reference chain and H5 on the new Table I join and
-  deletion stages. Check the shared launcher and separate #770 configuration.
-  Record the actual manuscript digest, evidence, date and scope.
-- [ ] **Prepare reviewer access.** Check privacy and redistribution rights
-  for the 16 returned lists, ten wrapper tensors, deletion traces and input
-  identities behind [Table I](work/aist-review-20261215/EVIDENCE.md). Test an
-  approved minimal package separately from the private archive before release.
-- [ ] **Finalize the submission package.** Confirm the [working venue](work/rebuild-20261215/venue.md),
-  attendance, registration, deadline time zone, disclosure, author block, citations
-  and page count. Keep preflight as supporting context.
 - [x] Retain the [private R2 backup](work/rebuild-20261215/BACKUP.md).
   Downloaded the complete object and receipt, checked every payload and
   re-ran the saved-byte reviews. Reviewer distribution is still pending.

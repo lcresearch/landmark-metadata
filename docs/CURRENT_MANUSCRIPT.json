@@ -1,7 +1,7 @@
 {
-  "repository_path": "work/rebuild-20261215/manuscript/paper.tex",
-  "sha256": "da2d816ba86b55d7fca139ffa56f35a1ea4d169b6707e161c39c9185fc25c03b",
-  "bytes": 21452,
+  "repository_path": "work/aist-review-20261215/manuscript/paper.tex",
+  "sha256": "273d0523ec0f9b8d3c974e518b665e59bfdb0e077d4ae9b3b45b718edff8e5a3",
+  "bytes": 22246,
   "derived_from_repository_path": "research/20261004-p2-p3/manuscript/paper.tex",
   "derived_from_sha256": "118ccc9820454f8ac1d3b0416ba456401e5ef3f9e9d0199ba1c59991103ec5a9",
   "editorial_predecessor_companion": {
@@ -97,27 +97,25 @@
     "reviewer": null,
     "signed_at": null
   },
-  "base_commit": "88aed79cccfde6aa9e08ac695384ceca940b05b4",
-  "review_anchor": "88aed79cccfde6aa9e08ac695384ceca940b05b4",
   "editorial_predecessor_repository_path": "work/acceptance-paper-revision-20261111/manuscript/paper.tex",
   "editorial_predecessor_sha256": "d3876b7d9279528e479807a8ef2d655ac8061b86b28558e3dafea61a3e4a42aa",
   "editorial_predecessor_bytes": 22617,
-  "scope": "December classifier execution, six-body reference, same-Android comparison and separate #770 case. November raw evidence unavailable.",
+  "scope": "AIST short paper for author review. The comparison commit identifies the evidence guide and readers. The December baseline identifies the archived manuscript and execution.",
   "full_companion_status": "HISTORICAL_OCTOBER_ONLY",
   "claim_ledger": {
     "path": "work/rebuild-20261215/CLAIM_EVIDENCE.md",
-    "sha256": "c8b727a2609b38fffefe597b0eb36b328a8612faa2029c791eec9457c7d0bb81",
-    "bytes": 9024
+    "sha256": "54d22c73ea6c65589abb96052aaad6308b0b64a017e13a46c678935b17ec1e73",
+    "bytes": 9569
   },
   "claim_crosswalk": {
     "path": "work/rebuild-20261215/CLAIM_EVIDENCE.md",
-    "sha256": "c8b727a2609b38fffefe597b0eb36b328a8612faa2029c791eec9457c7d0bb81",
-    "bytes": 9024
+    "sha256": "54d22c73ea6c65589abb96052aaad6308b0b64a017e13a46c678935b17ec1e73",
+    "bytes": 9569
   },
   "artifact_handoff": {
     "path": "work/rebuild-20261215/ARTIFACT_HANDOFF.md",
-    "sha256": "51cb9dbe94e31513966ed8c024390a4881dbde128ca5fa4ba81c77a82b536053",
-    "bytes": 3717
+    "sha256": "bf3ac1ecd438518b33d97e69cdc534b621e8b0372e8e9290797b50b6c2a53029",
+    "bytes": 4519
   },
   "evidence_index": {
     "path": "work/rebuild-20261215/evidence-index.json",
@@ -131,8 +129,8 @@
   },
   "revision_notes": {
     "path": "work/rebuild-20261215/README.md",
-    "sha256": "ec6ff3b9c4bc159280f035c52385ad7446f53b3c36649ea64d27d11db9507fb6",
-    "bytes": 10352
+    "sha256": "f19ad44d8841dbcba8b0517779c7d9ddf749759bfa7aac1a186f763c1850a90e",
+    "bytes": 10556
   },
   "validation": {
     "path": "work/rebuild-20261215/VALIDATION.md",
@@ -144,15 +142,10 @@
     "sha256": "21e8374f63cc7441615305af14cf6bf1b77b35cbc2c896049d6c00a13133771a",
     "bytes": 1836
   },
-  "feature_branch": "research/portable-evidence-20261215",
   "pr_base": "main",
   "merge_policy": "PR only. Explicit authorization required to squash and merge.",
   "delivery_status": "Private R2 copy downloaded and restored on 2026-12-15. Human review and reviewer deposit pending.",
   "durable_anonymous_deposit": false,
-  "new_android_or_model_inference": true,
-  "new_saved_byte_review": true,
-  "new_jvm_probe": false,
-  "historical_full_p3_search_rerun": false,
   "predecessor_pull_request": {
     "number": 23,
     "url": "https://github.com/lcresearch/landmark-metadata/pull/23",
@@ -174,16 +167,6 @@
     "path": "work/rebuild-20261215/ARCHIVE.sha256",
     "sha256": "0e290d9cae9162753f7d69fe2ff8a4314e1c2e985c24686c7dfa47bbd02680ac",
     "bytes": 97
-  },
-  "pull_request": {
-    "number": 26,
-    "url": "https://github.com/lcresearch/landmark-metadata/pull/26",
-    "base": "main",
-    "head": "research/portable-evidence-20261215",
-    "merged": true,
-    "merge_method": "squash",
-    "merge_commit_sha": "170ae51fab15b2c1f78b5e6bb4472a1848c19df5",
-    "sole_parent_and_tree_verified": true
   },
   "private_backup": {
     "path": "work/rebuild-20261215/BACKUP.md",
@@ -213,13 +196,13 @@
     "reviewed_baseline_pdf_sha256": "38f603ece8e30ffbc480bcb8b0daf26f028786f97531fad2ff3529ebcfbd20c9",
     "manuscript": {
       "path": "work/aist-review-20261215/manuscript/paper.tex",
-      "sha256": "c25ba2213d52d708dabe511283bf31a1c8bb0cffde9ffef0aa52aa2934ec558a",
-      "bytes": 22002
+      "sha256": "273d0523ec0f9b8d3c974e518b665e59bfdb0e077d4ae9b3b45b718edff8e5a3",
+      "bytes": 22246
     },
     "review": {
       "path": "work/aist-review-20261215/README.md",
-      "sha256": "1f53b1cdcd9e13f5892807046b82197e1278f5649320a524ca4553a21b36ed7b",
-      "bytes": 7199
+      "sha256": "556d1d95cd3f47810cfdbb96c4722f2fd72aaec495a07d2e1344de1f224d90b5",
+      "bytes": 8003
     },
     "paired_guide": {
       "path": "work/aist-review-20261215/EVIDENCE.md",
@@ -236,12 +219,12 @@
       "sha256": "fd02888f571eeba008f21793f826f4a46eefb401c197652e8fbaa1dc1a95dafd",
       "bytes": 6082
     },
-    "comparison_commit": "b024c0c5914d8093359fa0e23b4cf11b1be39aee",
+    "comparison_commit": "00c049c454c27b55b524290d313283ddc7058eec",
     "paired_json_sha256": "fdfec03f33ab34a84aab785c4906f2e1198e37fe2dec5dc6dace6207fb742063",
     "new_android_or_model_inference": false,
     "post_hoc_saved_return_comparison": true,
-    "pdf_name": "aist-short-candidate-20261216.pdf",
-    "pdf_sha256": "54c59dfd136588f369b310d7825c444af48ff464a8146681cbc46290b68dce05",
+    "pdf_name": "aist-short-candidate-20261217.pdf",
+    "pdf_sha256": "1530557bd333f864838a8cc4994b6c7685cb3cffeaef85435c3e217f8006d5eb",
     "pdf_pages": 4,
     "author_block": "placeholder",
     "human_verification": "PENDING",
@@ -263,6 +246,42 @@
       "sha256": "475f38f618362a3d5371a2beab93956f6bdaa42d69d98b9df28ee9309f5b2c13",
       "bytes": 9405
     },
-    "stream_json_sha256": "e418557147b1c92e32f04077e57a267e8876d6209c3dcea1e07a0e105bc0de9d"
+    "stream_json_sha256": "e418557147b1c92e32f04077e57a267e8876d6209c3dcea1e07a0e105bc0de9d",
+    "previous_candidate": {
+      "commit": "00c049c454c27b55b524290d313283ddc7058eec",
+      "source_sha256": "c25ba2213d52d708dabe511283bf31a1c8bb0cffde9ffef0aa52aa2934ec558a",
+      "source_bytes": 22002,
+      "pdf_name": "aist-short-candidate-20261216.pdf",
+      "pdf_sha256": "54c59dfd136588f369b310d7825c444af48ff464a8146681cbc46290b68dce05"
+    }
+  },
+  "base_commit": "00c049c454c27b55b524290d313283ddc7058eec",
+  "feature_branch": "codex/aist-t01-t03",
+  "new_android_or_model_inference": false,
+  "december_baseline": {
+    "manuscript": {
+      "path": "work/rebuild-20261215/manuscript/paper.tex",
+      "sha256": "da2d816ba86b55d7fca139ffa56f35a1ea4d169b6707e161c39c9185fc25c03b",
+      "bytes": 21452
+    },
+    "pdf_name": "paper-20261215.pdf",
+    "pdf_sha256": "38f603ece8e30ffbc480bcb8b0daf26f028786f97531fad2ff3529ebcfbd20c9",
+    "base_commit": "88aed79cccfde6aa9e08ac695384ceca940b05b4",
+    "review_anchor": "88aed79cccfde6aa9e08ac695384ceca940b05b4",
+    "feature_branch": "research/portable-evidence-20261215",
+    "new_android_or_model_inference": true,
+    "new_saved_byte_review": true,
+    "new_jvm_probe": false,
+    "historical_full_p3_search_rerun": false,
+    "pull_request": {
+      "number": 26,
+      "url": "https://github.com/lcresearch/landmark-metadata/pull/26",
+      "base": "main",
+      "head": "research/portable-evidence-20261215",
+      "merged": true,
+      "merge_method": "squash",
+      "merge_commit_sha": "170ae51fab15b2c1f78b5e6bb4472a1848c19df5",
+      "sole_parent_and_tree_verified": true
+    }
   }
 }

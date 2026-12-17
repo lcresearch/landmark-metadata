@@ -1,6 +1,6 @@
 # December reconstruction and portable evidence
 
-Read [the results and limitations](CLAIM_EVIDENCE.md), [archive identities](evidence-index.json), [author checklist](ARTIFACT_HANDOFF.md), [validation](VALIDATION.md) and [workshop check](venue.md). The [short paper](manuscript/paper.tex) has a placeholder author block. See the [verified private backup](BACKUP.md) for the later transfer. Author review and submission are pending.
+Read [the results and limitations](CLAIM_EVIDENCE.md), [archive identities](evidence-index.json), [author checklist](ARTIFACT_HANDOFF.md), [validation](VALIDATION.md) and [workshop check](venue.md). The [15 December baseline](manuscript/paper.tex) accompanies the backup. For author review use the [current AIST manuscript](../aist-review-20261215/manuscript/paper.tex) and [candidate build instructions](../aist-review-20261215/README.md#rebuild-the-candidate). See the [verified private backup](BACKUP.md) for the later transfer. Author review and submission are pending.
 
 The source for device execution is commit `88aed79cccfde6aa9e08ac695384ceca940b05b4`. The original machine was unavailable. No known backup of the November packages could be identified. We made new observations on 15 December 2026 UTC with prior results known. The two earlier archive receipts identify unavailable material. They cannot be used to regenerate timestamps, historical executions, traces or signatures. The December receipts describe new bytes.
 
@@ -17,7 +17,7 @@ An integrity result from the original workspace cannot verify a remote copy.
 | `focal-20261215.zip` | 433,259,757 | E1, E2, P2, P3 and the first P2 audit |
 | `deep-20261215.zip` | 54,495,750 | Separate segmentation case, including the collection exception |
 | `readback-20261215.zip` | 1,419,205 | Review outputs, author checklist and source snapshot at `ca277d40592095cedc1acfea0d6a3aa7d674b11a` |
-| `paper-20261215.pdf` | 145,389 | Four-page working draft |
+| `paper-20261215.pdf` | 145,389 | Four-page baseline from 15 December |
 
 Run from the repository root on a machine with GNU coreutils and unzip.
 Point `download` at the directory holding the combined ZIP.

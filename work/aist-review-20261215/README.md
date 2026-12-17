@@ -1,10 +1,18 @@
 # AIST 2027 short paper review and revision
 
-16 December 2026. [Revised candidate](manuscript/paper.tex) · [Table I evidence and instructions](EVIDENCE.md) · [Original source](../rebuild-20261215/manuscript/paper.tex) · [Unsigned handoff](../rebuild-20261215/ARTIFACT_HANDOFF.md)
+17 December 2026. [Current manuscript source](manuscript/paper.tex) · [Table I evidence and instructions](EVIDENCE.md) · [Original source](../rebuild-20261215/manuscript/paper.tex) · [Unsigned handoff](../rebuild-20261215/ARTIFACT_HANDOFF.md)
 
-Start with the [second round of simulated reviews and H4/H5 audit](REVIEW_20261216.md).
-The review table below covers the original December paper. The second round
-covers the candidate before the 16 December clarifications.
+For author review, use the [current index](../../docs/CURRENT_MANUSCRIPT.json)
+and the [unsigned H1–H7 checklist](../rebuild-20261215/ARTIFACT_HANDOFF.md).
+The review table below covers the 15 December baseline. The
+[second round and technical audit](REVIEW_20261216.md) predate this revision.
+
+The 17 December revision cites the [verified evidence snapshot](https://github.com/lcresearch/landmark-metadata/blob/00c049c454c27b55b524290d313283ddc7058eec/work/aist-review-20261215/EVIDENCE.md).
+That commit identifies the comparison materials. For the manuscript under review,
+use the source in this checkout. RQ1 now asks which public call rejects the
+mismatch. Both wrapper harnesses record the label count before inference and
+continue with 999 labels. See C4, C5 and C9 in the [ledger](../rebuild-20261215/CLAIM_EVIDENCE.md).
+This revision uses the saved records. We ran no new inference.
 
 **Editorial recommendation.** Continue with a short testing paper. The most
 useful result for a reviewer is the choice of comparison. Even on the original
@@ -93,4 +101,6 @@ The checked render uses pdfTeX 1.40.26 and IEEEtran.cls SHA-256
 It has four pages including references, with a placeholder author block.
 The second pass produced no undefined references or overfull boxes.
 The [index](../../docs/CURRENT_MANUSCRIPT.json) records this render and its source
-under `aist_short_candidate`. PDF time metadata can vary across builds.
+under `aist_short_candidate`. The top-level path, byte count and SHA-256 identify
+the same TeX source. Rebuilt PDF identifiers and timestamps can vary. Record the
+digest of the exact file inspected.
