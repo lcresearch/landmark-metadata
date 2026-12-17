@@ -114,6 +114,49 @@ def check_memory_hashes(root, rows, counts, failures, warnings, archived=None):
                              'target':row['repository_path']})
 
 
+def check_candidate(root, current, failures):
+    """Keep author review on one draft and cite the verified comparison snapshot."""
+    candidate = current['aist_short_candidate']
+    name = current['repository_path']
+    if candidate['manuscript'] != {
+            'path': name, 'sha256': current['sha256'], 'bytes': current['bytes']}:
+        failures.append({'path': 'docs/CURRENT_MANUSCRIPT.json',
+                         'issue': 'candidate differs from current manuscript'})
+    for path in (current['artifact_handoff']['path'], candidate['review']['path']):
+        page = root / path
+        targets = re.findall(r'\[Current manuscript source\]\(([^)]+)\)', page.read_text())
+        if len(targets) != 1 or (page.parent / targets[0]).resolve() != (root / name).resolve():
+            failures.append({'path': path, 'issue': 'candidate review link mismatch'})
+
+    commit = candidate['comparison_commit']
+    if not re.fullmatch(r'[0-9a-f]{40}', commit):
+        raise ValueError('Expected full comparison commit')
+    url = f"https://github.com/lcresearch/landmark-metadata/blob/{commit}/{candidate['paired_guide']['path']}"
+    paper = (root / name).read_text()
+    if (r'\href{' + url + '}' not in paper or r'\url{' + url + '}' not in paper
+            or r'Revision \code{' + commit[:7] + '}' not in paper):
+        failures.append({'path': name, 'issue': 'comparison citation mismatch'})
+
+    # An intermediate revision can contain the right readers but stale hashes.
+    snapshot = subprocess.run(
+        ['git', '-C', str(root), 'show', commit + ':docs/CURRENT_MANUSCRIPT.json'],
+        capture_output=True)
+    if snapshot.returncode:
+        failures.append({'path': name, 'issue': 'comparison revision unavailable'})
+        return
+    cited = json.loads(snapshot.stdout)['aist_short_candidate']
+    if not isinstance(cited, dict):
+        raise ValueError('Missing comparison manifest')
+    for key in ('paired_guide', 'paired_reader', 'stream_reader', 'regression_tests'):
+        pin = candidate[key]
+        blob = subprocess.run(['git', '-C', str(root), 'cat-file', 'blob', commit + ':' + pin['path']],
+                              capture_output=True)
+        if (blob.returncode or cited.get(key) != pin or len(blob.stdout) != pin['bytes']
+                or hashlib.sha256(blob.stdout).hexdigest() != pin['sha256']):
+            failures.append({'path': name, 'issue': 'comparison snapshot pin mismatch',
+                             'target': key})
+
+
 def check_current_manuscript(root, rows, counts, failures):
     index = root/'docs/CURRENT_MANUSCRIPT.json'
     if not index.is_file():
@@ -173,6 +216,8 @@ def check_current_manuscript(root, rows, counts, failures):
                     nested_pins(child)
         for value in current.values():
             nested_pins(value)
+        if 'aist_short_candidate' in current and not failures:
+            check_candidate(root, current, failures)
     except (KeyError, TypeError, ValueError, OSError) as exc:
         failures.append({'path':str(index.relative_to(root)), 'issue':type(exc).__name__})
 

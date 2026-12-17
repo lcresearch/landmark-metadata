@@ -1,9 +1,8 @@
 # landmark-metadata
 
-Source repository for **What Does a Passing Inference Test Guarantee?
-Testing Label Resources in Generated Android Interfaces**.
+Source repository for **Testing Android Classifier Labels Beyond Inference and Cross-API Agreement**.
 
-## Current state — 16 December 2026 UTC
+## Current state — 17 December 2026 UTC
 
 The [AIST short-paper candidate](work/aist-review-20261215/manuscript/paper.tex)
 compares label lists in iteration order, by output index and against an external
@@ -11,7 +10,7 @@ reference. See the [candidate reviews and H4/H5 audit](work/aist-review-20261215
 [paired comparison](work/aist-review-20261215/EVIDENCE.md). This is an editorial
 revision and a post hoc readback of saved returns. Author review is pending.
 
-The [reviewed short paper](work/rebuild-20261215/manuscript/paper.tex) uses fresh
+The [15 December baseline](work/rebuild-20261215/manuscript/paper.tex) uses fresh
 classifier executions, after loss of access to the October and November raw
 packages. The original machine is unavailable and no backup was identified.
 The [December record](work/rebuild-20261215/README.md) explains the rerun,
@@ -25,7 +24,8 @@ to check a fresh copy against the committed digests.
 One classifier, five package conditions and two synthetic inputs separate
 structural acceptance (S), reference-backed display agreement (I) and selected
 decoder compatibility (D). P checks whether the intended intervention preserved
-computation and code. Deletion fails at the actual getter after process, while
+computation and code. On deletion the wrapper exposes 999 labels before
+inference. Processing succeeds and the category getter rejects the mismatch.
 Task rejects it at construction on the same Android device. Rotation changes
 999 displayed names under equal score bits. The reference concerns display
 order. These observations establish neither task accuracy nor prevalence.
@@ -52,7 +52,7 @@ auxiliary evidence readers are separated from the focal execution in [support](s
 
 | Task | Entry point |
 |---|---|
-| Read the current paper | [Current manuscript source](work/rebuild-20261215/manuscript/paper.tex), [claim–evidence map](work/rebuild-20261215/CLAIM_EVIDENCE.md), [historical October companion](work/label-resource-revision-20261020/manuscript/paper-full.tex) |
+| Read the current paper | [Current manuscript source](work/aist-review-20261215/manuscript/paper.tex), [build instructions](work/aist-review-20261215/README.md#rebuild-the-candidate), [Table I](work/aist-review-20261215/EVIDENCE.md), [claim–evidence map](work/rebuild-20261215/CLAIM_EVIDENCE.md) |
 | Inspect historical reported-case work | [#770 reconstruction](work/support770-reconstruction-20261111/RESULTS.md), [original screening/stop rules](work/case-screening-20261111/SHORTLIST.md); #319 remains unexecuted |
 | Inspect the historical November execution | [Observed results](work/focal-rerun-20261110/RESULTS.md), [runbook and prerequisites](work/focal-rerun-20261110/README.md), [local archive receipt](work/focal-rerun-20261110/delivery-record.json) |
 | Continue the project | [Active TODO](TODO.md), [current memory](MEMORY.md), [decisions](docs/DECISIONS.md), [repository policy](AGENTS.md) |
@@ -74,14 +74,19 @@ These commands check source scope, navigation, syntax, 354 preserved imports
 current/historical manuscript and evidence-index pins, and verifier regressions.
 They do not run model experiments or revalidate excluded raw evidence.
 Historical missing-evidence locators produce warnings; changed imported bytes fail.
-Archive verification requires local Git history containing the fixed pre-cleanup commit.
+Use a full checkout. The archive check reads the pre-cleanup commit. The
+candidate check also verifies that the cited comparison guide, both readers
+and their tests match the indexed files at the cited Git revision.
 
 ## Reproduction and manuscript builds
 
+Build the [current AIST candidate](work/aist-review-20261215/README.md#rebuild-the-candidate).
+The [manuscript index](docs/CURRENT_MANUSCRIPT.json) identifies the source and
+the specific PDF for author review. The private ZIP contains the earlier baseline.
 Use the [December readback guide](work/rebuild-20261215/README.md) for the
 portable packages and the [focal runbook](experiment/RUNBOOK.md) for a fresh
 execution. The [validation record](work/rebuild-20261215/VALIDATION.md) covers
-the rendered draft and tests. [AIST 2027](work/rebuild-20261215/venue.md) is a
+the 15 December baseline and tests. [AIST 2027](work/rebuild-20261215/venue.md) is a
 working target. Venue, authors and submission are unconfirmed. The
 [historical reproduction inventory](docs/reproduction/README.md) preserves
 original external locators and older commands. Choose fresh external directories.

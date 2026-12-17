@@ -140,6 +140,77 @@ class SourceTreeChecks(unittest.TestCase):
         self.write(parent, 'Corrupted P2/P3\n')
         self.assertIn('imported bytes differ', [f['issue'] for f in self.report()['failures']])
 
+    def candidate_index(self, *, stale=False, wrong_link=False, wrong_target=False):
+        def git(*args):
+            return subprocess.check_output(['git', '-C', str(self.root), *args], text=True).strip()
+
+        def pin(name):
+            return {'path': name, 'sha256': self.digest(name), 'bytes': (self.root/name).stat().st_size}
+
+        def save(index):
+            self.write('docs/CURRENT_MANUSCRIPT.json', json.dumps(index))
+
+        # The cited snapshot can have a stale manifest even when the files match.
+        git('init', '-q')
+        tools = {}
+        for key in ('paired_guide', 'paired_reader', 'stream_reader', 'regression_tests'):
+            path = 'work/revision/' + key + '.md'
+            self.write(path, key)
+            tools[key] = pin(path)
+        save({'aist_short_candidate': tools})
+        if stale:
+            self.write(tools['paired_reader']['path'], 'later reader')
+        git('add', '.')
+        git('-c', 'user.name=Test', '-c', 'user.email=test@example.org',
+            'commit', '-q', '--no-gpg-sign', '-m', 'evidence')
+        commit = git('rev-parse', 'HEAD')
+        name = 'work/revision/manuscript/paper.tex'
+        url = f"https://github.com/lcresearch/landmark-metadata/blob/{commit}/{tools['paired_guide']['path']}"
+        link = url.replace(commit, 'main') if wrong_link else url
+        self.write(name, rf'\href{{{link}}}{{guide}} Revision \code{{{commit[:7]}}}. \url{{{url}}}')
+        current = self.current_pointer(name)
+        review = 'work/revision/README.md'
+        handoff = current['artifact_handoff']['path']
+        for doc in [review, handoff]:
+            self.write(doc, '[Current manuscript source](manuscript/paper.tex)\n')
+        if wrong_target:
+            self.write(handoff, '[Current manuscript source](manuscript/paper-full.tex)\n')
+        current['artifact_handoff'] = pin(handoff)
+        current['aist_short_candidate'] = dict(
+            {k: pin(v['path']) for k, v in tools.items()},
+            manuscript=pin(name), review=pin(review), comparison_commit=commit)
+        save(current)
+        return current
+
+    def test_candidate_and_top_level_must_select_same_valid_source(self):
+        current = self.candidate_index()
+        report = self.report()
+        self.assertEqual(report['status'], 'PASS', report)
+        current['aist_short_candidate']['manuscript'] = current['full_companion']
+        self.write('docs/CURRENT_MANUSCRIPT.json', json.dumps(current))
+        self.assertIn('candidate differs from current manuscript',
+                      [f['issue'] for f in self.report()['failures']])
+
+    def test_candidate_handoff_cannot_link_an_existing_older_draft(self):
+        self.candidate_index(wrong_target=True)
+        self.assertIn('candidate review link mismatch', [f['issue'] for f in self.report()['failures']])
+
+    def test_candidate_in_text_link_must_match_cited_revision(self):
+        self.candidate_index(wrong_link=True)
+        self.assertIn('comparison citation mismatch', [f['issue'] for f in self.report()['failures']])
+
+    def test_candidate_rejects_stale_pins_in_cited_git_snapshot(self):
+        self.candidate_index(stale=True)
+        self.assertIn('comparison snapshot pin mismatch', [f['issue'] for f in self.report()['failures']])
+
+    def test_candidate_rejects_replaced_reader_with_updated_local_digest(self):
+        current = self.candidate_index()
+        pin = current['aist_short_candidate']['paired_reader']
+        self.write(pin['path'], 'replacement')
+        pin.update(sha256=self.digest(pin['path']), bytes=len('replacement'))
+        self.write('docs/CURRENT_MANUSCRIPT.json', json.dumps(current))
+        self.assertIn('comparison snapshot pin mismatch', [f['issue'] for f in self.report()['failures']])
+
     def test_each_nested_current_artifact_pin_detects_changed_bytes(self):
         name = 'work/revision/manuscript/paper.tex'
         self.write(name, 'Current source\n')

@@ -95,8 +95,8 @@ the new run still uses maintained readers and preserved producers from older are
 
 | Area | Why it is needed / current entry |
 |---|---|
-| [Current short-paper revision](../work/acceptance-paper-revision-20261111) | Acceptance-focused short TeX, claim map, handoff and build validation; reuses the preceding November evidence index/readbacks; old full companion remains historical |
-| [New focal run](../work/focal-rerun-20261110) | Actual runbook/protocol, setup, collection continuation, P3 core, packaging code, results and archive receipt; start here for a new focal run |
+| [Current short paper](../work/aist-review-20261215/manuscript/paper.tex) | [Build instructions](../work/aist-review-20261215/README.md#rebuild-the-candidate), [comparison evidence](../work/aist-review-20261215/EVIDENCE.md) and [author review](../work/rebuild-20261215/ARTIFACT_HANDOFF.md) |
+| [December reconstruction](../work/rebuild-20261215/README.md) | Read the preserved observations and [claim map](../work/rebuild-20261215/CLAIM_EVIDENCE.md). Use the [focal runbook](../experiment/RUNBOOK.md) for a new execution. |
 | [Input recovery](../work/input-recovery-20261110) | Pinned model/input reconstruction and reference retrieval; supplies prerequisites for the new run |
 | [Repository scripts](../scripts) and [tests](../tests) | Source/import/manuscript integrity, preserved import selection, maintained Android initialization and regression coverage |
 | [Maintained observation reader](../work/observation-review-20261004) | Strict Hand/Task/Android evidence readback; historical exported reader stays unchanged |
