@@ -35,8 +35,11 @@ E5 remains supporting context.
 
 [Support #770](https://github.com/tensorflow/tflite-support/issues/770) concerns
 a segmentation route that the project member described as unsupported. Its
-December reconstruction is a separate boundary case. See the [claim map](work/rebuild-20261215/CLAIM_EVIDENCE.md)
-for the exact observed stages and limitations.
+December reconstruction uses an example model whose identity in the 2022
+report remains unknown. The [generation and decoder checks](work/aist-review-20261215/GENERATION_AND_DECODING.md)
+trace the classifier's saved inputs and explain why two wrapper getters
+throw in the same constructor for different reasons. The [claim map](work/rebuild-20261215/CLAIM_EVIDENCE.md)
+retains the incomplete segmentation collection.
 
 This repository contains research code, manuscript source and necessary text.
 Models, SDKs, emulators, builds, raw observations and evidence archives stay

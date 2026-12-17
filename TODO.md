@@ -18,8 +18,8 @@ P0–P4 denote priority here. P in the study denotes preservation.
 
 - [x] **T04** Recompute [stable score sorting](work/aist-review-20261215/SCORE_ORDER.md) on eight saved pairs. Keeping wrapper tensor order on ties left four label differences per gray pair and none on the pattern.
 - [x] **T05** Add [regression tests](tests/test_aist_score_order.py) for tied scores, duplicate labels, sorting and malformed inputs.
-- [ ] **T06** Explain the separate metadata population check and which bytes reach generation.
-- [ ] **T07** Qualify the #770 model identity and distinguish the decoder conditions.
+- [x] **T06** Trace the [separate population check and generation inputs](work/aist-review-20261215/GENERATION_AND_DECODING.md). All 13 classifier generation commands reference the saved variant. All 18 APK assets match.
+- [x] **T07** Qualify the [#770 reconstruction](work/aist-review-20261215/GENERATION_AND_DECODING.md#t07--what-links-the-segmentation-case-to-770) and distinguish the observed constructor failures from the later category conversion check.
 - [ ] **T08** Compare ordered-label and package-digest checks.
 - [ ] **T09** Refine the contribution, practical significance and integration-test guidance.
 - [ ] **T10** Review the complete revised four-page layout, citations and tables.

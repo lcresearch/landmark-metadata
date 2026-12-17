@@ -28,8 +28,11 @@ We distinguish the result of a named structural operation ($S$), agreement of an
 \paragraph{Unit and interventions}
 We use one float32 EfficientNet Lite0 version-1 classifier~\cite{efficientnet} with input \code{[1,224,224,3]} and output \code{[1,1000]}. The unit is a model condition and consumer configuration. Replays and inputs are repeated observations. The description control changes the case of a single letter in embedded metadata. E1 deletes the final label. E2 rotates the list left one position, preserving its filename and multiset. For each edit we build four wrappers using the original, description control, edited file and reversal. The two reversals restore the label payload and produce identical model packages. Thus eight builds use five distinct model files. Repacking can change ZIP bytes even after restoration.
 
+\paragraph{Structural check}
+We save each variant, then give the same bytes to Support 0.4.4's \code{MetadataPopulator}. It works on a temporary copy~\cite{populator}. Loading the variant's own embedded metadata checks tensor metadata counts. Calling \code{populate()} checks for referenced files. We record success for $S$ only if both steps succeed. We discard the copy.
+
 \paragraph{Executable path}
-Support 0.4.4 generates the Java wrapper. We compile it unchanged with JDK 17 targeting Java 8 and TFLite 2.13.0. The harness follows this generated path.
+We pass the saved file bytes, including the appended label file, to the Support 0.4.4 Java generator. We compile its source unchanged with JDK 17 targeting Java 8 and TFLite 2.13.0. Each APK embeds the same bytes we supplied to generation. The harness uses these calls.
 \begin{quote}\small\ttfamily\raggedright
 model = ContractModel.newInstance(...)\\
 md = model.getMetadata()\\
@@ -45,13 +48,13 @@ An API-30 x86\_64 software Android virtual device (AVD) runs the classifier test
 We compare each working model with the asset in the APK and the bytes read through Android's AssetManager. We compare graph digests after removing the embedded metadata entry and clearing its buffer, and check every other buffer directly. For label edits we also compare the prefix preceding the ZIP, the embedded metadata and the uncompressed label file separately. We check the generated Java, class files, DEX and native payloads independently of the changing model asset.
 
 \section{When Each API Rejects a Missing Label}
-The eight wrapper builds share one canonical graph and identical code payloads. All 165 non-metadata buffers match. Only the description control changes embedded metadata. In each condition, \code{MetadataPopulator.}\allowbreak\code{populate()} succeeds. So do generation, compilation, packaging, loading and \code{process}. Each raw output equals the original 4,000 bytes for its input.
+The eight wrapper builds share one canonical graph and identical code payloads. All 165 non-metadata buffers match. Only the description control changes embedded metadata. All eight population checks succeed. Generation, compilation, packaging, loading and \code{process} also succeed. Each raw output equals the original 4,000 bytes for its input.
 
 \paragraph{Generated wrapper}
 We run each of the eight builds on two inputs and replay the same APKs once, yielding 32 observations. With one label deleted, the harness records 999 labels for 1,000 scores before inference. All four deletion calls complete \code{process}. The category getter then rejects the mismatch. The harness catches an \code{IllegalArgumentException} with the message “Label number 999 mismatch the shape on axis 1”. Each of the other 28 calls returns 1,000 categories.
 
 \paragraph{Same-device comparison}
-We build two further APKs per condition and run them on the same AVD. One uses the wrapper and the other uses Task Vision/Base 0.4.4. Each pair embeds byte-identical models. On deletion the wrapper again fails at its getter. Task ImageClassifier fails during construction, before \code{classify}. These three entries summarize the Task trace.
+All five conditions again pass population and generation in a separate run. For each we run two APKs with identical model bytes on the same AVD. One uses the new wrapper and one uses Task Vision/Base 0.4.4. On deletion the wrapper again fails at its getter. Task ImageClassifier fails during construction, before \code{classify}. These three entries summarize the Task trace.
 \begin{quote}\small\ttfamily\raggedright
 Call: createFromFileAndOptions\\
 Error: IllegalStateException\\
@@ -59,7 +62,7 @@ Cause: IllegalArgumentException
 \end{quote}
 The outer exception mentions a native address. Its nested cause identifies the mismatch between 1,000 classes and 999 labels. A test that retained only the outer exception would lose the resource diagnosis.
 
-The source explains where each check occurs. Task calls \code{CheckAndSetOutputs} during initialization and compares class count with label-map size~\cite{task-classifier}. The wrapper loads labels earlier but constructs \code{TensorLabel} inside the getter. The list constructor selects the first axis larger than one and checks its length. Conversion to a category list also requires this axis to be final~\cite{tensorlabel}. Device, OS and ABI are fixed. Native integrations differ and Task's embedded interpreter version is unknown. The comparison concerns the two complete configurations.
+The source explains where each check occurs. Task calls \code{CheckAndSetOutputs} during initialization and compares class count with label-map size~\cite{task-classifier}. The wrapper loads labels earlier and constructs \code{TensorLabel} inside the getter. Its list constructor selects the first axis of size greater than one and checks the label count against that size~\cite{tensorlabel}. For \code{[1,1000]}, axis 1 is the class axis. Deletion leaves 999 labels, so construction fails before category conversion. Device, OS and ABI are fixed. Native integrations differ and Task's embedded interpreter version is unknown. The comparison concerns the two complete configurations.
 
 \begin{table}[t]
 \caption{Unequal labels per 1,000 entries, gray / patterned. Rank uses stable score sorting of the wrapper. The final column applies to each API by class index. Deletion yielded no pair.}
@@ -107,7 +110,7 @@ For each input and each API, all 1,000 returned labels agree with the reference 
 \toprule
 Property & Assertion & Deleted label & Rotated list\\
 \midrule
-Structural acceptance ($S$) & Populate the embedded metadata & Returns & Returns\\
+Structural acceptance ($S$) & Repopulate a temporary model copy & Returns & Returns\\
 Wrapper label count & Read the count before inference & 999 & 1,000\\
 Numerical regression & Compare wrapper output bytes by input & Identical & Identical\\
 Category access ($D$) & Call the generated getter after processing & Throws & Returns\\
@@ -119,14 +122,18 @@ Approved package identity & Check a trusted digest covering associated files & W
 \end{tabularx}
 \end{table*}
 
-\section{A Boundary Case for Counting Labels}
-Support issue \#770 reported a segmentation getter exception. A project member described this Android Studio generation route as unsupported and recommended Task Library~\cite{support770,support770reply}. We reconstructed the mechanism with the linked DeepLabv3 model. The original reporter's exact versions, input and model digest are unknown.
+\section{When the Decoder Selects a Spatial Axis}
+In March 2022, Support issue \#770 reported a segmentation getter exception. A project member described that Android Studio import route as unsupported and recommended Task Library~\cite{support770,support770reply}.
 
-The output shape is \code{[1,257,257,21]} with 21 labels. A rule counting against the final dimension would accept it. Android Gradle Plugin 7.4.2 ML Model Binding with Gradle 7.5.1 generated a getter using the same Support 0.4.4 list constructor as the classifier. It selects axis 1, of size 257.
+We used the DeepLabV3 \code{metadata/2} file from the TensorFlow Android example~\cite{deeplab}. Its output shape and label count match the report. The server's last-modified date (October 2022) postdates the issue. The reporter's file digest, versions and input remain unknown. We reconstructed the mechanism with Android Gradle Plugin 7.4.2 ML Model Binding and Gradle 7.5.1.
 
-We compiled the generated source unchanged. On a fresh API-30 AVD we ran both consumers once using the same constant-gray image. The wrapper completed \code{process}, then its getter threw “Label number 21 mismatch the shape on axis 1”. Task ImageSegmenter 0.4.4 returned one category mask and 21 labels. These endpoints serve different purposes.
+For output \code{[1,257,257,21]}, counting labels against the final dimension gives a match, 21 for 21. The generated getter uses the same Support 0.4.4 list constructor as the classifier. Here it selects axis 1, a spatial dimension of size 257. The file retains all 21 labels. In the classifier, axis 1 represents classes and deletion shortens the list.
 
-After instrumentation, wrapper log retrieval timed out. The controller marked collection failed and the scientific result unreached. A fallback transfer preserved the device record, raw buffer and stack. We verified their bytes against that transfer. The strict audit still fails. We report the recovered observation separately and did not repeat inference.
+We compiled the generated source unchanged. On a fresh API-30 AVD, both consumers ran once on the same gray image. After \code{process} succeeded, the wrapper getter threw “Label number 21 mismatch the shape on axis 1”. Task ImageSegmenter 0.4.4 returned one category mask and 21 labels. A mask assigns a category to each pixel.
+
+Both wrapper getters fail in the \code{TensorLabel} constructor. Neither reaches \code{getCategoryList()}, which recomputes the first axis of size greater than one, requires it to be last and checks for one scalar per label~\cite{tensorlabel}. By inspection, the segmentation shape also violates this later axis requirement.
+
+After instrumentation, wrapper log retrieval timed out. The controller recorded \code{FAIL} for collection and \code{NOT\_REACHED} for the scientific result. The strict audit still fails. We verified the device record, raw buffer and stack against a fallback transfer and report that observation separately. We did not repeat inference.
 
 \section{Implications for Integration Tests}
 Table~\ref{tab:scope} separates three release decisions. First, a static comparison of the packaged list with an approved list can detect both edits here. For this wrapper, a caller can compare the loaded count with the expected 1,000 before inference. Exercise category access to test the returned mapping and locate automatic rejection. Record the nested cause.
@@ -148,11 +155,12 @@ Our \href{https://github.com/lcresearch/landmark-metadata/blob/00c049c454c27b55b
 \section{Conclusion}
 A passing inference test can precede a failed category call. Even two successful APIs that agree on every score and label can share a changed mapping. Exercise the required call, match categories by output index and check the labels against a separately approved order.
 
-\IEEEtriggeratref{13}
-\begin{thebibliography}{18}\small\raggedright
+\IEEEtriggeratref{9}
+\begin{thebibliography}{20}\small\raggedright
 \bibitem{schema} TensorFlow Lite Support. \emph{Metadata schema}, v0.4.4. \url{https://github.com/tensorflow/tflite-support/blob/v0.4.4/tensorflow_lite_support/metadata/metadata_schema.fbs}.
 \bibitem{codegen-doc} Google AI Edge. \emph{Generate model interfaces with metadata}. \url{https://developers.google.com/edge/litert/android/metadata/codegen}.
 \bibitem{efficientnet} MediaPipe Models. \emph{EfficientNet Lite0, float32, version 1}. \url{https://storage.googleapis.com/mediapipe-models/image_classifier/efficientnet_lite0/float32/1/efficientnet_lite0.tflite}.
+\bibitem{populator} TensorFlow Lite Support. \emph{MetadataPopulator}, v0.4.4. See the metadata checks and the temporary file in the buffer constructor. \url{https://github.com/tensorflow/tflite-support/blob/133228616ca14e1b64c03f6a0ea8610f41a60783/tensorflow_lite_support/metadata/python/metadata.py}.
 \bibitem{task-classifier} TensorFlow Lite Support. \emph{ImageClassifier Java/JNI/C++ implementation}, v0.4.4, commit \code{133228616ca14e1b64c03f6a0ea8610f41a60783}. The evidence map records selected source/dependency identities. \url{https://github.com/tensorflow/tflite-support/blob/133228616ca14e1b64c03f6a0ea8610f41a60783/tensorflow_lite_support/cc/task/vision/image_classifier.cc}.
 \bibitem{tensorlabel} TensorFlow Lite Support. \emph{TensorLabel.java}, v0.4.4. Selected source/binary identities are recorded in the evidence map. \url{https://github.com/tensorflow/tflite-support/blob/v0.4.4/tensorflow_lite_support/java/src/java/org/tensorflow/lite/support/label/TensorLabel.java}.
 \bibitem{tfhub-lite-card} TensorFlow Hub. \emph{EfficientNet Lite0 fp32/2 model card}. Catalog commit \code{81fdea8ffa53b5acbd66a012d17fb8f9602c714b}. \url{https://github.com/tensorflow/tfhub.dev/blob/81fdea8ffa53b5acbd66a012d17fb8f9602c714b/assets/docs/tensorflow/models/efficientnet/lite0/fp32/lite/2.md}.
@@ -167,6 +175,7 @@ Opened March 28, 2022.
 Reply to TensorFlow Lite Support issue \#770, April 25, 2022.
 Project member reply.
 \url{https://github.com/tensorflow/tflite-support/issues/770#issuecomment-1108777779}.
+\bibitem{deeplab} TensorFlow Examples. \emph{Android image segmentation model download}. Reconstructed asset SHA-256 prefix \code{9711334db2b0}. \url{https://github.com/tensorflow/examples/blob/2cd83cb865498a4d5edda2d2bdbd827d21c272fd/lite/examples/image_segmentation/android/app/download_models.gradle}.
 \bibitem{oracle} E. T. Barr, M. Harman, P. McMinn, M. Shahbaz, and S. Yoo. The Oracle Problem in Software Testing: A Survey. \emph{IEEE Transactions on Software Engineering}, 41(5), 507--525, 2015. \href{https://doi.org/10.1109/TSE.2014.2372785}{doi:10.1109/TSE.2014.2372785}.
 \bibitem{nnsmith} Jiawei Liu et al.
 NNSmith: Generating Diverse and Valid Test Cases for Deep Learning Compilers.
