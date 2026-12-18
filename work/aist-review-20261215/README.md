@@ -77,6 +77,11 @@ no claim about the frequency of that situation in deployment.
 
 ## Author decisions before submission
 
+The [T10–T11 review](REVIEW_20261218.md) checks the full render, references,
+tables and PR #31 source. It records two presentation corrections and 312
+passing tests. The separate agent checks found no blocking issue within
+their recorded scope. The author decisions below remain unsigned.
+
 1. **H4.** Follow the catalog parent and artifact comparison in
    [C8](../rebuild-20261215/CLAIM_EVIDENCE.md). Check the external file,
    background instruction and date limitation. If the bridge is insufficient,

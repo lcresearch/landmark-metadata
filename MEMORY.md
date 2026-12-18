@@ -45,7 +45,14 @@ external list matched the preserved inputs. Both static checks distinguished
 the two edits. Only the digest also flagged the description control and
 restoration, whose eight changed bytes are ZIP timestamps. The paper explains
 how executing the public calls locates rejection and tests the exposed mapping.
-No new inference. T10 is next. Reviewer access and human review remain open.
+No new inference.
+
+[T10–T11](work/aist-review-20261215/REVIEW_20261218.md) review PR #31's
+code, references, numerical tables and four-page render. Separate agent checks
+found no blocking issue. All 312 regression tests passed. Table II now identifies
+host population explicitly, and reference 2 uses the document's exact title.
+The numerical cells are unchanged. T12–T14 are next, preparing a minimal
+reviewer package and testing its extraction. Access and human review remain open.
 
 The [16 December review](work/aist-review-20261215/REVIEW_20261216.md)
 covered the candidate at `54c5e2f`. The fresh H4 public acquisition reproduces

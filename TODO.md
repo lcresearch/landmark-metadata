@@ -22,8 +22,8 @@ P0–P4 denote priority here. P in the study denotes preservation.
 - [x] **T07** Qualify the [#770 reconstruction](work/aist-review-20261215/GENERATION_AND_DECODING.md#t07--what-links-the-segmentation-case-to-770) and distinguish the observed constructor failures from the later category conversion check. R03 traces axis selection in the `List` constructor and rejection in the `Map` constructor.
 - [x] **T08** Compare [ordered labels and whole-package SHA-256](work/aist-review-20261215/PACKAGE_CHECKS.md) for five conditions. Public reconstruction and restored files gave identical reports. Restoration differed from the original only in eight ZIP timestamp bytes.
 - [x] **T09** Revise [the short paper](work/aist-review-20261215/manuscript/paper.tex) around the release decision. Table II separates the two static checks from evidence of rejection stage, key coverage and returned labels. Keep E5 as supporting context.
-- [ ] **T10** Review the complete revised four-page layout, citations and tables.
-- [ ] **T11** Submit and independently review the P1 PR and run the full regression suite.
+- [x] **T10** Review the [four-page layout, 21 references and both tables](work/aist-review-20261215/REVIEW_20261218.md). Clarify host metadata population and correct the code-generation document title. Numerical results are unchanged.
+- [x] **T11** Submit and independently review [PR #31](https://github.com/lcresearch/landmark-metadata/pull/31). Separate agent checks found no blocking issue, and all 312 tests passed. Human verification remains pending.
 
 ### P2 · Enable reviewer verification
 

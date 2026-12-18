@@ -18,6 +18,12 @@ all four departures from the original, including the restored package. Only
 the deletion and rotation differ from the external display sequence. The
 Android records locate rejection and show which labels reached each caller.
 
+The [18 December review](work/aist-review-20261215/REVIEW_20261218.md)
+checks the complete four-page render, all 21 reference identities and both
+numerical tables. Separate agent checks found no blocking issue, and 312 tests
+passed. It clarifies host metadata population and the title of reference 2.
+Author verification and reviewer access remain pending.
+
 The [15 December baseline](work/rebuild-20261215/manuscript/paper.tex) uses fresh
 classifier executions, after loss of access to the October and November raw
 packages. The original machine is unavailable and no backup was identified.

@@ -1,7 +1,7 @@
 {
   "repository_path": "work/aist-review-20261215/manuscript/paper.tex",
-  "sha256": "284175ba9d294e85d0b4fd3dd11e6073e8020a9267e05af34808aee0ba612d06",
-  "bytes": 25333,
+  "sha256": "afb5062f8492dd1f74172a0a7592048edd6b0b8c196aef278b8fddfbeb86ee26",
+  "bytes": 25370,
   "derived_from_repository_path": "research/20261004-p2-p3/manuscript/paper.tex",
   "derived_from_sha256": "118ccc9820454f8ac1d3b0416ba456401e5ef3f9e9d0199ba1c59991103ec5a9",
   "editorial_predecessor_companion": {
@@ -196,13 +196,13 @@
     "reviewed_baseline_pdf_sha256": "38f603ece8e30ffbc480bcb8b0daf26f028786f97531fad2ff3529ebcfbd20c9",
     "manuscript": {
       "path": "work/aist-review-20261215/manuscript/paper.tex",
-      "sha256": "284175ba9d294e85d0b4fd3dd11e6073e8020a9267e05af34808aee0ba612d06",
-      "bytes": 25333
+      "sha256": "afb5062f8492dd1f74172a0a7592048edd6b0b8c196aef278b8fddfbeb86ee26",
+      "bytes": 25370
     },
     "review": {
       "path": "work/aist-review-20261215/README.md",
-      "sha256": "445a29edaa6c12196365861629a2667aa659468f9b9cc02db6a5ec011b4d1be5",
-      "bytes": 9651
+      "sha256": "16e055107664b551953efd776cc73805f5043e005f6501abf932a9ef63616d39",
+      "bytes": 9943
     },
     "paired_guide": {
       "path": "work/aist-review-20261215/EVIDENCE.md",
@@ -223,8 +223,8 @@
     "paired_json_sha256": "fdfec03f33ab34a84aab785c4906f2e1198e37fe2dec5dc6dace6207fb742063",
     "new_android_or_model_inference": false,
     "post_hoc_saved_return_comparison": true,
-    "pdf_name": "aist-short-candidate-20261218-t08-t09.pdf",
-    "pdf_sha256": "c4bf048fbca8ab7f4197c7e3c6ab3a1ca9bcfe13cf2b7b84a21a387f397f90cd",
+    "pdf_name": "aist-short-candidate-20261218-t10-t11.pdf",
+    "pdf_sha256": "41f19f1ad8fa1b7d7e5864c02f77c85cc3dc51803ed4ecf38e67c432248da05f",
     "pdf_pages": 4,
     "author_block": "placeholder",
     "human_verification": "PENDING",
@@ -248,11 +248,11 @@
     },
     "stream_json_sha256": "e418557147b1c92e32f04077e57a267e8876d6209c3dcea1e07a0e105bc0de9d",
     "previous_candidate": {
-      "commit": "5a0582a511ff6447c64ce1ccd93a3ee4b370d9d2",
-      "source_sha256": "9059eb35fd0095ed5a5f82fd18f95f4e31754427c94d34e18527ddd96ab99377",
-      "source_bytes": 24689,
-      "pdf_name": "aist-short-candidate-20261218-r01-r03.pdf",
-      "pdf_sha256": "af30d4323c51cc52c7f9353901cc5faa9a9cd50e3a9e04828dd5c56ce67e480e"
+      "commit": "9cf5035201d1df2a4f82619aa5e8c0cc1d745535",
+      "source_sha256": "284175ba9d294e85d0b4fd3dd11e6073e8020a9267e05af34808aee0ba612d06",
+      "source_bytes": 25333,
+      "pdf_name": "aist-short-candidate-20261218-t08-t09.pdf",
+      "pdf_sha256": "c4bf048fbca8ab7f4197c7e3c6ab3a1ca9bcfe13cf2b7b84a21a387f397f90cd"
     },
     "earlier_candidates": [
       {
@@ -282,6 +282,13 @@
         "source_bytes": 24622,
         "pdf_name": "aist-short-candidate-20261217-t06-t07.pdf",
         "pdf_sha256": "85bc0752e4522f03237ed877a74a4e5ca1ed9239715ea84c3478490c7149e47b"
+      },
+      {
+        "commit": "5a0582a511ff6447c64ce1ccd93a3ee4b370d9d2",
+        "source_sha256": "9059eb35fd0095ed5a5f82fd18f95f4e31754427c94d34e18527ddd96ab99377",
+        "source_bytes": 24689,
+        "pdf_name": "aist-short-candidate-20261218-r01-r03.pdf",
+        "pdf_sha256": "af30d4323c51cc52c7f9353901cc5faa9a9cd50e3a9e04828dd5c56ce67e480e"
       }
     ],
     "score_order": {
@@ -345,6 +352,20 @@
         "bytes": 4510
       },
       "json_sha256": "40f46e5c565a393e0e348b22ecb0d6a3295c022c49f2a99f24cee858bd32e8a2"
+    },
+    "pr31_review": {
+      "report": {
+        "path": "work/aist-review-20261215/REVIEW_20261218.md",
+        "sha256": "82412bbfd58f61e377f3fb8138085178d5b5e8667e44687005908d1711a41d8b",
+        "bytes": 8928
+      },
+      "reviewed_commit": "9cf5035201d1df2a4f82619aa5e8c0cc1d745535",
+      "review_kind": "Separate agent code, citation and table audits with coordinating layout and regression checks",
+      "tests_passed": 312,
+      "table_data_cells_verified": 61,
+      "reference_identities_checked": 21,
+      "human_verification": "PENDING",
+      "new_android_or_model_inference": false
     }
   },
   "base_commit": "5a0582a511ff6447c64ce1ccd93a3ee4b370d9d2",

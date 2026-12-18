@@ -103,7 +103,7 @@ We compare the publisher model with a TFHub Lite0 fp32/2 artifact. The ordered g
 For each input and each API, all 1,000 returned labels agree with the reference on the original, description control and restoration. Rotation agrees at only one position. This comparison uses a later catalog snapshot and pinned bytes from an unversioned label URL. It establishes agreement with the referenced strings. Stable class identifiers, training lineage and prediction accuracy remain open.
 
 \begin{table*}[t]
-\caption{File checks and Android observations for the five packages. The first two rows are post hoc file comparisons. The rest use the separate same-device study. Per-input results hold on both inputs where reached.}
+\caption{File checks and Android observations for the five packages. The first two rows are post hoc file comparisons. The remaining rows cover host preparation and the separate same-device run. Per-input results hold on both inputs where reached.}
 \label{tab:scope}
 \centering\small
 \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}lllll@{}}
@@ -113,7 +113,7 @@ Check & Original & Description & Deletion & Rotation & Restoration\\
 Whole-file SHA-256 vs.\ original & Equal & Different & Different & Different & Different\\
 Packaged order vs.\ reference & Match & Match & 1 missing & 999 differ & Match\\
 \midrule
-Metadata population ($S$) & Pass & Pass & Pass & Pass & Pass\\
+Host metadata population ($S$) & Pass & Pass & Pass & Pass & Pass\\
 Wrapper label count before inference & 1,000 & 1,000 & 999 & 1,000 & 1,000\\
 Wrapper output bytes vs.\ original & Equal & Equal & Equal & Equal & Equal\\
 Generated category getter ($D$) & Returns & Returns & Throws & Returns & Returns\\
@@ -164,7 +164,7 @@ Both file checks detected the two edits. Running the public calls exposed a fail
 \IEEEtriggeratref{9}
 \begin{thebibliography}{21}\small\raggedright
 \bibitem{schema} TensorFlow Lite Support. \emph{Metadata schema}, v0.4.4. \url{https://github.com/tensorflow/tflite-support/blob/v0.4.4/tensorflow_lite_support/metadata/metadata_schema.fbs}.
-\bibitem{codegen-doc} Google AI Edge. \emph{Generate model interfaces with metadata}. \url{https://developers.google.com/edge/litert/android/metadata/codegen}.
+\bibitem{codegen-doc} Google AI Edge. \emph{Generate model interfaces using metadata}. \url{https://developers.google.com/edge/litert/android/metadata/codegen}.
 \bibitem{efficientnet} MediaPipe Models. \emph{EfficientNet Lite0, float32, version 1}. \url{https://storage.googleapis.com/mediapipe-models/image_classifier/efficientnet_lite0/float32/1/efficientnet_lite0.tflite}.
 \bibitem{populator} TensorFlow Lite Support. \emph{MetadataPopulator}, v0.4.4. See the metadata checks and the temporary file in the buffer constructor. \url{https://github.com/tensorflow/tflite-support/blob/133228616ca14e1b64c03f6a0ea8610f41a60783/tensorflow_lite_support/metadata/python/metadata.py}.
 \bibitem{task-classifier} TensorFlow Lite Support. \emph{ImageClassifier Java/JNI/C++ implementation}, v0.4.4, commit \code{133228616ca14e1b64c03f6a0ea8610f41a60783}. The evidence map records selected source/dependency identities. \url{https://github.com/tensorflow/tflite-support/blob/133228616ca14e1b64c03f6a0ea8610f41a60783/tensorflow_lite_support/cc/task/vision/image_classifier.cc}.
