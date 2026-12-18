@@ -24,6 +24,12 @@ mismatch. Both wrapper harnesses record the label count before inference and
 continue with 999 labels. See C4, C5 and C9 in the [ledger](../rebuild-20261215/CLAIM_EVIDENCE.md).
 This revision uses the saved records. We ran no new inference.
 
+The [file comparison](PACKAGE_CHECKS.md) reproduces the first two rows of
+Table II using public inputs. Section VI distinguishes an exact-file policy
+from review of an updated mapping. The contribution is evidence of which
+operation fails and how to interpret agreement between consumers that read
+the same file. Both static checks already distinguish the two label edits.
+
 **Editorial recommendation.** Continue with a short testing paper. The most
 useful result for a reviewer is the choice of comparison. Even on the original
 asset, comparing categories in the order two APIs return them can suggest a
@@ -58,17 +64,23 @@ Page references in the review table refer to that version.
 | Concern | Response and remaining limit |
 |---|---|
 | Contribution beyond known checks | Abstract and §§I, IV lead with two ways an API comparison can mislead. Table I compares the same eight pairs three ways across APIs and checks each API against the reference. The post hoc readback uses existing P2 lists and the P3 reference. It adds no models or executions. |
+| Strong static baselines | [Table II](PACKAGE_CHECKS.md) compares SHA-256 of the complete model with the original and the ordered resource with the external strings. The restored package matches the strings but differs in eight timestamp bytes. The receiver of a new package must decide which changes to allow. |
 | Which operation fails | §§II–III give the generated call sequence and separate Task call, outer error and nested diagnosis. Table II separates resource length from getter access. The interpreter integrations still differ. |
 | Association and coverage | §§IV, VI spell out wrapper position, Task index, complete key sets, repeated names and background offset. They also explain how to report partial coverage. A hypothetical swap outside the top five remains unexecuted. We make no claim of superior detection for the observed rotation. |
 | Evidence access | The [guide](EVIDENCE.md) links a public source for the reference arithmetic and an offline reader for the saved returns. Public arithmetic cannot validate private device observations. Redistribution and reviewer access remain open. |
 | Space and scope | §V retains #770 as a separate decoder-axis example, including the failed strict collection check. §VII treats preflight as a possible earlier check. It makes no new E5 effectiveness claim. The December reconstruction excluded Hand and external screening. Their historical results stay outside this candidate. |
 
 The main remaining rejection risk is significance. A skeptical reader may
-still find both edits predictable. The paper asks who should approve a replacement
-mapping when two consumers agree and the package legitimately changes. It makes
+still find both edits predictable. The paper separates three decisions about
+package identity, vocabulary approval and the public call a release must support. It makes
 no claim about the frequency of that situation in deployment.
 
 ## Author decisions before submission
+
+The [T10–T11 review](REVIEW_20261218.md) checks the full render, references,
+tables and PR #31 source. It records two presentation corrections and 312
+passing tests. The separate agent checks found no blocking issue within
+their recorded scope. The author decisions below remain unsigned.
 
 1. **H4.** Follow the catalog parent and artifact comparison in
    [C8](../rebuild-20261215/CLAIM_EVIDENCE.md). Check the external file,
@@ -80,7 +92,8 @@ no claim about the frequency of that situation in deployment.
    raw comparison covers the wrapper alone. Recheck [the two tied pairs](SCORE_ORDER.md)
    in each gray list and trace the two deletion failures.
 3. **H1–H3 and H6.** Check execution identity, preservation, controls and
-   reversals. Check the generator command paths and model assets.
+   reversals. Reproduce [the two file checks](PACKAGE_CHECKS.md) and inspect
+   the timestamp offsets. Check the generator command paths and model assets.
    Inspect #770's acquisition date, constructor stack, fallback record and
    retained collection failure before deciding whether to keep that example.
 4. **H7.** Decide access rights, citations, author details, AI disclosure and

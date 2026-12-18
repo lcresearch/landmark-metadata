@@ -12,21 +12,21 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-After we rotated a classifier's label file, two Android APIs returned the same label and the same score bits at every output index. Both disagreed with a publisher-linked reference at 999 of 1,000 positions. The edit preserved the graph, weights, generated code and observed wrapper tensors. When we deleted one label, the generated wrapper completed inference and then threw at its category getter. Task ImageClassifier rejected the same deletion at construction. On one input, a stable score sort of the original wrapper list still left four label disagreements with Task at tied scores. We show how to align the returned categories, where to test access, and when a release decision needs a reference outside the package.
+Two Android APIs can agree on every score and label while sharing a changed mapping. We tested a generated Java wrapper and a task-specific classifier on one EfficientNet model. We rotated the packaged labels while preserving the graph, weights, generated code and observed wrapper tensors. Both APIs returned the same labels by class index, yet each disagreed with a publisher-linked order at 999 of 1,000 positions. On the original package, sorting the wrapper by score left four apparent disagreements on one input because tied scores had different orders. Deleting one label caused Task initialization to fail. The wrapper completed inference and failed at its category getter. Both a file digest and an ordered list check detected the edits. Execution located each rejection and showed which names reached callers.
 \end{abstract}
 
 \section{The Acceptance Decision}
-An Android team replaces an image classifier. Its regression test compares every output score with the approved release. A second test compares two APIs that load the replacement. Can the team now trust the names it will show beside those scores?
+An Android team is reviewing a classifier update. The output scores match the approved release. Two APIs also agree on every label. What evidence would justify showing those names to users?
 
-A TensorFlow Lite package can store a label file in an archive appended to the model. Embedded metadata identifies the file~\cite{schema}. A generated Java wrapper~\cite{codegen-doc} and a task-specific classifier can both read it. A comparison between the APIs then has two complications. They may enumerate categories differently. They may also agree because they use the same changed resource.
+A TensorFlow Lite package can carry an appended label file identified by embedded metadata~\cite{schema}. A generated wrapper~\cite{codegen-doc} and a task-specific classifier can read that same file. Comparing their returns poses two problems. List order can differ even when both expose the same mapping. Conversely, both APIs can inherit the same change.
 
-We examine one classifier through two Android interfaces. \textbf{RQ1} asks which public call first rejects a label-count mismatch in each API. \textbf{RQ2} asks what agreement between successful calls establishes about label order. We compare the same returns by list position, score rank and class index. Both position and rank can flag the original package. Aligning by class index removes that disagreement. Comparing the aligned labels with a separate specification exposes a change that both APIs share.
+We study these problems on one classifier with a description control, two label edits and their reversals. \textbf{RQ1} asks which public call first rejects a missing label in each configuration. \textbf{RQ2} asks what agreement between successful calls establishes about label order. We trace the public failures to the checks that rejected the file. We then compare the same returns by list position, score rank and class index. These comparisons separate differences due to enumeration from changes shared by both consumers.
 
 \section{Contracts and Controls}
 We distinguish the result of a named structural operation ($S$), agreement of an ordered association with a supplied reference ($I$), and compatibility with the selected decoder ($D$). A decoder can require one label per score without specifying which label belongs first. A missing reference leaves $I$ unresolved. Preservation checks ($P$) establish which factors the intervention held fixed.
 
 \paragraph{Unit and interventions}
-We use one float32 EfficientNet Lite0 version-1 classifier~\cite{efficientnet} with input \code{[1,224,224,3]} and output \code{[1,1000]}. The unit is a model condition and consumer configuration. Replays and inputs are repeated observations. The description control changes the case of a single letter in embedded metadata. E1 deletes the final label. E2 rotates the list left one position, preserving its filename and multiset. For each edit we build four wrappers using the original, description control, edited file and reversal. The two reversals restore the label payload and produce identical model packages. Thus eight builds use five distinct model files. Repacking can change ZIP bytes even after restoration.
+We use one float32 EfficientNet Lite0 version-1 classifier~\cite{efficientnet} with input \code{[1,224,224,3]} and output \code{[1,1000]}. The unit is a model condition and consumer configuration. Replays and inputs are repeated observations. The description control changes the case of a single letter in embedded metadata. E1 deletes the final label. E2 rotates the list left one position, preserving its filename and multiset. For each edit we build four wrappers using the original, description control, edited file and reversal. Both reversals restore the original label payload and yield the same repacked file. The eight builds therefore use five distinct packages.
 
 \paragraph{Structural check}
 We save each variant, then give the same bytes to Support 0.4.4's \code{MetadataPopulator}. It works on a temporary copy~\cite{populator}. Loading the variant's own embedded metadata checks tensor metadata counts. Calling \code{populate()} checks for referenced files. We record success for $S$ only if both steps succeed. We discard the copy.
@@ -103,23 +103,25 @@ We compare the publisher model with a TFHub Lite0 fp32/2 artifact. The ordered g
 For each input and each API, all 1,000 returned labels agree with the reference on the original, description control and restoration. Rotation agrees at only one position. This comparison uses a later catalog snapshot and pinned bytes from an unversioned label URL. It establishes agreement with the referenced strings. Stable class identifiers, training lineage and prediction accuracy remain open.
 
 \begin{table*}[t]
-\caption{Acceptance checks for the two injected classifier edits. The last row states an implication of changed bytes.}
+\caption{File checks and Android observations for the five packages. The first two rows are post hoc file comparisons. The remaining rows cover host preparation and the separate same-device run. Per-input results hold on both inputs where reached.}
 \label{tab:scope}
 \centering\small
-\begin{tabularx}{\textwidth}{@{}p{0.234\textwidth}Xll@{}}
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}lllll@{}}
 \toprule
-Property & Assertion & Deleted label & Rotated list\\
+Check & Original & Description & Deletion & Rotation & Restoration\\
 \midrule
-Structural acceptance ($S$) & Repopulate a temporary model copy & Returns & Returns\\
-Wrapper label count & Read the count before inference & 999 & 1,000\\
-Numerical regression & Compare wrapper output bytes by input & Identical & Identical\\
-Category access ($D$) & Call the generated getter after processing & Throws & Returns\\
-Task initialization & Construct the classifier and retain causes & Rejects & Returns\\
-Cross-API agreement & Align returned labels and scores by output index & No pair & All agree\\
-Label agreement ($I$) & Compare returned labels with the external order & No category list & 999 differ per API\\
-Approved package identity & Check a trusted digest covering associated files & Would differ & Would differ\\
+Whole-file SHA-256 vs.\ original & Equal & Different & Different & Different & Different\\
+Packaged order vs.\ reference & Match & Match & 1 missing & 999 differ & Match\\
+\midrule
+Host metadata population ($S$) & Pass & Pass & Pass & Pass & Pass\\
+Wrapper label count before inference & 1,000 & 1,000 & 999 & 1,000 & 1,000\\
+Wrapper output bytes vs.\ original & Equal & Equal & Equal & Equal & Equal\\
+Generated category getter ($D$) & Returns & Returns & Throws & Returns & Returns\\
+Task initialization & Pass & Pass & Rejects & Pass & Pass\\
+Labels and scores across APIs by index & Agree & Agree & No pair & Agree & Agree\\
+Returned labels vs.\ reference by index ($I$) & Match & Match & No list & 999 differ per API & Match\\
 \bottomrule
-\end{tabularx}
+\end{tabular*}
 \end{table*}
 
 \section{When the Decoder Selects a Spatial Axis}
@@ -135,30 +137,34 @@ Both getters fail in the \code{Map} overload of the \code{TensorLabel} construct
 
 After instrumentation, wrapper log retrieval timed out. The controller recorded \code{FAIL} for collection and \code{NOT\_REACHED} for the scientific result. The strict audit still fails. We verified the device record, raw buffer and stack against a fallback transfer and report that observation separately. We did not repeat inference.
 
-\section{Implications for Integration Tests}
-Table~\ref{tab:scope} separates three release decisions. First, a static comparison of the packaged list with an approved list can detect both edits here. For this wrapper, a caller can compare the loaded count with the expected 1,000 before inference. Exercise category access to test the returned mapping and locate automatic rejection. Record the nested cause.
+\section{What to Check Before Release}
+\paragraph{Verify a fixed package}
+In Table~\ref{tab:scope} we compare the SHA-256 digest of each complete \code{.tflite} file, including the ZIP, with the original digest. All four alternatives differ. Even after restoration, eight bytes differ, all in the ZIP timestamp fields. If a release requires exactly the approved bytes, a trusted digest detects every departure here.
 
-Second, establish a common key before comparing APIs. On the patterned input, a test should compare the first Task category with wrapper entry 904. Scores tie on gray, and both “crane” and “maillot” occur twice in each list. Ignoring order matched all (score word, label) pairs with multiplicity, but discarded their class indices. If an API filters its results, compare the intersection of the key sets, report missing keys on each side and check whether the application requires complete coverage.
+\paragraph{Review an intended update}
+We read the sole label file in each ZIP and compared its lines in order with the external strings. Deletion preserves the first 999 strings but lacks the final entry. Rotation keeps the length and multiset yet changes 999 positions. The description control and restoration match in full. Checking length and each position catches both edits offline. Comparing with the original list gives the same decisions here. When a vocabulary change is intentional, review its new index mapping separately before approving a new digest.
 
-Third, decide who specifies the mapping. For each position $i$ in our complete lists, check both labels against reference line $i+2$. A top-one label check also catches our rotation on both inputs. The full check quantifies the extent of disagreement across all ranks. For example, exchanging two distinct names outside the observed top five would escape a top-five check. This hypothetical edit illustrates the coverage limit.
+\paragraph{Exercise the application path}
+Execution showed where these configurations rejected deletion and which names they returned after rotation. For this wrapper, check the loaded count against 1,000 before inference. Call the getter after processing. For Task, retain the nested cause if initialization fails. At output access, verify key coverage before comparing scores and labels. For filtered results, report missing keys on each side and compare the intersection only if partial coverage is acceptable.
 
-A trusted whole-package digest detects either edit and the harmless description change. A team approving new bytes still needs a rule for deciding which changes are intended. If a legitimate update revises the vocabulary, who should approve the replacement mapping? Without an independent specification, a team can report which associations changed and leave reference agreement open.
+\paragraph{Choose the comparison key}
+On the patterned input the first Task result pairs with wrapper position 904. Both “crane” and “maillot” occur twice, and scores tie on gray. The two APIs agreed on the multiset of (score word, label) pairs. That comparison drops the class indices. Compare each label at index $i$ with reference line $i+2$. A top-one check also catches this rotation on both inputs. A hypothetical swap outside both top fives would escape a top-five check.
 
 \section{Related Work and Scope}
-The test oracle problem is well established~\cite{oracle}. Numerical differential testing such as NNSmith~\cite{nnsmith} motivates our score comparison. Our paired results show how both an order mismatch and a shared resource affect a test at the next public operation. MLGuard discusses wrapper contracts~\cite{mlguard}. DocTer and ACETest derive constraints from documentation and validation code~\cite{docter,acetest}. DARA studies naming consistency~\cite{dara}, and DeepMutation includes edits to training labels~\cite{deepmutation}. We change a deployed resource after training. Support already enforces the count rule. A preflight check can apply that rule when the decoder axis and loaded resource are known. The count alone cannot establish label order.
+The test oracle problem is well established~\cite{oracle}. Numerical differential testing such as NNSmith~\cite{nnsmith} motivates comparing scores. In our case, both APIs consult the same resource. Neither can independently confirm the other's label order. MLGuard discusses wrapper contracts~\cite{mlguard}. DocTer and ACETest derive constraints from documentation and validation code~\cite{docter,acetest}. DARA studies naming consistency~\cite{dara}. DeepMutation includes training-label edits~\cite{deepmutation}. We edit a deployed resource after training. Support already enforces the count rule. A preflight tool can apply it given the selected resource and decoder axis. Our controlled comparison locates the check at two different public calls and tests the exposed mapping when the check passes.
 
 \paragraph{Evidence and limitations}
 After losing access to the October and November raw packages, we reconstructed these configurations in December 2026. We knew the earlier outcomes. We retained failed readiness probes and a failed coverage check that expected a separate launcher. A revised reader verified the shared launcher against its source freeze and recorded invocation. The list comparisons reuse saved device records. The classifier edits are injected. One classifier and two synthetic inputs support no frequency or accuracy estimate.
 
-Our \href{https://github.com/lcresearch/landmark-metadata/blob/00c049c454c27b55b524290d313283ddc7058eec/work/aist-review-20261215/EVIDENCE.md}{evidence guide}~\cite{audit} covers the list, index and reference comparisons. Section~IV describes the rank comparison in \code{score\_order.py} in the current source tree. Readers can verify the rotation count from the external list. Verifying the Android results requires the private archive. Reviewer access and author verification remain pending. AI assisted programming, analysis and writing.
+Our \href{https://github.com/lcresearch/landmark-metadata/blob/00c049c454c27b55b524290d313283ddc7058eec/work/aist-review-20261215/EVIDENCE.md}{evidence guide}~\cite{audit} covers list, index and reference checks. The supplement~\cite{package-checks} includes the score-rank reader and commands to reproduce the first two rows of Table~\ref{tab:scope} from public inputs. Both analyses are post hoc. Android readback requires private records. Reviewer access and author verification remain pending. AI assisted programming, analysis and writing.
 
 \section{Conclusion}
-A passing inference test can precede a failed category call. Even two successful APIs that agree on every score and label can share a changed mapping. Exercise the required call, match categories by output index and check the labels against a separately approved order.
+Both file checks detected the two edits. Running the public calls exposed a failure after successful inference and a shared change in 999 returned labels. For an intended update, verify the mapping the application receives against an order approved separately from both consumers.
 
 \IEEEtriggeratref{9}
-\begin{thebibliography}{20}\small\raggedright
+\begin{thebibliography}{21}\small\raggedright
 \bibitem{schema} TensorFlow Lite Support. \emph{Metadata schema}, v0.4.4. \url{https://github.com/tensorflow/tflite-support/blob/v0.4.4/tensorflow_lite_support/metadata/metadata_schema.fbs}.
-\bibitem{codegen-doc} Google AI Edge. \emph{Generate model interfaces with metadata}. \url{https://developers.google.com/edge/litert/android/metadata/codegen}.
+\bibitem{codegen-doc} Google AI Edge. \emph{Generate model interfaces using metadata}. \url{https://developers.google.com/edge/litert/android/metadata/codegen}.
 \bibitem{efficientnet} MediaPipe Models. \emph{EfficientNet Lite0, float32, version 1}. \url{https://storage.googleapis.com/mediapipe-models/image_classifier/efficientnet_lite0/float32/1/efficientnet_lite0.tflite}.
 \bibitem{populator} TensorFlow Lite Support. \emph{MetadataPopulator}, v0.4.4. See the metadata checks and the temporary file in the buffer constructor. \url{https://github.com/tensorflow/tflite-support/blob/133228616ca14e1b64c03f6a0ea8610f41a60783/tensorflow_lite_support/metadata/python/metadata.py}.
 \bibitem{task-classifier} TensorFlow Lite Support. \emph{ImageClassifier Java/JNI/C++ implementation}, v0.4.4, commit \code{133228616ca14e1b64c03f6a0ea8610f41a60783}. The evidence map records selected source/dependency identities. \url{https://github.com/tensorflow/tflite-support/blob/133228616ca14e1b64c03f6a0ea8610f41a60783/tensorflow_lite_support/cc/task/vision/image_classifier.cc}.
@@ -195,5 +201,6 @@ DeepMutation: Mutation Testing of Deep Learning Systems.
 \href{https://arxiv.org/abs/1805.05206v2}{arXiv:1805.05206v2}, 2018.
 
 \bibitem{audit} Study materials. Paired-list comparison, claim map and readback instructions. Revision \code{00c049c}. \url{https://github.com/lcresearch/landmark-metadata/blob/00c049c454c27b55b524290d313283ddc7058eec/work/aist-review-20261215/EVIDENCE.md}.
+\bibitem{package-checks} Study materials. Public file checks and companion readers. Revision \code{d07fc28}. \url{https://github.com/lcresearch/landmark-metadata/blob/d07fc28d4abf4e20b9f3a8f6befe5a4d8a74e641/work/aist-review-20261215/PACKAGE_CHECKS.md}.
 \end{thebibliography}
 \end{document}

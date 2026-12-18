@@ -20,10 +20,10 @@ P0–P4 denote priority here. P in the study denotes preservation.
 - [x] **T05** Add [regression tests](tests/test_aist_score_order.py) for tied scores, duplicate labels, sorting and malformed inputs. R01 covers the first tensor position and reference label when distinct decimals tie in float32.
 - [x] **T06** Trace the [separate population check and generation inputs](work/aist-review-20261215/GENERATION_AND_DECODING.md). All 13 classifier generation commands reference the saved variant. All 18 APK assets match. R02 checks each wrapper classpath against the API-30 platform path and ordered dependency lock.
 - [x] **T07** Qualify the [#770 reconstruction](work/aist-review-20261215/GENERATION_AND_DECODING.md#t07--what-links-the-segmentation-case-to-770) and distinguish the observed constructor failures from the later category conversion check. R03 traces axis selection in the `List` constructor and rejection in the `Map` constructor.
-- [ ] **T08** Compare ordered-label and package-digest checks.
-- [ ] **T09** Refine the contribution, practical significance and integration-test guidance.
-- [ ] **T10** Review the complete revised four-page layout, citations and tables.
-- [ ] **T11** Submit and independently review the P1 PR and run the full regression suite.
+- [x] **T08** Compare [ordered labels and whole-package SHA-256](work/aist-review-20261215/PACKAGE_CHECKS.md) for five conditions. Public reconstruction and restored files gave identical reports. Restoration differed from the original only in eight ZIP timestamp bytes.
+- [x] **T09** Revise [the short paper](work/aist-review-20261215/manuscript/paper.tex) around the release decision. Table II separates the two static checks from evidence of rejection stage, key coverage and returned labels. Keep E5 as supporting context.
+- [x] **T10** Review the [four-page layout, 21 references and both tables](work/aist-review-20261215/REVIEW_20261218.md). Clarify host metadata population and correct the code-generation document title. Numerical results are unchanged.
+- [x] **T11** Submit and independently review [PR #31](https://github.com/lcresearch/landmark-metadata/pull/31). Separate agent checks found no blocking issue, and all 312 tests passed. Human verification remains pending.
 
 ### P2 · Enable reviewer verification
 
