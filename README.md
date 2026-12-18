@@ -22,7 +22,7 @@ The [18 December review](work/aist-review-20261215/REVIEW_20261218.md)
 checks the complete four-page render, all 21 reference identities and both
 numerical tables. Separate agent checks found no blocking issue, and 312 tests
 passed. It clarifies host metadata population and the title of reference 2.
-Author verification and reviewer access remain pending.
+Author verification remains pending.
 
 The [minimal reviewer candidate](work/reviewer-package-20261218/README.md)
 contains the selected P2 returns, raw tensors, inputs and deletion traces in
@@ -30,7 +30,10 @@ a 547,892-byte private ZIP. Its standalone reader reproduced Table I in two
 isolated checks with no access to the repository, full archive or external
 network. The [validation receipt](work/reviewer-package-20261218/VALIDATION.json)
 records its identity. Models and APKs remain outside that selection. The ZIP is
-local; privacy, redistribution and reviewer access decisions remain open.
+local. The [rights and access review](work/reviewer-package-20261218/RIGHTS_AND_ACCESS.md)
+found device identifiers and complete label lists in the nested records.
+The project owner chose local retention only, with no reviewer access or R2
+update. Additional permission materials await review.
 
 The [15 December baseline](work/rebuild-20261215/manuscript/paper.tex) uses fresh
 classifier executions, after loss of access to the October and November raw
@@ -64,7 +67,7 @@ retains the incomplete segmentation collection.
 This repository contains research code, manuscript source and necessary text.
 Models, SDKs, emulators, builds, raw observations and evidence archives stay
 outside Git. The [human handoff](work/rebuild-20261215/ARTIFACT_HANDOFF.md)
-and reviewer access decision remain open.
+remains open.
 
 ## Current code
 

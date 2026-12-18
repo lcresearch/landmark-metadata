@@ -228,7 +228,7 @@
     "pdf_pages": 4,
     "author_block": "placeholder",
     "human_verification": "PENDING",
-    "reviewer_access": "PENDING",
+    "reviewer_access": "DEFERRED",
     "reviewed_candidate": {
       "commit": "54c5e2f49d2214bcc859539aa4336b4bef81cd7c",
       "source_sha256": "5224c3efd02ecbd84e96828a3d507850ea0edfb3fcca915ffc0681d10208a985",
@@ -417,8 +417,27 @@
     "source_revision": "4960a1f35b9fff4e2ad58e160e005818045ef7ed",
     "archive_sha256": "b87a6d80052a8add51f357626a9ec8ce2c63e7da3a7e97f0b32f11e7b4ec8197",
     "scope": "Table I saved returns and P2 deletion traces. Excludes model/APK bytes, build and complete graph-bridge verification.",
-    "reviewer_access": "PENDING",
+    "reviewer_access": "DEFERRED",
     "human_verification": "PENDING",
-    "r2_upload_performed": false
+    "r2_upload_performed": false,
+    "retention": "LOCAL_ONLY",
+    "decision_date_utc": "2026-12-18",
+    "r2_update_requested": false,
+    "privacy_and_redistribution_review": "PENDING_ADDITIONAL_PERMISSION_MATERIALS",
+    "rights_and_access": {
+      "path": "work/reviewer-package-20261218/RIGHTS_AND_ACCESS.md",
+      "sha256": "94f5dc16b93972cd997e281856c24196bd70a7a90eed7ece00ec952fd4c538f3",
+      "bytes": 8905
+    },
+    "privacy_inspector": {
+      "path": "work/reviewer-package-20261218/inspect_candidate.py",
+      "sha256": "1debd7306c56987ed99d11785b8e6f69366a16161f80efcfb62c479a7f97636c",
+      "bytes": 4014
+    },
+    "privacy_tests": {
+      "path": "tests/test_reviewer_privacy.py",
+      "sha256": "e425f48407ec67f4c79496794a97816def5a16ca2ae9b4bbfa66a7cde008c865",
+      "bytes": 3147
+    }
   }
 }
