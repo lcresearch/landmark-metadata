@@ -42,15 +42,26 @@ Use Python 3.11 or newer and Git in this checkout. Obtain the original
 The exporter verifies its complete pinned digest and every selected object,
 then compares each collection member with the separately indexed device copy.
 
-Set `source_archive` to that file, `private_directory` to an existing private
-directory outside Git, and `revision` to the source revision in the validation
-receipt. Use a new output filename. The selected code and input inventory are
-read from that exact Git revision.
+Set `source_archive` to that file and `private_directory` to a new private
+directory outside Git. The archive records the exact source revision in its
+manifest. A checkout of `main` alone may lack the original PR commit after
+a squash merge. The following commands retrieve the PR history if needed
+and verify the recorded commit before building. They assume that `origin`
+points to this GitHub repository.
 
 ```sh
+set -eu
+revision=4960a1f35b9fff4e2ad58e160e005818045ef7ed
+if ! git cat-file -e "$revision^{commit}" 2>/dev/null
+then
+    git fetch --no-tags origin refs/pull/32/head
+fi
+git cat-file -e "$revision^{commit}"
 python3 -B work/reviewer-package-20261218/build_bundle.py "$source_archive" \
-    --revision "$revision" --output "$private_directory/candidate.zip" \
+    --revision "$revision" --output "$private_directory/table-i-candidate.zip" \
     > "$private_directory/build-receipt.json"
+sums="$(pwd)/work/reviewer-package-20261218/CANDIDATE.sha256"
+(cd "$private_directory" && sha256sum -c "$sums")
 ```
 
 The ZIP order, file modes and archive timestamps are fixed. The included
@@ -61,7 +72,8 @@ or the full source archive.
 ## Check without the full archive
 
 Copy only the ZIP, its trusted checksum and `verify_bundle.py` into a fresh
-directory. Follow [the embedded commands](BUNDLE_README.md#extract-and-verify).
+directory. The [embedded commands](BUNDLE_README.md#extract-and-verify)
+use `candidate.zip` as the recipient's local name for `table-i-candidate.zip`.
 The extraction command verifies the ZIP checksum before any destination write,
 then checks the member set and per-file digests. The check command recomputes
 eight successful pairs and inspects deletion's earlier and later failures.
