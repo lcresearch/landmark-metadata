@@ -37,7 +37,15 @@ axis. The classifier has a shortened list and the segmenter selects a
 spatial axis. The subsequent
 category conversion rule was checked in source and bytecode only for those
 failures. The strict #770 collection failure stands. No new generation,
-device execution or human sign-off. T08 is next.
+device execution or human sign-off.
+
+[T08–T09](work/aist-review-20261215/PACKAGE_CHECKS.md) add a public file
+comparison to Table II. On 18 December the five reconstructed packages and
+external list matched the preserved inputs. Both static checks distinguished
+the two edits. Only the digest also flagged the description control and
+restoration, whose eight changed bytes are ZIP timestamps. The paper explains
+how executing the public calls locates rejection and tests the exposed mapping.
+No new inference. T10 is next. Reviewer access and human review remain open.
 
 The [16 December review](work/aist-review-20261215/REVIEW_20261216.md)
 covered the candidate at `54c5e2f`. The fresh H4 public acquisition reproduces
