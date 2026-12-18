@@ -115,6 +115,17 @@ class ScoreOrderTest(unittest.TestCase):
         self.assertEqual(result['sorted_label_differences'], 2)
         self.assertEqual(result['sorted_score_word_differences'], 0)
 
+    def test_top_reference_uses_first_tensor_position_in_a_float32_tie(self):
+        data = fixture([0., 1., 1.], [2, 1, 0])
+        data[0][2]['score'] = 1. + 1e-10  # Same float32 word as position 1.
+        data[3][2] = 'different reference label'
+        result = score_order.compare_ranks(*data)
+        self.assertEqual(result['top_position'], 1)
+        self.assertTrue(result['top_label_matches_reference'])
+        self.assertEqual(result['task_first_index'], 2)
+        data[3][1] = 'also different'
+        self.assertFalse(score_order.compare_ranks(*data)['top_label_matches_reference'])
+
     def test_out_of_order_task_scores_are_never_silently_sorted(self):
         with self.assertRaisesRegex(ValueError, 'Task return'):
             score_order.compare_ranks(*fixture([1., 2.], [0, 1]))

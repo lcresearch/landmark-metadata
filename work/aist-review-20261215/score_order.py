@@ -47,6 +47,11 @@ def compare_ranks(wrapper, heads, raw, reference):
     # Task remains in the order returned by classify, including ties.
     ranked = sorted(wrapper, key=score, reverse=True)
     verify_ranks(ranked, raw)
+    # The pinned paired reader selects its maximum from JSON decimals. In
+    # this report use the verified float32 order for both top fields.
+    top = ranked[0]['list_position']
+    baseline['top_position'] = top
+    baseline['top_label_matches_reference'] = ranked[0]['label'] == reference[top]
     different_labels, different_keys, different_words = [], [], []
     for rank, (w, t) in enumerate(zip(ranked, task, strict=True)):
         if w['label'] != t['label']:

@@ -1,6 +1,6 @@
 # Project continuation
 
-Current as of 17 December 2026 UTC. Read [TODO](TODO.md),
+Current as of 18 December 2026 UTC. Read [TODO](TODO.md),
 [decisions](docs/DECISIONS.md) and [repository policy](AGENTS.md) before work.
 Use the [repository map](docs/REPOSITORY_CLEANUP.md) to distinguish maintained
 code from preserved snapshots. This file summarizes current state; dated detail
@@ -23,7 +23,8 @@ column to Table I and [synthetic regressions](tests/test_aist_score_order.py).
 Use the current checkout for this column. The cited snapshot covers the
 earlier comparisons. A stable sort of the wrapper left four unequal labels
 at two ties per gray pair, zero on the pattern and zero after matching by
-index. The three JSON digests reproduce from the sealed focal ZIP.
+index. R01 ties the wrapper's top position and reference check to its first
+float32 rank. The three JSON digests reproduce from the sealed focal ZIP.
 
 [T06–T07](work/aist-review-20261215/GENERATION_AND_DECODING.md) trace the
 saved variant through 13 wrapper generation commands and 18 classifier
