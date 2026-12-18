@@ -24,6 +24,14 @@ numerical tables. Separate agent checks found no blocking issue, and 312 tests
 passed. It clarifies host metadata population and the title of reference 2.
 Author verification and reviewer access remain pending.
 
+The [minimal reviewer candidate](work/reviewer-package-20261218/README.md)
+contains the selected P2 returns, raw tensors, inputs and deletion traces in
+a 547,892-byte private ZIP. Its standalone reader reproduced Table I in two
+isolated checks with no access to the repository, full archive or external
+network. The [validation receipt](work/reviewer-package-20261218/VALIDATION.json)
+records its identity. Models and APKs remain outside that selection. The ZIP is
+local; privacy, redistribution and reviewer access decisions remain open.
+
 The [15 December baseline](work/rebuild-20261215/manuscript/paper.tex) uses fresh
 classifier executions, after loss of access to the October and November raw
 packages. The original machine is unavailable and no backup was identified.

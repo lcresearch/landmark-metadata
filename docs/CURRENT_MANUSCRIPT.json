@@ -396,5 +396,29 @@
       "merge_commit_sha": "170ae51fab15b2c1f78b5e6bb4472a1848c19df5",
       "sole_parent_and_tree_verified": true
     }
+  },
+  "minimal_reviewer_candidate": {
+    "status": "VERIFIED_LOCAL_PRIVATE_CANDIDATE",
+    "validation": {
+      "path": "work/reviewer-package-20261218/VALIDATION.json",
+      "sha256": "77b4217a51046574b5e83a455c28365bfb38bf9c23d883f8d3c75f8a4796de0b",
+      "bytes": 2957
+    },
+    "guide": {
+      "path": "work/reviewer-package-20261218/README.md",
+      "sha256": "5f6c00f6e95a396dd5ec7466f350dd2894a50e7a0dac506562672df42a41a4d6",
+      "bytes": 4581
+    },
+    "report": {
+      "path": "work/reviewer-package-20261218/VALIDATION.md",
+      "sha256": "2974d1b8103b252336789f89796ced9a85fa783c2f75fd8a135c2e8da760a826",
+      "bytes": 5756
+    },
+    "source_revision": "4960a1f35b9fff4e2ad58e160e005818045ef7ed",
+    "archive_sha256": "b87a6d80052a8add51f357626a9ec8ce2c63e7da3a7e97f0b32f11e7b4ec8197",
+    "scope": "Table I saved returns and P2 deletion traces. Excludes model/APK bytes, build and complete graph-bridge verification.",
+    "reviewer_access": "PENDING",
+    "human_verification": "PENDING",
+    "r2_upload_performed": false
   }
 }

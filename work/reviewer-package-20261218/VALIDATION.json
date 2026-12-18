@@ -1,0 +1,81 @@
+{
+  "format": "landmark-review-candidate-validation-v1",
+  "completed_utc": "2026-12-18",
+  "status": "VERIFIED_LOCAL_PRIVATE_CANDIDATE",
+  "source_revision": "4960a1f35b9fff4e2ad58e160e005818045ef7ed",
+  "candidate": {
+    "archive": "table-i-candidate.zip",
+    "sha256": "b87a6d80052a8add51f357626a9ec8ce2c63e7da3a7e97f0b32f11e7b4ec8197",
+    "bytes": 547892,
+    "payload_files": 23,
+    "uncompressed_bytes": 6072912,
+    "manifest_sha256": "4f02165acb300ac181b164eb5bd170e10392d15caf8433de9787522beac20008",
+    "source_revision": "4960a1f35b9fff4e2ad58e160e005818045ef7ed",
+    "source_archive_sha256": "d33dd95e6e62925378009885a65c2d7b8662fde16a1522c08bbd77f8216aa327",
+    "new_inference": false,
+    "publication_status": "PRIVATE_CANDIDATE",
+    "reviewer_access": "PENDING",
+    "human_verification": "PENDING",
+    "local_path": "/workspace/t12-t14-checks-20261218/private/table-i-candidate.zip"
+  },
+  "source_files": [
+    {
+      "path": "work/reviewer-package-20261218/build_bundle.py",
+      "sha256": "2be741ae07c6b4caddd55eaddbcfb1dd46bbd85aea4c39d6731c7c7e726ddc35",
+      "bytes": 7559
+    },
+    {
+      "path": "work/reviewer-package-20261218/verify_bundle.py",
+      "sha256": "976208d87dcba116067e31a880eab6f7da0a3de3a8b3f164457182570e506496",
+      "bytes": 23602
+    },
+    {
+      "path": "work/reviewer-package-20261218/BUNDLE_README.md",
+      "sha256": "ac534ca3d3cf99e9bd2a8e41ff704003d72ddd22aa201c9f0b69eb8b157a519b",
+      "bytes": 4240
+    }
+  ],
+  "counts": {
+    "collections": 10,
+    "decoded_lists": 16,
+    "wrapper_raw_tensors": 10,
+    "successful_pairs": 8,
+    "deletion_failures": 3
+  },
+  "input_observations": 18,
+  "rank_report_sha256": "bda0ad281a3ebb379526aa83f73a25c0cd91abdd0ec4a3b11d0e05ea3de60381",
+  "complete_readback_sha256": "511451670c88f7f380a8ed916653641a6e022f2a25b1acecfca17314287808f0",
+  "exporter_environment": {
+    "python": "3.12.14",
+    "zlib": "1.3.2"
+  },
+  "isolated_environment": {
+    "python": "3.13.5",
+    "mode": "bwrap --unshare-all; Python -I -S -B",
+    "repository_visible": false,
+    "full_archive_visible": false,
+    "network_interfaces": [
+      "lo"
+    ],
+    "site_packages_enabled": false,
+    "recipient_recheck": "PASS",
+    "same_host": true,
+    "independent_human_verification": false
+  },
+  "exporter_checks": {
+    "repeated_build_byte_identical": true,
+    "existing_output_rejected_unchanged": true,
+    "same_size_wrong_source_digest_rejected_before_output": true
+  },
+  "regression_tests": {
+    "total_passed": 358,
+    "new_tests_passed": 46
+  },
+  "new_inference": false,
+  "new_model_or_apk_build": false,
+  "human_verification": "PENDING",
+  "privacy_and_redistribution_review": "PENDING",
+  "reviewer_access": "PENDING",
+  "r2_upload_performed": false,
+  "scope": "Recompute the eight Table I pairs and P2 deletion failures from selected saved records. Models, APKs, full graph/reference bridge, E1/E2 replays and segmentation are excluded."
+}

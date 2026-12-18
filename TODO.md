@@ -27,9 +27,9 @@ P0–P4 denote priority here. P in the study denotes preservation.
 
 ### P2 · Enable reviewer verification
 
-- [ ] **T12** Assemble a minimal private candidate for [Table I](work/aist-review-20261215/SCORE_ORDER.md) covering 16 lists, ten wrapper tensors, input identities and deletion traces.
-- [ ] **T13** Provide a reader that works without the full private archive.
-- [ ] **T14** Test extraction, checksums and recomputation in a clean environment.
+- [x] **T12** Assemble the [minimal private candidate](work/reviewer-package-20261218/README.md) for Table I. Its ten original collection streams contain 16 lists, ten wrapper tensors, input identities and all P2 deletion traces. The 547,892-byte ZIP stays outside Git.
+- [x] **T13** Provide the [standalone verifier](work/reviewer-package-20261218/verify_bundle.py). It uses the bundled calculations and Python standard library, without the full archive, repository or Android toolchain.
+- [x] **T14** Verify [extraction and recomputation](work/reviewer-package-20261218/VALIDATION.md) in two fresh isolated recipient directories. Rank results match the complete-archive digest. All 358 tests pass, including 46 new regressions. Reviewer delivery and human verification remain pending.
 - [ ] **T15** Review privacy, licenses and redistribution rights with the authors.
 - [ ] **T16** Agree on reviewer access and any private R2 update before sharing.
 

@@ -51,8 +51,17 @@ No new inference.
 code, references, numerical tables and four-page render. Separate agent checks
 found no blocking issue. All 312 regression tests passed. Table II now identifies
 host population explicitly, and reference 2 uses the document's exact title.
-The numerical cells are unchanged. T12–T14 are next, preparing a minimal
-reviewer package and testing its extraction. Access and human review remain open.
+The numerical cells are unchanged.
+
+[T12–T14](work/reviewer-package-20261218/VALIDATION.md) prepare a 547,892-byte
+private local candidate containing the ten P2 collection streams, prescribed
+inputs, display reference and a standalone reader. It reproduces the eight
+Table I pairs and three deletion failures without the complete archive.
+Two isolated recipient checks reproduced the indexed rank digest. All 358
+tests passed. Models, APKs and the complete graph bridge are excluded. The
+[receipt](work/reviewer-package-20261218/VALIDATION.json) records the local
+path and source revision. T15–T16 are next for rights and access decisions.
+No new R2 upload, reviewer delivery or human sign-off occurred.
 
 The [16 December review](work/aist-review-20261215/REVIEW_20261216.md)
 covered the candidate at `54c5e2f`. The fresh H4 public acquisition reproduces
