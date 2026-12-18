@@ -25,7 +25,19 @@ earlier comparisons. A stable sort of the wrapper left four unequal labels
 at two ties per gray pair, zero on the pattern and zero after matching by
 index. R01 ties the wrapper's top position and reference check to its first
 float32 rank. The three JSON digests reproduce from the sealed focal ZIP.
-The next task is T06 on metadata population and generation inputs.
+
+[T06–T07](work/aist-review-20261215/GENERATION_AND_DECODING.md) trace the
+saved variant through 13 wrapper generation commands and 18 classifier
+APK assets. R02 checks the complete wrapper classpaths against the
+recorded platform path and dependency lock. Population writes a separate
+copy. The DeepLabV3 example matches the reported dimensions and count.
+The original reporter's digest remains unknown. R03 traces both failures
+to the `Map` overload of `TensorLabel` after the `List` overload selects the
+axis. The classifier has a shortened list and the segmenter selects a
+spatial axis. The subsequent
+category conversion rule was checked in source and bytecode only for those
+failures. The strict #770 collection failure stands. No new generation,
+device execution or human sign-off. T08 is next.
 
 The [16 December review](work/aist-review-20261215/REVIEW_20261216.md)
 covered the candidate at `54c5e2f`. The fresh H4 public acquisition reproduces

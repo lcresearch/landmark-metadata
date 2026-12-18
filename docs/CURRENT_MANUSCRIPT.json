@@ -1,7 +1,7 @@
 {
   "repository_path": "work/aist-review-20261215/manuscript/paper.tex",
-  "sha256": "d969d20bde6666e658cb929bc8bc3b727f50dc5db225555863c2bfa6b0320b36",
-  "bytes": 22841,
+  "sha256": "9059eb35fd0095ed5a5f82fd18f95f4e31754427c94d34e18527ddd96ab99377",
+  "bytes": 24689,
   "derived_from_repository_path": "research/20261004-p2-p3/manuscript/paper.tex",
   "derived_from_sha256": "118ccc9820454f8ac1d3b0416ba456401e5ef3f9e9d0199ba1c59991103ec5a9",
   "editorial_predecessor_companion": {
@@ -100,22 +100,22 @@
   "editorial_predecessor_repository_path": "work/acceptance-paper-revision-20261111/manuscript/paper.tex",
   "editorial_predecessor_sha256": "d3876b7d9279528e479807a8ef2d655ac8061b86b28558e3dafea61a3e4a42aa",
   "editorial_predecessor_bytes": 22617,
-  "scope": "AIST short paper for author review. The cited snapshot covers list, index and reference checks. The current checkout adds score ranks. The December baseline identifies the archived manuscript and execution.",
+  "scope": "AIST short paper for author review. The cited snapshot covers list, index and reference checks. The current checkout adds score ranks, generation input tracing and decoder analysis. The December baseline identifies the archived manuscript and execution.",
   "full_companion_status": "HISTORICAL_OCTOBER_ONLY",
   "claim_ledger": {
     "path": "work/rebuild-20261215/CLAIM_EVIDENCE.md",
-    "sha256": "2d9ecfc251e4ab4c489914b27b6ee1f0e57bc4daf338d9a3764609092de2e4a2",
-    "bytes": 9884
+    "sha256": "0d44e89adfda03bd971689866c262fc1d7c40c9bb6f144249f441ea512433ce0",
+    "bytes": 10845
   },
   "claim_crosswalk": {
     "path": "work/rebuild-20261215/CLAIM_EVIDENCE.md",
-    "sha256": "2d9ecfc251e4ab4c489914b27b6ee1f0e57bc4daf338d9a3764609092de2e4a2",
-    "bytes": 9884
+    "sha256": "0d44e89adfda03bd971689866c262fc1d7c40c9bb6f144249f441ea512433ce0",
+    "bytes": 10845
   },
   "artifact_handoff": {
     "path": "work/rebuild-20261215/ARTIFACT_HANDOFF.md",
-    "sha256": "1f1772fc0145274f681abd3e7de36557a5612d675fb39a40bc0ff93095f32d0b",
-    "bytes": 4715
+    "sha256": "b9b59ceddea94105c1968fcca17f82de9ecdd2bb64404cae879de5b3fff109b6",
+    "bytes": 5252
   },
   "evidence_index": {
     "path": "work/rebuild-20261215/evidence-index.json",
@@ -142,7 +142,7 @@
     "sha256": "21e8374f63cc7441615305af14cf6bf1b77b35cbc2c896049d6c00a13133771a",
     "bytes": 1836
   },
-  "pr_base": "main",
+  "pr_base": "codex/aist-t04-t05",
   "merge_policy": "PR only. Explicit authorization required to squash and merge.",
   "delivery_status": "Private R2 copy downloaded and restored on 2026-12-15. Human review and reviewer deposit pending.",
   "durable_anonymous_deposit": false,
@@ -196,13 +196,13 @@
     "reviewed_baseline_pdf_sha256": "38f603ece8e30ffbc480bcb8b0daf26f028786f97531fad2ff3529ebcfbd20c9",
     "manuscript": {
       "path": "work/aist-review-20261215/manuscript/paper.tex",
-      "sha256": "d969d20bde6666e658cb929bc8bc3b727f50dc5db225555863c2bfa6b0320b36",
-      "bytes": 22841
+      "sha256": "9059eb35fd0095ed5a5f82fd18f95f4e31754427c94d34e18527ddd96ab99377",
+      "bytes": 24689
     },
     "review": {
       "path": "work/aist-review-20261215/README.md",
-      "sha256": "62700e6a9a50c03a744e650cad88cfe2f43eb4fae1c505d24f607a8895c17550",
-      "bytes": 8399
+      "sha256": "00047c6bf6ac23988a1a3616ef96376bbd1a0df82a282bc4c2627567561b9a95",
+      "bytes": 8869
     },
     "paired_guide": {
       "path": "work/aist-review-20261215/EVIDENCE.md",
@@ -223,8 +223,8 @@
     "paired_json_sha256": "fdfec03f33ab34a84aab785c4906f2e1198e37fe2dec5dc6dace6207fb742063",
     "new_android_or_model_inference": false,
     "post_hoc_saved_return_comparison": true,
-    "pdf_name": "aist-short-candidate-20261217-t04-t05.pdf",
-    "pdf_sha256": "e9204f2ae23c4460dbdf126fa611d911e10dd74895a17610d8156c9f035c0530",
+    "pdf_name": "aist-short-candidate-20261218-r01-r03.pdf",
+    "pdf_sha256": "af30d4323c51cc52c7f9353901cc5faa9a9cd50e3a9e04828dd5c56ce67e480e",
     "pdf_pages": 4,
     "author_block": "placeholder",
     "human_verification": "PENDING",
@@ -248,11 +248,11 @@
     },
     "stream_json_sha256": "e418557147b1c92e32f04077e57a267e8876d6209c3dcea1e07a0e105bc0de9d",
     "previous_candidate": {
-      "commit": "ebd7b9619ee3489a52435491136184f7a422d8f9",
-      "source_sha256": "273d0523ec0f9b8d3c974e518b665e59bfdb0e077d4ae9b3b45b718edff8e5a3",
-      "source_bytes": 22246,
-      "pdf_name": "aist-short-candidate-20261217.pdf",
-      "pdf_sha256": "1530557bd333f864838a8cc4994b6c7685cb3cffeaef85435c3e217f8006d5eb"
+      "commit": "51251bdd0e75c6796ddba6fd47b9197ce9a8eb9e",
+      "source_sha256": "c0db85c9ae7dd8329e9f83c92c121d5529102ec16aab7946017c776e8eac6824",
+      "source_bytes": 24622,
+      "pdf_name": "aist-short-candidate-20261217-t06-t07.pdf",
+      "pdf_sha256": "85bc0752e4522f03237ed877a74a4e5ca1ed9239715ea84c3478490c7149e47b"
     },
     "earlier_candidates": [
       {
@@ -261,6 +261,20 @@
         "source_bytes": 22002,
         "pdf_name": "aist-short-candidate-20261216.pdf",
         "pdf_sha256": "54c59dfd136588f369b310d7825c444af48ff464a8146681cbc46290b68dce05"
+      },
+      {
+        "commit": "ebd7b9619ee3489a52435491136184f7a422d8f9",
+        "source_sha256": "273d0523ec0f9b8d3c974e518b665e59bfdb0e077d4ae9b3b45b718edff8e5a3",
+        "source_bytes": 22246,
+        "pdf_name": "aist-short-candidate-20261217.pdf",
+        "pdf_sha256": "1530557bd333f864838a8cc4994b6c7685cb3cffeaef85435c3e217f8006d5eb"
+      },
+      {
+        "commit": "36a1f2209c91004c8661e486d3c72b694925344b",
+        "source_sha256": "d969d20bde6666e658cb929bc8bc3b727f50dc5db225555863c2bfa6b0320b36",
+        "source_bytes": 22841,
+        "pdf_name": "aist-short-candidate-20261217-t04-t05.pdf",
+        "pdf_sha256": "e9204f2ae23c4460dbdf126fa611d911e10dd74895a17610d8156c9f035c0530"
       }
     ],
     "score_order": {
@@ -281,10 +295,33 @@
         "bytes": 8340
       },
       "json_sha256": "bda0ad281a3ebb379526aa83f73a25c0cd91abdd0ec4a3b11d0e05ea3de60381"
+    },
+    "generation_and_decoding": {
+      "scope": "Saved classifier variants, command paths and APK assets. Separate DeepLabV3 reconstruction. Wrapper collection incomplete. Reporter digest unknown.",
+      "guide": {
+        "path": "work/aist-review-20261215/GENERATION_AND_DECODING.md",
+        "sha256": "941a7e39dead9f4867c4ce75e68ba82531545e8b6fbc955898fff571a501cb80",
+        "bytes": 10731
+      },
+      "reader": {
+        "path": "work/aist-review-20261215/generation_inputs.py",
+        "sha256": "d7b6a15f7ef3fc8ea1f492e43d72a66ea250dff33d535df338f2b4c98e27a269",
+        "bytes": 7122
+      },
+      "regression_tests": {
+        "path": "tests/test_aist_generation_inputs.py",
+        "sha256": "30306dfe8cb40d8bbf84ebd0dd219a0f09b755ef21bb0f69f78e2643a567206c",
+        "bytes": 5042
+      },
+      "generation_json_sha256": "8050478ce9337e7662dfc3b796bc5450266856cb38f2d95d479fc13b0c3d319e",
+      "example_commit": "2cd83cb865498a4d5edda2d2bdbd827d21c272fd",
+      "reconstructed_model_sha256": "9711334db2b01d5894feb8ed0f5cb3e97d125b8d229f8d8692f625801818f5ef",
+      "support_commit": "133228616ca14e1b64c03f6a0ea8610f41a60783",
+      "populator_source_sha256": "3d3f151330bb23af8abf6ca366a2008606da94dfc9b66edb67ed4952cd25e067"
     }
   },
-  "base_commit": "ebd7b9619ee3489a52435491136184f7a422d8f9",
-  "feature_branch": "codex/aist-t04-t05",
+  "base_commit": "0a65d7bbabcd633df44a15d9015a53fbfc02789e",
+  "feature_branch": "codex/aist-t06-t07",
   "new_android_or_model_inference": false,
   "december_baseline": {
     "manuscript": {
