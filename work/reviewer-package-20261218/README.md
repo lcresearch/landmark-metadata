@@ -8,6 +8,10 @@ The source directory contains the exporter, standalone verifier and the
 candidate's own instructions. Raw observations and the resulting ZIP stay
 outside Git. The current manuscript remains unchanged.
 
+The [validation report](VALIDATION.md) and [machine-readable receipt](VALIDATION.json)
+record the frozen source revision, local archive path and both recipient checks.
+The [candidate checksum](CANDIDATE.sha256) identifies the 547,892-byte ZIP.
+
 ## Selection
 
 | Included | Purpose |
