@@ -26,7 +26,23 @@ def successful(log):
             and not log.get('timeout') and 'timeout_seconds' not in log)
 
 
-def check_commands(root, base, folder, build, generation, status, compilation):
+def wrapper_dependencies(read):
+    """Use P2's ordered wrapper lock and check it against every E1/E2 dependency map."""
+    lock = json.loads(read('focal/round/P2/dependencies/resolved-lock.json'))
+    jars = lock['wrapper']['classpaths']
+    pins = {jar['path']: jar['sha256'] for jar in jars}
+    require(pins and len(pins) == len(jars)
+            and all(isinstance(path, str) and path and ':' not in path for path in pins),
+            'Invalid wrapper classpath')
+    for phase in ('android/E1', 'android/E2'):
+        builds = json.loads(read(f'focal/{phase}/build-results.json'))
+        require(tuple(b['variant'] for b in builds) == PHASES[phase], phase + ': build coverage')
+        for build in builds:
+            require(build['dependencies'] == pins, f"{phase}/{build['variant']}: dependency pins")
+    return tuple(pins)
+
+
+def check_commands(root, base, folder, build, generation, status, compilation, dependencies):
     """Check the exact recorded script, input, output and compiler handoff."""
     expected = [root / 'hand/.venv/bin/python', base / 'scripts/codegen_one.py',
                 folder / 'model.tflite', folder / 'generated', folder / 'codegen-status.json']
@@ -35,13 +51,14 @@ def check_commands(root, base, folder, build, generation, status, compilation):
     source = str(folder / JAVA)
     require(status['success'] is True and isinstance(status['files'], list)
             and status['files'].count(source) == 1, f'{folder}: generated source')
-    args = compilation['command']
     javac = root / 'hand/toolchains/jdk-17.0.12+7/bin/javac'
-    require(successful(compilation) and compilation['cwd'] == str(base) and len(args) == 9
-            and args[:4] == [str(javac), '--release', '8', '-cp']
-            and args[5:] == ['-d', str(build / 'classes'), source,
-                             str(base / 'scripts/ContractInstrumentation.java')],
-            f'{folder}: compiler inputs')
+    platform = base / 'sdk/platforms/android-30/android.jar'
+    classpath = ':'.join((str(platform), *dependencies))
+    expected_compile = [str(javac), '--release', '8', '-cp', classpath, '-d',
+                        str(build / 'classes'), source,
+                        str(base / 'scripts/ContractInstrumentation.java')]
+    require(successful(compilation) and compilation['cwd'] == str(base)
+            and compilation['command'] == expected_compile, f'{folder}: compiler inputs')
 
 
 def check_asset(apk_bytes, model, directory):
@@ -60,6 +77,7 @@ def trace(read, recorded):
         require(hashlib.sha256(read('focal/' + name)).hexdigest() == frozen['source_files'][name],
                 'Frozen source differs: ' + name)
 
+    dependencies = wrapper_dependencies(read)
     rows = []
     for phase, names in PHASES.items():
         p2 = phase == 'round/P2'
@@ -77,7 +95,7 @@ def trace(read, recorded):
             check_commands(recorded / 'focal', work, recorded / folder, recorded / build,
                            json.loads(read(folder + '/logs/codegen.command.json')),
                            json.loads(read(folder + '/codegen-status.json')),
-                           json.loads(read(build + '/logs/compile.command.json')))
+                           json.loads(read(build + '/logs/compile.command.json')), dependencies)
             model = read(folder + '/model.tflite')
             model_id = hashlib.sha256(model).hexdigest()
             source_id = hashlib.sha256(read(folder + '/' + JAVA)).hexdigest()

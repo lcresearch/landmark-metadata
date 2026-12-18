@@ -28,10 +28,13 @@ float32 rank. The three JSON digests reproduce from the sealed focal ZIP.
 
 [T06–T07](work/aist-review-20261215/GENERATION_AND_DECODING.md) trace the
 saved variant through 13 wrapper generation commands and 18 classifier
-APK assets. Population writes a separate copy. The DeepLabV3 example
-matches the reported dimensions and count, with no reporter digest.
-Both failing getters throw in the list constructor. The classifier has a
-shortened list and the segmenter selects a spatial axis. The subsequent
+APK assets. R02 checks the complete wrapper classpaths against the
+recorded platform path and dependency lock. Population writes a separate
+copy. The DeepLabV3 example matches the reported dimensions and count.
+The original reporter's digest remains unknown. R03 traces both failures
+to the `Map` overload of `TensorLabel` after the `List` overload selects the
+axis. The classifier has a shortened list and the segmenter selects a
+spatial axis. The subsequent
 category conversion rule was checked in source and bytecode only for those
 failures. The strict #770 collection failure stands. No new generation,
 device execution or human sign-off. T08 is next.

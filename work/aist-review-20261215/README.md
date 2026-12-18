@@ -1,6 +1,6 @@
 # AIST 2027 short paper review and revision
 
-17 December 2026. [Current manuscript source](manuscript/paper.tex) · [Table I and score ranks](SCORE_ORDER.md) · [List, index and reference checks](EVIDENCE.md) · [Original source](../rebuild-20261215/manuscript/paper.tex) · [Unsigned handoff](../rebuild-20261215/ARTIFACT_HANDOFF.md)
+18 December 2026. [Current manuscript source](manuscript/paper.tex) · [Table I and score ranks](SCORE_ORDER.md) · [List, index and reference checks](EVIDENCE.md) · [Original source](../rebuild-20261215/manuscript/paper.tex) · [Unsigned handoff](../rebuild-20261215/ARTIFACT_HANDOFF.md)
 
 For author review, use the [current index](../../docs/CURRENT_MANUSCRIPT.json)
 and the [unsigned H1–H7 checklist](../rebuild-20261215/ARTIFACT_HANDOFF.md).
@@ -16,6 +16,8 @@ opposite order in Task. Use the manuscript and supplement in this checkout.
 
 The [generation and decoder audit](GENERATION_AND_DECODING.md) traces
 the classifier's saved bytes separately from the temporary population copy.
+The 18 December revision checks the recorded wrapper classpaths and locates
+the count check in the `Map` constructor called by the `List` constructor.
 Section V distinguishes a shortened class list from a decoder selecting a
 spatial axis. RQ1 asks which public call rejects the
 mismatch. Both wrapper harnesses record the label count before inference and

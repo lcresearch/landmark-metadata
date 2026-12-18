@@ -62,7 +62,7 @@ Cause: IllegalArgumentException
 \end{quote}
 The outer exception mentions a native address. Its nested cause identifies the mismatch between 1,000 classes and 999 labels. A test that retained only the outer exception would lose the resource diagnosis.
 
-The source explains where each check occurs. Task calls \code{CheckAndSetOutputs} during initialization and compares class count with label-map size~\cite{task-classifier}. The wrapper loads labels earlier and constructs \code{TensorLabel} inside the getter. Its list constructor selects the first axis of size greater than one and checks the label count against that size~\cite{tensorlabel}. For \code{[1,1000]}, axis 1 is the class axis. Deletion leaves 999 labels, so construction fails before category conversion. Device, OS and ABI are fixed. Native integrations differ and Task's embedded interpreter version is unknown. The comparison concerns the two complete configurations.
+The source explains where each check occurs. Task calls \code{CheckAndSetOutputs} during initialization and compares class count with label-map size~\cite{task-classifier}. The wrapper loads labels earlier and constructs \code{TensorLabel} inside the getter. The \code{List} overload selects the first axis of size greater than one. It delegates to the \code{Map} overload, which checks the label count against that size~\cite{tensorlabel}. For \code{[1,1000]}, axis 1 is the class axis. Deletion leaves 999 labels, so construction fails before category conversion. Device, OS and ABI are fixed. Native integrations differ and Task's embedded interpreter version is unknown. The comparison concerns the two complete configurations.
 
 \begin{table}[t]
 \caption{Unequal labels per 1,000 entries, gray / patterned. Rank uses stable score sorting of the wrapper. The final column applies to each API by class index. Deletion yielded no pair.}
@@ -131,7 +131,7 @@ For output \code{[1,257,257,21]}, counting labels against the final dimension gi
 
 We compiled the generated source unchanged. On a fresh API-30 AVD, both consumers ran once on the same gray image. After \code{process} succeeded, the wrapper getter threw “Label number 21 mismatch the shape on axis 1”. Task ImageSegmenter 0.4.4 returned one category mask and 21 labels. A mask assigns a category to each pixel.
 
-Both wrapper getters fail in the \code{TensorLabel} constructor. Neither reaches \code{getCategoryList()}, which recomputes the first axis of size greater than one, requires it to be last and checks for one scalar per label~\cite{tensorlabel}. By inspection, the segmentation shape also violates this later axis requirement.
+Both getters fail in the \code{Map} overload of the \code{TensorLabel} constructor. Neither reaches \code{getCategoryList()}, which recomputes the first axis of size greater than one, requires it to be last and checks for one scalar per label~\cite{tensorlabel}. By inspection, the segmentation shape also violates this later axis requirement.
 
 After instrumentation, wrapper log retrieval timed out. The controller recorded \code{FAIL} for collection and \code{NOT\_REACHED} for the scientific result. The strict audit still fails. We verified the device record, raw buffer and stack against a fallback transfer and report that observation separately. We did not repeat inference.
 

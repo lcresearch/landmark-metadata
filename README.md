@@ -2,7 +2,7 @@
 
 Source repository for **Testing Android Classifier Labels Beyond Inference and Cross-API Agreement**.
 
-## Current state — 17 December 2026 UTC
+## Current state — 18 December 2026 UTC
 
 The [AIST short-paper candidate](work/aist-review-20261215/manuscript/paper.tex)
 compares the saved Android lists by position, [score rank](work/aist-review-20261215/SCORE_ORDER.md)
@@ -38,7 +38,7 @@ a segmentation route that the project member described as unsupported. Its
 December reconstruction uses an example model whose identity in the 2022
 report remains unknown. The [generation and decoder checks](work/aist-review-20261215/GENERATION_AND_DECODING.md)
 trace the classifier's saved inputs and explain why two wrapper getters
-throw in the same constructor for different reasons. The [claim map](work/rebuild-20261215/CLAIM_EVIDENCE.md)
+fail the same label-count check for different reasons. The [claim map](work/rebuild-20261215/CLAIM_EVIDENCE.md)
 retains the incomplete segmentation collection.
 
 This repository contains research code, manuscript source and necessary text.
