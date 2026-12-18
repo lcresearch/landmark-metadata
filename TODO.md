@@ -1,6 +1,6 @@
 # Current research TODO
 
-Updated 17 December 2026 UTC. This is the single active checklist.
+Updated 18 December 2026 UTC. This is the single active checklist.
 Start with [MEMORY](MEMORY.md) and follow [AGENTS](AGENTS.md).
 
 ## Submission tasks
@@ -17,7 +17,7 @@ P0–P4 denote priority here. P in the study denotes preservation.
 ### P1 · Strengthen the paper
 
 - [x] **T04** Recompute [stable score sorting](work/aist-review-20261215/SCORE_ORDER.md) on eight saved pairs. Keeping wrapper tensor order on ties left four label differences per gray pair and none on the pattern.
-- [x] **T05** Add [regression tests](tests/test_aist_score_order.py) for tied scores, duplicate labels, sorting and malformed inputs.
+- [x] **T05** Add [regression tests](tests/test_aist_score_order.py) for tied scores, duplicate labels, sorting and malformed inputs. R01 covers the first tensor position and reference label when distinct decimals tie in float32.
 - [ ] **T06** Explain the separate metadata population check and which bytes reach generation.
 - [ ] **T07** Qualify the #770 model identity and distinguish the decoder conditions.
 - [ ] **T08** Compare ordered-label and package-digest checks.

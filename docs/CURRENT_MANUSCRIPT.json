@@ -267,18 +267,18 @@
       "scope": "Post hoc Table I rank comparison of eight saved P2 pairs. Stable descending wrapper float32 order against the actual Task return.",
       "guide": {
         "path": "work/aist-review-20261215/SCORE_ORDER.md",
-        "sha256": "a3d245154f0ba97a473eab4e9a282e61bbbcd028cd8e1764d65d9e5e0975f72d",
-        "bytes": 5491
+        "sha256": "2572d80f13c6fc11cd8b7c7639dc3c9dd7ff9b43f239d60fee18ad3ffd6633b3",
+        "bytes": 5629
       },
       "reader": {
         "path": "work/aist-review-20261215/score_order.py",
-        "sha256": "114fddd1a15baa05cb3a0c9bd7288f7c65ccbacab2196e9c7aedc1dbbd5423f9",
-        "bytes": 6968
+        "sha256": "b99c223b907da752f6cd854442426a1a38c56a64816e3900a3fcf7ced8227317",
+        "bytes": 7267
       },
       "regression_tests": {
         "path": "tests/test_aist_score_order.py",
-        "sha256": "910d9ab29e7589025187d3397631c5fd3ab761b28dd53a93a6fc1236b76724b4",
-        "bytes": 7738
+        "sha256": "cdbdc1f21661911e921e32aed0eddb481a88b6e32b39ac8aca2e4035862a6485",
+        "bytes": 8340
       },
       "json_sha256": "bda0ad281a3ebb379526aa83f73a25c0cd91abdd0ec4a3b11d0e05ea3de60381"
     }

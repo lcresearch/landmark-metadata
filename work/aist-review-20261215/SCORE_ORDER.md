@@ -18,9 +18,11 @@ No new inference, device run or human review took place.
    wrapper's original list positions against the raw output. Require head zero
    and complete, unique Task indices from 0 through 999.
 2. Sort only the wrapper by descending numeric score. Preserve its tensor
-   order for equal scores. Verify that Task scores are nonincreasing and
-   keep the exact order returned by `classify`. The rule uses no secondary
-   label sort or reordering of Task ties.
+   order for equal scores. The rank report takes `top_position` and
+   `top_label_matches_reference` from the first ranked wrapper entry.
+   Distinct JSON decimals can encode the same float32 score. Verify that
+   Task scores are nonincreasing and keep the order returned by `classify`,
+   including `task_first_index` on ties.
 3. Check every wrapper rank a second way using the raw tensor. For position
    `i`, count all scores greater than its score and add the number of equal
    scores at positions below `i`. All ranks and indices start at zero.
