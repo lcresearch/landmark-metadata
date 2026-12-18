@@ -1,6 +1,6 @@
 # Project continuation
 
-Current as of 17 December 2026 UTC. Read [TODO](TODO.md),
+Current as of 18 December 2026 UTC. Read [TODO](TODO.md),
 [decisions](docs/DECISIONS.md) and [repository policy](AGENTS.md) before work.
 Use the [repository map](docs/REPOSITORY_CLEANUP.md) to distinguish maintained
 code from preserved snapshots. This file summarizes current state; dated detail
@@ -17,7 +17,15 @@ for the comparison materials. Its clean checkout passed the source check and
 both saved-output readers reproduced the indexed digests. In E1 and P2 the
 wrapper recorded 999 labels before inference and rejected deletion at category
 access. Task rejected it at construction. No new inference or human review.
-The next task is T04 on score sorting.
+
+[T04–T05](work/aist-review-20261215/SCORE_ORDER.md) add a post hoc rank
+column to Table I and [synthetic regressions](tests/test_aist_score_order.py).
+Use the current checkout for this column. The cited snapshot covers the
+earlier comparisons. A stable sort of the wrapper left four unequal labels
+at two ties per gray pair, zero on the pattern and zero after matching by
+index. R01 ties the wrapper's top position and reference check to its first
+float32 rank. The three JSON digests reproduce from the sealed focal ZIP.
+The next task is T06 on metadata population and generation inputs.
 
 The [16 December review](work/aist-review-20261215/REVIEW_20261216.md)
 covered the candidate at `54c5e2f`. The fresh H4 public acquisition reproduces
