@@ -366,6 +366,26 @@
       "reference_identities_checked": 21,
       "human_verification": "PENDING",
       "new_android_or_model_inference": false
+    },
+    "t17_simulated_review": {
+      "report": {
+        "path": "work/aist-review-20261215/T17_REVIEW.md",
+        "sha256": "14e4dee6aaeb3305cd2c58228f7edf8f8085c77c7959226ab2c1ecb841804ba3",
+        "bytes": 8626
+      },
+      "reviewed_commit": "71ece3a10bf0e047ecb94858143faa039459f6e9",
+      "date_utc": "2026-12-18",
+      "source_sha256": "afb5062f8492dd1f74172a0a7592048edd6b0b8c196aef278b8fddfbeb86ee26",
+      "pdf_sha256": "41f19f1ad8fa1b7d7e5864c02f77c85cc3dc51803ed4ecf38e67c432248da05f",
+      "scope": "Three fresh sessions of the same AI model reviewed only the four-page PDF and its renderings. The coordinator checked sources and layout separately.",
+      "informal_votes": {
+        "originality": "weak accept",
+        "validity": "weak accept",
+        "discussion": "weak accept"
+      },
+      "manuscript_changed": false,
+      "new_android_or_model_inference": false,
+      "human_verification": "PENDING"
     }
   },
   "base_commit": "5a0582a511ff6447c64ce1ccd93a3ee4b370d9d2",
