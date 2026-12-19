@@ -20,7 +20,11 @@ Plan for an author to register and present in San Sebastián if accepted.
 The [T17 simulated reviewers](work/aist-review-20261215/T17_REVIEW.md)
 favored the paired comparison in Table I. They asked for a clearer rule
 for recovering indices, a shorter segmentation example and better access
-to the Android observations. The reviewed paper is unchanged.
+to the Android observations. The [T20 revision](work/aist-review-20261215/README.md#t20--author-review-copy)
+explains the index check and shortens the segmentation example. It states
+which comparisons require private records. The four-page review copy includes
+Codex acknowledgments and a placeholder byline. Replace the byline and recheck
+the final layout before submission.
 
 The [file comparison](work/aist-review-20261215/PACKAGE_CHECKS.md) in Table II
 can be reproduced with public inputs and Python. A whole-file digest flags
