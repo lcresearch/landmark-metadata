@@ -1,6 +1,6 @@
 # AIST 2027 short paper review and revision
 
-18 December 2026. [Current manuscript source](manuscript/paper.tex) · [Table I and score ranks](SCORE_ORDER.md) · [List, index and reference checks](EVIDENCE.md) · [Original source](../rebuild-20261215/manuscript/paper.tex) · [Unsigned handoff](../rebuild-20261215/ARTIFACT_HANDOFF.md)
+19 December 2026. [Current manuscript source](manuscript/paper.tex) · [Table I and score ranks](SCORE_ORDER.md) · [List, index and reference checks](EVIDENCE.md) · [Original source](../rebuild-20261215/manuscript/paper.tex) · [Unsigned handoff](../rebuild-20261215/ARTIFACT_HANDOFF.md)
 
 For author review, use the [current index](../../docs/CURRENT_MANUSCRIPT.json)
 and the [unsigned H1–H7 checklist](../rebuild-20261215/ARTIFACT_HANDOFF.md).
@@ -37,6 +37,52 @@ disagreement. Once the keys are aligned, the APIs can still agree on the same
 changed labels. A team approving a vocabulary change needs an authority outside
 the two returns. The existing Support label-count check is prior work.
 
+## T20 · Author review copy
+
+The abstract now leads with the original gray input. A comparison by list
+position, stable score rank and class index gives 999, four and zero unequal
+labels, respectively. With rotation, the APIs agree by index and each differs
+from the external order at 999 indices. The two results motivate separate
+checks for correspondence and expected names.
+
+| [T17 concern](T17_REVIEW.md#recommended-edits-for-the-next-author-revision) | Change in the paper |
+|---|---|
+| Recovering class indices | §§IV and VI retain the wrapper's original positions because this decoder emits tensor order. Task supplies head-zero indices. Require complete, unique keys or report partial coverage. Leave the mapping unresolved without explicit indices or verified order. The background offset applies to this reference. |
+| Ties and repeated names | §VI uses a hypothetical exchange at 133 and 788. The original gray scores tie and the labels differ. No such device intervention was run. A top-label check already detects the actual rotation. |
+| Originality | §§VI–VII distinguish a developer-supplied contract, an offline count or order check, and observations at the existing APIs. Preflight remains supporting context. |
+| Support #770 | §V identifies both failing wrappers and the successful segmentation Task. The prior report concerns an unsupported route. The later conversion check comes from source inspection. The failed collection and separately verified fallback remain visible. |
+| Evidence access | §VII identifies the public file checks and the private returns and traces required for Table I and failure inspection. The [T16 decision](../reviewer-package-20261218/RIGHTS_AND_ACCESS.md#local-retention-decision) still applies. |
+
+The [previous paper](https://github.com/lcresearch/landmark-metadata/blob/09785869d8c7ce19a298039bbfa82bee2e77c6fa/work/aist-review-20261215/manuscript/paper.tex)
+is the version described by the [T19 disclosure check](T19_VENUE.md#paper-and-author-checks).
+T20 adds an acknowledgments section identifying OpenAI Codex, programming,
+execution and source inspection in §§II–V, analysis for both tables, drafting
+and revision of the abstract and §§I–VIII, and simulated reviews. The author
+block remains a placeholder at the owner's request.
+
+**Before submission**, insert the confirmed author names in order, affiliations,
+cities, countries and contact details. Confirm the disclosure with the authors.
+Repeat the [build](#rebuild-the-candidate) and record the final source and PDF
+digests for [H7](../rebuild-20261215/ARTIFACT_HANDOFF.md). All human decisions
+remain pending.
+
+### Checks on 19 December
+
+- The three [saved-return reports](SCORE_ORDER.md#recompute-from-the-private-backup)
+  and the [file comparison](PACKAGE_CHECKS.md#cross-check-with-the-preserved-inputs)
+  reproduced all four recorded SHA-256 values. The original gray returns and
+  external lines 135 and 790 confirm “bittern” and “shoe shop” at the tied
+  indices. The two P2 wrapper stacks and Task cause agree with §III.
+- The [segmentation records](GENERATION_AND_DECODING.md#verify-the-source-and-failure-boundary)
+  retain a failed strict check. The fallback stack and the Task mask with
+  21 labels agree with §V. No model ran during this revision.
+- Both table environments and all 21 bibliography entries are byte-identical
+  to the previous source. The [index](../../docs/CURRENT_MANUSCRIPT.json)
+  identifies the four-page PDF inspected. Tables I and II appear on pages 2
+  and 3. All fonts are embedded. A separate trial with four affiliation and
+  contact lines below the placeholder also fit four pages. Recheck once the
+  actual author layout is known.
+
 ## First review round on 15 December
 
 Three separate sessions of the same AI model reviewed the same four-page PDF,
@@ -66,8 +112,8 @@ Page references in the review table refer to that version.
 | Contribution beyond known checks | Abstract and §§I, IV lead with two ways an API comparison can mislead. Table I compares the same eight pairs three ways across APIs and checks each API against the reference. The post hoc readback uses existing P2 lists and the P3 reference. It adds no models or executions. |
 | Strong static baselines | [Table II](PACKAGE_CHECKS.md) compares SHA-256 of the complete model with the original and the ordered resource with the external strings. The restored package matches the strings but differs in eight timestamp bytes. The receiver of a new package must decide which changes to allow. |
 | Which operation fails | §§II–III give the generated call sequence and separate Task call, outer error and nested diagnosis. Table II separates resource length from getter access. The interpreter integrations still differ. |
-| Association and coverage | §§IV, VI spell out wrapper position, Task index, complete key sets, repeated names and background offset. They also explain how to report partial coverage. A hypothetical swap outside the top five remains unexecuted. We make no claim of superior detection for the observed rotation. |
-| Evidence access | The [guide](EVIDENCE.md) links a public source for the reference arithmetic and an offline reader for the saved returns. Public arithmetic cannot validate private device observations. Redistribution and reviewer access remain open. |
+| Association and coverage | §§IV, VI spell out wrapper position, Task index, complete key sets, repeated names and background offset. They also explain how to report partial coverage. The example of exchanging names at two tied scores is hypothetical. We make no claim of superior detection for the observed rotation. |
+| Evidence access | The [guide](EVIDENCE.md) links a public source for the reference arithmetic and an offline reader for the saved returns. Public arithmetic cannot validate private device observations. Redistribution remains unresolved and the selected records stay local. |
 | Space and scope | §V retains #770 as a separate decoder-axis example, including the failed strict collection check. §VII treats preflight as a possible earlier check. It makes no new E5 effectiveness claim. The December reconstruction excluded Hand and external screening. Their historical results stay outside this candidate. |
 
 The main remaining rejection risk is significance. A skeptical reader may
@@ -124,7 +170,7 @@ pdfinfo "$out/paper.pdf"
 The checked render uses pdfTeX 1.40.26 and IEEEtran.cls SHA-256
 `da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7`.
 It has four pages including references, with a placeholder author block.
-The second pass produced no undefined references or overfull boxes.
+The second pass produced no undefined references, overfull or underfull boxes.
 The [index](../../docs/CURRENT_MANUSCRIPT.json) records this render and its source
 under `aist_short_candidate`. The top-level path, byte count and SHA-256 identify
 the same TeX source. Rebuilt PDF identifiers and timestamps can vary. Record the
