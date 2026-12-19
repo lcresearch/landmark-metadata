@@ -60,8 +60,16 @@ Table I pairs and three deletion failures without the complete archive.
 Two isolated recipient checks reproduced the indexed rank digest. All 358
 tests passed. Models, APKs and the complete graph bridge are excluded. The
 [receipt](work/reviewer-package-20261218/VALIDATION.json) records the local
-path and source revision. T15–T16 are next for rights and access decisions.
-No new R2 upload, reviewer delivery or human sign-off occurred.
+path and source revision.
+
+[T15–T16](work/reviewer-package-20261218/RIGHTS_AND_ACCESS.md) rechecked the
+original digest, both T14 report digests and the three external bodies.
+All 16 returns contain the full foreground multiset. An identical Support
+v0.4.4 fixture has an Apache 2.0 package declaration. The original ZIP lacks
+license copies and preserves device and path details. Keep it private.
+T15 awaits additional permission materials. The owner decided T16 for
+this ZIP only. Retain it locally, with no reviewer access or R2 update.
+No derivative, inference or human verification occurred.
 
 The [16 December review](work/aist-review-20261215/REVIEW_20261216.md)
 covered the candidate at `54c5e2f`. The fresh H4 public acquisition reproduces
@@ -79,14 +87,15 @@ even on the original. After alignment the two APIs agree on all score words
 and labels. Rotation differs from the external list at 999 positions per API.
 The archived PDF remains the baseline. Use the separate candidate pins in
 [the index](docs/CURRENT_MANUSCRIPT.json) for review. Prioritize H4 and H5.
-All seven human decisions and reviewer delivery remain open.
+All seven human decisions remain open. Reviewer delivery is deferred.
 
 ## Evidence storage
 
 Follow the [GitHub and private R2 workflow](docs/DECISIONS.md#private-evidence-storage).
 The [December backup receipt](work/rebuild-20261215/BACKUP.md) identifies the
 bucket, object names and verified scope. Start there when the original workspace
-is unavailable. Use a new prefix for subsequent runs.
+is unavailable. Use a new prefix for separately authorized backups.
+The T16 local-only decision applies to the Table I candidate.
 The separate [review addendum](work/rebuild-20261215/review-receipt.json) has also
 passed full private-R2 download and fresh extraction. Its original input packs
 remain unchanged.

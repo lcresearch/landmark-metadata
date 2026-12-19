@@ -425,3 +425,11 @@ and reviewed tree match were verified. Retarget #26 to main, reconcile ancestry
 without a force push, then squash only its final reviewed head and verify the
 resulting parent and tree. This authorization covers these two PRs only.
 Human audit, reviewer distribution and submission remain separate decisions.
+
+## 2026-12-18 UTC — Keep the Table I candidate local
+
+The owner chose [local retention only](../work/reviewer-package-20261218/RIGHTS_AND_ACCESS.md#local-retention-decision)
+for the T12 ZIP. Do not distribute it, arrange reviewer access or update R2
+for this candidate. Keep previous backups intact. T15 remains open pending
+inspection of additional permission materials against the original ZIP.
+No replacement package or human sign-off was requested.

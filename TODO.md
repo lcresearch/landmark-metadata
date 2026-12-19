@@ -30,8 +30,8 @@ P0–P4 denote priority here. P in the study denotes preservation.
 - [x] **T12** Assemble the [minimal private candidate](work/reviewer-package-20261218/README.md) for Table I. Its ten original collection streams contain 16 lists, ten wrapper tensors, input identities and all P2 deletion traces. The 547,892-byte ZIP stays outside Git.
 - [x] **T13** Provide the [standalone verifier](work/reviewer-package-20261218/verify_bundle.py). It uses the bundled calculations and Python standard library, without the full archive, repository or Android toolchain.
 - [x] **T14** Verify [extraction and recomputation](work/reviewer-package-20261218/VALIDATION.md) in two fresh isolated recipient directories. Rank results match the complete-archive digest. All 358 tests pass, including 46 new regressions. Reviewer delivery and human verification remain pending.
-- [ ] **T15** Review privacy, licenses and redistribution rights with the authors.
-- [ ] **T16** Agree on reviewer access and any private R2 update before sharing.
+- [ ] **T15** Check the authors’ additional permission materials against the [original ZIP and rights inventory](work/reviewer-package-20261218/RIGHTS_AND_ACCESS.md#t15-follow-up-for-the-authors). The privacy scan and upstream license checks are complete. Redistribution remains unresolved.
+- [x] **T16** Record the [owner’s decision](work/reviewer-package-20261218/RIGHTS_AND_ACCESS.md#local-retention-decision) for the Table I ZIP. Keep it local only, with no reviewer access and no R2 update. Prior backups are unchanged.
 
 ### P3 · Prepare the submission
 
