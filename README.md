@@ -2,7 +2,7 @@
 
 Source repository for **Testing Android Classifier Labels Beyond Inference and Cross-API Agreement**.
 
-## Current state — 18 December 2026 UTC
+## Current state — 19 December 2026 UTC
 
 The [AIST short-paper candidate](work/aist-review-20261215/manuscript/paper.tex)
 compares the saved Android lists by position, [score rank](work/aist-review-20261215/SCORE_ORDER.md)
@@ -11,6 +11,11 @@ left four unequal labels at tied scores. Matching by index resolved all four.
 After rotation, both APIs agreed by index while each differed from the external
 order at 999 positions. This post hoc comparison follows the [candidate reviews
 and H4/H5 audit](work/aist-review-20261215/REVIEW_20261216.md). Author review is pending.
+
+The [AIST short-paper call](work/aist-review-20261215/T19_VENUE.md)
+lists **4 February 2027** for submission. The cutoff time and zone, portal,
+workshop day and author registration price still need confirmation.
+Plan for an author to register and present in San Sebastián if accepted.
 
 The [T17 simulated reviewers](work/aist-review-20261215/T17_REVIEW.md)
 favored the paired comparison in Table I. They asked for a clearer rule
@@ -119,8 +124,8 @@ the specific PDF for author review. The private ZIP contains the earlier baselin
 Use the [December readback guide](work/rebuild-20261215/README.md) for the
 portable packages and the [focal runbook](experiment/RUNBOOK.md) for a fresh
 execution. The [validation record](work/rebuild-20261215/VALIDATION.md) covers
-the 15 December baseline and tests. [AIST 2027](work/rebuild-20261215/venue.md) is a
-working target. Venue, authors and submission are unconfirmed. The
+the 15 December baseline and tests. [AIST 2027](work/aist-review-20261215/T19_VENUE.md)
+is a working target. Venue, authors and submission are unconfirmed. The
 [historical reproduction inventory](docs/reproduction/README.md) preserves
 original external locators and older commands. Choose fresh external directories.
 
