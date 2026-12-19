@@ -138,9 +138,9 @@
     "bytes": 6473
   },
   "venue": {
-    "path": "work/rebuild-20261215/venue.md",
-    "sha256": "21e8374f63cc7441615305af14cf6bf1b77b35cbc2c896049d6c00a13133771a",
-    "bytes": 1836
+    "path": "work/aist-review-20261215/T19_VENUE.md",
+    "sha256": "3ce80ac45d00da0f2b5deedb15ecf1d31c26fc1ca6c07e98157105ee0d0b4fd3",
+    "bytes": 6731
   },
   "pr_base": "main",
   "merge_policy": "PR only. Explicit authorization required to squash and merge.",
@@ -201,8 +201,8 @@
     },
     "review": {
       "path": "work/aist-review-20261215/README.md",
-      "sha256": "16e055107664b551953efd776cc73805f5043e005f6501abf932a9ef63616d39",
-      "bytes": 9943
+      "sha256": "9342e55a531b2ebfede031eb7787df94e46c32ba905ea02534a52cf9e46d5335",
+      "bytes": 9947
     },
     "paired_guide": {
       "path": "work/aist-review-20261215/EVIDENCE.md",
@@ -386,6 +386,26 @@
       "manuscript_changed": false,
       "new_android_or_model_inference": false,
       "human_verification": "PENDING"
+    },
+    "t19_venue_check": {
+      "checked_utc": "2026-12-19",
+      "status": "PARTIAL",
+      "working_target": "AIST 2027 Short Papers",
+      "call_url": "https://conf.researchr.org/home/icst-2027/aist-2027#call-Call-for-Papers",
+      "submission_date": "2027-02-04",
+      "submission_time": null,
+      "submission_time_zone": null,
+      "confirmed_submission_url": null,
+      "notification_date": "2027-03-04",
+      "camera_ready_date": "2027-03-18",
+      "page_limit": 4,
+      "review_format": "single-blind",
+      "event_format": "in-person",
+      "workshop_day": null,
+      "confirmed_author_rate": null,
+      "author_registration_deadline": null,
+      "author_approval": "PENDING",
+      "submission_made": false
     }
   },
   "base_commit": "5a0582a511ff6447c64ce1ccd93a3ee4b370d9d2",
@@ -415,6 +435,11 @@
       "merge_method": "squash",
       "merge_commit_sha": "170ae51fab15b2c1f78b5e6bb4472a1848c19df5",
       "sole_parent_and_tree_verified": true
+    },
+    "venue": {
+      "path": "work/rebuild-20261215/venue.md",
+      "sha256": "21e8374f63cc7441615305af14cf6bf1b77b35cbc2c896049d6c00a13133771a",
+      "bytes": 1836
     }
   },
   "minimal_reviewer_candidate": {

@@ -97,8 +97,8 @@ their recorded scope. The author decisions below remain unsigned.
    Inspect #770's acquisition date, constructor stack, fallback record and
    retained collection failure before deciding whether to keep that example.
 4. **H7.** Decide access rights, citations, author details, AI disclosure and
-   [venue logistics](../rebuild-20261215/venue.md). Recheck the deadline time
-   zone and physical attendance. Repeat the build with the final author block.
+   [venue logistics](T19_VENUE.md). Recheck the cutoff, portal, presenter and
+   registration cost. Repeat the build with the final authors and acknowledgments.
 
 All seven checks remain unsigned. Record the exact source digest under review
 in the [author form](../rebuild-20261215/ARTIFACT_HANDOFF.md). The original

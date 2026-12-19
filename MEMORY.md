@@ -1,12 +1,20 @@
 # Project continuation
 
-Current as of 18 December 2026 UTC. Read [TODO](TODO.md),
+Current as of 19 December 2026 UTC. Read [TODO](TODO.md),
 [decisions](docs/DECISIONS.md) and [repository policy](AGENTS.md) before work.
 Use the [repository map](docs/REPOSITORY_CLEANUP.md) to distinguish maintained
 code from preserved snapshots. This file summarizes current state; dated detail
 belongs in its work record and Git history.
 
 ## AIST short-paper candidate
+
+[T19](work/aist-review-20261215/T19_VENUE.md) remains open after the
+19 December check. AIST lists 4 February 2027 for submission and requires
+one author to register and present if accepted. The cutoff time and zone,
+portal, workshop day and registration terms still need confirmation.
+At T20 replace the brief AI statement with author-verified acknowledgments
+and recheck the four-page limit. The inquiry is an unsent draft. T16,
+the manuscript and H1–H7 are unchanged.
 
 [T17](work/aist-review-20261215/T17_REVIEW.md) used the indexed four-page
 T10–T11 PDF. Three separate paper-only AI sessions gave weak accepts.

@@ -1,6 +1,6 @@
 # Current research TODO
 
-Updated 18 December 2026 UTC. This is the single active checklist.
+Updated 19 December 2026 UTC. This is the single active checklist.
 Start with [MEMORY](MEMORY.md) and follow [AGENTS](AGENTS.md).
 
 ## Submission tasks
@@ -37,8 +37,8 @@ P0–P4 denote priority here. P in the study denotes preservation.
 
 - [x] **T17** Run the [paper-only AIST review](work/aist-review-20261215/T17_REVIEW.md) on the four-page T10–T11 PDF. Three fresh AI sessions gave weak accepts. The report distinguishes proposed edits from the unchanged reviewed paper.
 - [ ] **T18** Obtain human decisions on [H1–H7](work/rebuild-20261215/ARTIFACT_HANDOFF.md). Start with H4 and H5. Inspect the shared launcher and separate #770 configuration. Record the reviewed digests, evidence, scope and date.
-- [ ] **T19** Confirm [AIST requirements](work/rebuild-20261215/venue.md), deadline time zone, attendance and registration cost.
-- [ ] **T20** Consider the [T17 edits](work/aist-review-20261215/T17_REVIEW.md#recommended-edits-for-the-next-author-revision) on comparison keys, originality, #770 and evidence access. Complete author details, AI disclosure, final materials and page check with the authors.
+- [ ] **T19** [Checked AIST on 19 December](work/aist-review-20261215/T19_VENUE.md). Submission is due 4 February 2027. Confirm the portal, cutoff time and zone, workshop day, eligible author pass, price and registration deadline. Plan for one author to attend and present in person.
+- [ ] **T20** Consider the [T17 edits](work/aist-review-20261215/T17_REVIEW.md#recommended-edits-for-the-next-author-revision) on comparison keys, originality, #770 and evidence access. Complete author details and [IEEE acknowledgments](work/aist-review-20261215/T19_VENUE.md#paper-and-author-checks) specifying the AI system, affected sections and extent of use. Recheck four-page fit with the final author block.
 - [ ] **T21** Obtain final author approval and submit.
 
 ### P4 · Optional research after the short paper
