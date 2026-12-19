@@ -12,6 +12,11 @@ After rotation, both APIs agreed by index while each differed from the external
 order at 999 positions. This post hoc comparison follows the [candidate reviews
 and H4/H5 audit](work/aist-review-20261215/REVIEW_20261216.md). Author review is pending.
 
+The [T17 simulated reviewers](work/aist-review-20261215/T17_REVIEW.md)
+favored the paired comparison in Table I. They asked for a clearer rule
+for recovering indices, a shorter segmentation example and better access
+to the Android observations. The reviewed paper is unchanged.
+
 The [file comparison](work/aist-review-20261215/PACKAGE_CHECKS.md) in Table II
 can be reproduced with public inputs and Python. A whole-file digest flags
 all four departures from the original, including the restored package. Only

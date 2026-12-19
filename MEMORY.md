@@ -8,6 +8,14 @@ belongs in its work record and Git history.
 
 ## AIST short-paper candidate
 
+[T17](work/aist-review-20261215/T17_REVIEW.md) used the indexed four-page
+T10–T11 PDF. Three separate paper-only AI sessions gave weak accepts.
+At T20 consider shortening §V and explaining the order guarantee, ties and
+separately approved label mapping in §§VI–VII. The temporary layout trial
+fit four pages. The manuscript, private evidence and H1–H7 are unchanged.
+The T16 local-only decision still applies. The validity reviewer's request
+for an inspectable export remains open.
+
 [T01–T03](TODO.md#submission-tasks) identify a single [candidate](work/aist-review-20261215/manuscript/paper.tex)
 for [H1–H7](work/rebuild-20261215/ARTIFACT_HANDOFF.md). Use the top-level source
 and matching `aist_short_candidate` in the [index](docs/CURRENT_MANUSCRIPT.json).
