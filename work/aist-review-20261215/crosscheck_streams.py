@@ -10,6 +10,7 @@ from io import BytesIO
 import json
 import math
 from pathlib import Path
+import re
 import struct
 import tarfile
 from zipfile import ZipFile
@@ -22,6 +23,11 @@ LABELS = 'labels_without_background.txt'
 IMAGES = ('gray127', 'rgb_pattern')
 DELETION = 'label_deletion'
 ROTATION = 'label_permutation'
+CONDITIONS = ('original', 'description_control', DELETION, ROTATION, 'restoration')
+INTERFACES = {
+    'wrapper': 'ContractModel.newInstance -> process -> Outputs.getProbabilityAsCategoryList',
+    'task': 'ImageClassifier.createFromFileAndOptions -> classify(TensorImage)',
+}
 
 
 def check(ok, name):
@@ -81,26 +87,68 @@ def collected(stream):
     return result
 
 
+def check_frames(lines, expected, diagnostic):
+    """Check this recorded Java call path in order, ignoring line numbers."""
+    methods = []
+    for line in lines:
+        frame = re.fullmatch(r'\s*at ([^\s()]+)\([^()]+\)', line)
+        check(frame, diagnostic)
+        methods.append(frame[1])
+    check(methods == expected, diagnostic)
+
+
 def check_failure(data, task):
     stack = data['stack_trace']
+    check(isinstance(stack, str) and stack, 'missing stack trace')
+    header, *frames = stack.splitlines()
     if task:
         check(data['earliest_failing_stage'] == 'model_initialization'
               and data['model_initialization_status'] == 'FAIL' and 'observations' not in data
               and 'ImageClassifier.createFromFileAndOptions(' in stack, 'Task stage')
         outer, cause = data['cause_chain']
         check(outer['type'] == data['exception_type'] == 'java.lang.IllegalStateException'
-              and 'native address' in outer['message']
+              and outer['message'] == data.get('exception_message')
+              == 'Error getting native address of native library: task_vision_jni'
+              and header == outer['type'] + ': ' + outer['message']
               and cause['type'] == 'java.lang.IllegalArgumentException'
-              and 'Got 1000 class(es) for output index 0, expected 999 according to the label map.'
-              in cause['message'] and cause['message'] in stack, 'Task diagnosis')
+              and cause['message'] == 'Error occurred when initializing ImageClassifier: '
+              'Got 1000 class(es) for output index 0, expected 999 according to the label map.',
+              'Task diagnosis')
+        nested = 'Caused by: ' + cause['type'] + ': ' + cause['message']
+        check(frames.count(nested) == 1, 'Task cause header')
+        split = frames.index(nested)
+        check_frames(frames[:split], [
+            'org.tensorflow.lite.task.core.TaskJniUtils.createHandleFromLibrary',
+            'org.tensorflow.lite.task.core.TaskJniUtils.createHandleFromFdAndOptions',
+            'org.tensorflow.lite.task.vision.classifier.ImageClassifier.createFromFileAndOptions',
+            'org.example.contract.TaskInstrumentation.onStart',
+            'android.app.Instrumentation$InstrumentationThread.run',
+        ], 'Task construction frames')
+        # PrintStackTrace elides the four callers shared with the outer exception.
+        check(frames[-1].strip() == '... 4 more', 'Task cause frames')
+        check_frames(frames[split + 1:-1], [
+            'org.tensorflow.lite.task.vision.classifier.ImageClassifier.initJniWithModelFdAndOptions',
+            'org.tensorflow.lite.task.vision.classifier.ImageClassifier.access$000',
+            'org.tensorflow.lite.task.vision.classifier.ImageClassifier$1.createHandle',
+            'org.tensorflow.lite.task.vision.classifier.ImageClassifier$1.createHandle',
+            'org.tensorflow.lite.task.core.TaskJniUtils$1.createHandle',
+            'org.tensorflow.lite.task.core.TaskJniUtils.createHandleFromLibrary',
+        ], 'Task cause frames')
     else:
         check(data['earliest_failing_stage'] == 'generated_getter'
               and data['generated_getter_status'] == 'FAIL'
               and data['exception_type'] == 'java.lang.IllegalArgumentException'
               and data['exception_message'] == 'Label number 999 mismatch the shape on axis 1'
-              and 'TensorLabel.<init>(' in stack
-              and 'ContractModel$Outputs.getProbabilityAsCategoryList(' in stack,
+              and header == data['exception_type'] + ': ' + data['exception_message'],
               'wrapper diagnosis')
+        check_frames(frames, [
+            'org.tensorflow.lite.support.common.internal.SupportPreconditions.checkArgument',
+            'org.tensorflow.lite.support.label.TensorLabel.<init>',
+            'org.tensorflow.lite.support.label.TensorLabel.<init>',
+            'org.example.contract.ContractModel$Outputs.getProbabilityAsCategoryList',
+            'org.example.contract.ContractInstrumentation.onStart',
+            'android.app.Instrumentation$InstrumentationThread.run',
+        ], 'wrapper getter frames')
 
 
 def decode(entries, raw, names, task):
@@ -111,12 +159,12 @@ def decode(entries, raw, names, task):
         entries = head['categories']
     check(len(entries) == len(names) == 1000 and len(raw) == 4000, 'record lengths')
     labels = [None] * len(names)
+    previous = None
     for rank, item in enumerate(entries):
         key = item['category_index_field']
         check(type(key) is int, 'category index')
         if task:
             check(item['display_name'] == '' and 0 <= key < len(names), 'Task category')
-            check(rank == 0 or entries[rank - 1]['score'] >= item['score'], 'Task score order')
             i = key
         else:
             check(type(item['list_position']) is int and item['list_position'] == rank
@@ -126,6 +174,11 @@ def decode(entries, raw, names, task):
         check(type(score) in (int, float) and math.isfinite(score) and type(bits) is int
               and struct.pack('<f', score) == struct.pack('<i', bits) == raw[4*i:4*i+4],
               'score, word or raw output differs')
+        if task:
+            # JSON decimals need not be identical for tied Java float values.
+            value = struct.unpack_from('<f', raw, 4*i)[0]
+            check(previous is None or previous >= value, 'Task score order')
+            previous = value
         check(labels[i] is None and item['label'] == names[i], 'duplicate key or resource mismatch')
         labels[i] = item['label']
     return [item['label'] for item in entries], labels
@@ -142,6 +195,9 @@ def audit(file):
 
 
 def check_archive(archive, identity, inventory):
+    models = inventory['model_conditions']
+    check(type(models) is list and len(models) == len(CONDITIONS)
+          and {m['id'] for m in models} == set(CONDITIONS), 'model condition coverage')
     index = json.loads(archive.read('index.json'))['files']
 
     def read(name):
@@ -160,11 +216,13 @@ def check_archive(archive, identity, inventory):
     frozen = {f['path']: f['sha256'] for f in
               json.loads(read(prefix + 'EXECUTION_INPUT_FREEZE.json'))['files']}
     dex, raw, rows, devices = {}, {}, [], set()
-    for model in inventory['model_conditions']:
+    remaining = {(arm, condition) for arm in INTERFACES for condition in CONDITIONS}
+    failures = set()
+    for model in models:
         variant = model['id']
         labels = {DELETION: order[:-1], ROTATION: order[1:] + order[:1]}.get(variant, order)
         tensor, wrapper = {}, {}
-        for arm in ('wrapper', 'task'):
+        for arm, signature in INTERFACES.items():
             task = arm == 'task'
             apk = f'build/{arm}/{variant}/consumer.apk'
             blob = read(prefix + apk)
@@ -186,13 +244,16 @@ def check_archive(archive, identity, inventory):
             files = collected(read(base + 'evidence-tar.stdout'))
             result = json.loads(files.pop('result.json'))
             devices.add((result['platform'], result['api']))
-            check(result['variant'] == variant and result['api'] == 30
+            check(result['variant'] == variant and result['interface'] == signature
+                  and result['api'] == 30
                   and result['loaded_asset_name'] == 'model.tflite'
                   and result['loaded_asset_sha256'] == sha256(asset).hexdigest()
                   == model['primary_model']['expected_sha256'], 'APK to device identity')
+            remaining.remove((arm, variant))
             if task and variant == DELETION:
                 check_failure(result, True)
                 check(not files, 'unexpected Task return on deletion')
+                failures.add((arm, None))
                 continue
             status = 'model_initialization_status' if task else 'model_loading_status'
             check(result[status] == 'PASS' and [r['input'] for r in result['observations']]
@@ -212,6 +273,7 @@ def check_archive(archive, identity, inventory):
                     tensor[image] = buf
                     if variant == DELETION:
                         check_failure(obs, False)
+                        failures.add((arm, image))
                         continue
                     check(obs['generated_getter_status'] == 'PASS', 'getter')
                 data = json.loads(files.pop(image + '-decoded.json'))
@@ -227,6 +289,8 @@ def check_archive(archive, identity, inventory):
                                  task_reference=sum(a != b for a, b in zip(keyed, order)),
                                  first_task_key=data[0]['categories'][0]['category_index_field']))
             check(not files, 'unaccounted observations')
+    check(not remaining and failures == {('task', None), ('wrapper', 'gray127'),
+                                         ('wrapper', 'rgb_pattern')}, 'stream or deletion coverage')
     check(len(devices) == 1 and len(rows) == 8, 'device or pair count')
     return dict(focal_sha256=identity, dex_sha256=dex, pairs=rows,
                 raw_sha256={k: sha256(v).hexdigest() for k, v in raw.items()})

@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 SPEC = importlib.util.spec_from_file_location(
     'check_source_tree', Path(__file__).resolve().parents[1]/'scripts/check_source_tree.py')
@@ -42,7 +43,10 @@ class SourceTreeChecks(unittest.TestCase):
         return hashlib.sha256((self.root/name).read_bytes()).hexdigest()
 
     def report(self):
-        return CHECKER.check_tree(self.root)
+        # These navigation fixtures have no Git archive. The CLI test below
+        # uses a real archived blob and tests the missing-manifest failure.
+        with patch.object(CHECKER, 'read_archive', return_value={}):
+            return CHECKER.check_tree(self.root)
 
     def index_import(self, name):
         path = self.root/'docs/SOURCE_IMPORT.json'
@@ -218,6 +222,22 @@ class SourceTreeChecks(unittest.TestCase):
         self.write('docs/CURRENT_MANUSCRIPT.json', json.dumps(current))
         self.assertIn('comparison snapshot pin mismatch', [f['issue'] for f in self.report()['failures']])
 
+    def test_current_and_cited_stream_readers_are_both_pinned(self):
+        current = self.candidate_index()
+        candidate = current['aist_short_candidate']
+        pin = candidate['stream_reader']
+        candidate['cited_stream_reader'] = dict(git_sha256=pin['sha256'], git_bytes=pin['bytes'])
+        self.write(pin['path'], 'new reader')
+        pin.update(sha256=self.digest(pin['path']), bytes=len('new reader'))
+        self.write('docs/CURRENT_MANUSCRIPT.json', json.dumps(current))
+        self.assertEqual(self.report()['status'], 'PASS')
+        self.write(pin['path'], 'local drift')
+        self.assertEqual(self.report()['status'], 'FAIL')
+        self.write(pin['path'], 'new reader')
+        candidate['cited_stream_reader']['git_sha256'] = pin['sha256']
+        self.write('docs/CURRENT_MANUSCRIPT.json', json.dumps(current))
+        self.assertIn('comparison snapshot pin mismatch', [f['issue'] for f in self.report()['failures']])
+
     def test_each_nested_current_artifact_pin_detects_changed_bytes(self):
         name = 'work/revision/manuscript/paper.tex'
         self.write(name, 'Current source\n')
@@ -295,8 +315,19 @@ class SourceTreeChecks(unittest.TestCase):
 
     def test_documented_cli_does_not_create_self_rejecting_bytecode(self):
         repo = Path(__file__).resolve().parents[1]
+        def git(*args):
+            return subprocess.check_output(['git', '-C', str(self.root), *args], text=True).strip()
+        git('init', '-q')
+        self.write('old.py', 'pass')
+        git('add', 'old.py')
+        git('-c', 'user.name=Test', '-c', 'user.email=test@example.org',
+            'commit', '-q', '--no-gpg-sign', '-m', 'fixture')
+        commit = git('rev-parse', 'HEAD')
+        self.write('archive/manifest.json', json.dumps(dict(commit=commit, files=[
+            dict(path='old.py', sha256=self.digest('old.py'), bytes=4)])))
+        (self.root / 'old.py').unlink()
         for relative in ('scripts/check_source_tree.py', 'archive/catalog.py'):
-            self.write(relative, (repo / relative).read_text())
+            self.write(relative, (repo / relative).read_text().replace(CHECKER.ARCHIVE_COMMIT, commit))
         env = dict(os.environ)
         env.pop('PYTHONDONTWRITEBYTECODE', None)
         for _ in range(2):
@@ -305,6 +336,11 @@ class SourceTreeChecks(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertEqual(json.loads(result.stdout)['status'], 'PASS')
             self.assertFalse(list(self.root.rglob('__pycache__')))
+        (self.root / 'archive/manifest.json').unlink()
+        result = subprocess.run([sys.executable, 'scripts/check_source_tree.py'],
+                                cwd=self.root, env=env, capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('archive verification failed', result.stdout)
 
     def test_archived_blob_does_not_make_a_dead_current_link_clickable(self):
         self.write('docs/guide.md', '[Missing](../retired.py)\n')

@@ -1,8 +1,8 @@
 # Minimal private reviewer candidate
 
 T12–T14 select the bytes needed to reproduce Table I and inspect the P2
-deletion traces. The candidate is prepared locally. T15 and T16 cover rights
-review and any later delivery or private R2 update.
+deletion traces. Rights review remains open under T15. T16 keeps this
+candidate local, with no reviewer access or R2 update.
 
 The source directory contains the exporter, standalone verifier and the
 candidate's own instructions. Raw observations and the resulting ZIP stay
@@ -77,6 +77,28 @@ use `candidate.zip` as the recipient's local name for `table-i-candidate.zip`.
 The extraction command verifies the ZIP checksum before any destination write,
 then checks the member set and per-file digests. The check command recomputes
 eight successful pairs and inspects deletion's earlier and later failures.
+
+## Recheck a historical candidate with the maintained reader
+
+The pinned ZIP contains its original verifier and calculation modules. To
+apply the [T29 and T35 checks](../../docs/T29_T36_REPAIRS.md) to the same
+bytes, use the current checkout alongside the trusted extraction above.
+Set `destination` to its absolute path and `private_directory` to a fresh
+private output directory outside the checkout and the extraction.
+
+```sh
+set -eu
+umask 077
+python3 -I -S -B work/reviewer-package-20261218/verify_bundle.py check "$destination" \
+    > "$private_directory/maintained.json"
+python3 -I -S -B "$destination/code/verify_bundle.py" check "$destination" \
+    > "$private_directory/historical.json"
+cmp "$private_directory/historical.json" "$private_directory/maintained.json"
+```
+
+The first invocation reports `Using checkout calculation modules` on stderr.
+The second uses the historical code. Keep both outputs outside the extraction
+so the member inventory stays intact. Investigate any difference before use.
 
 The output's `rank` section uses the same schema and serialization as the
 existing score-order reader. Validation compares its SHA-256 with

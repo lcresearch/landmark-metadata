@@ -1,5 +1,7 @@
 {
   "android/scripts/ContractInstrumentation.java": "experiment/android/ContractInstrumentation.java",
+  "android/scripts/adb_completion.py": "experiment/run/adb_completion.py",
+  "android/scripts/generation_check.py": "experiment/run/generation_check.py",
   "android/scripts/audit_android_results.py": "experiment/android/audit_android_results.py",
   "android/scripts/audit_model_preservation.py": "experiment/android/audit_model_preservation.py",
   "android/scripts/build_android.py": "experiment/android/build_android.py",
@@ -13,6 +15,8 @@
   "android/scripts/summarize_android.py": "experiment/android/summarize_android.py",
   "round/P2/scripts/ContractInstrumentation.java": "experiment/p2/ContractInstrumentation.java",
   "round/P2/scripts/TaskInstrumentation.java": "experiment/p2/TaskInstrumentation.java",
+  "round/P2/scripts/adb_completion.py": "experiment/run/adb_completion.py",
+  "round/P2/scripts/generation_check.py": "experiment/run/generation_check.py",
   "round/P2/scripts/analyze.py": "experiment/p2/analyze.py",
   "round/P2/scripts/build.py": "experiment/p2/build.py",
   "round/P2/scripts/capture_versions.py": "experiment/p2/capture_versions.py",

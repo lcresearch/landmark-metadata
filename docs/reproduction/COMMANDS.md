@@ -1,6 +1,9 @@
 # Reproduction commands and execution boundaries
 
 Current focal execution uses [experiment/RUNBOOK.md](../../experiment/RUNBOOK.md).
+For the December package use the [portable readback](../../work/rebuild-20261215/README.md#inspect-the-portable-copies).
+To select the exact December execution revision with today's reader, follow the
+[two-checkout procedure](../../work/rebuild-20261215/README.md#run-again-from-sources).
 The historical command paths below require the [restored old tree](../../archive/README.md)
 where their sources have been archived. They are not additional current run steps.
 
@@ -301,8 +304,10 @@ python3 scripts/normalize_results.py
 ```
 
 Check the frozen inputs and raw records independently before generating prose.
-Use the [maintained P2 reader](../../work/review-fixes-20261021/verify_p2_records.py)
-against the recovered or newly created round:
+From the current checkout root, use the
+[maintained P2 reader](../../work/review-fixes-20261021/verify_p2_records.py)
+against the recovered or newly created round. The example assumes the original
+model paths in `INPUTS.json` still point to the inputs under review.
 
 ```sh
 # PLANNED: requires actual APKs, device records, models and frozen inputs.
@@ -312,14 +317,22 @@ PYTHONDONTWRITEBYTECODE=1 python3 \
   --output /path/outside/round-and-repository/new-p2-readback.json
 ```
 
+For a relocated December copy add `--models "$review/focal-copy/inputs/models"`.
+This selects the five local `<variant>.tflite` files by name and digest.
+Preserve the original path strings in the records. A standalone run needs its
+own frozen launcher. Keep the enclosing focal directory when the launcher was
+shared with E1/E2.
+
 The round contains `INPUTS.json`, `P2/EXECUTION_INPUT_FREEZE.json`, build results,
-`P2/execution-results.json`, APKs and device files. Each
-`P2/executions/primary/<consumer>/<variant>/logs/` must also contain the original
-`install.command.json` and `instrumentation.command.json`. The reader binds
-successful build stages and APK hashes to the controller's build/device snapshots,
-stage outcomes and successful commands for the selected application and emulator.
-Recorded absolute command paths are checked against their original recorded cwd,
-so relocating a preserved round does not require rewriting those records.
+`P2/execution-results.json`, APKs and device files. Keep the entire
+`P2/executions/primary/<consumer>/<variant>/logs/` for each of the ten pairs.
+The maintained reader checks `.command.json`, `.stdout` and `.stderr` for
+`install`, `clear_previous_evidence` and `instrumentation`, plus the
+`evidence-tar` command and collected stream. It checks command order, selected
+application, recorded emulator, APK hashes and controller/device snapshots.
+Missing or contradictory completion logs fail verification even when ADB
+returned zero. An instrumentation completion code of zero can accompany a
+caught consumer failure. Inspect the recorded API outcomes separately.
 The output must be new and outside both the evidence round
 and checkout. The report separates evidence validity, observation coverage and
 historical-outcome comparisons; overall PASS/exit 0 requires all three to pass.

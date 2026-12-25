@@ -140,6 +140,10 @@ class P2ReadbackTests(unittest.TestCase):
                 'started_utc': '2026-12-15T00:00:05.1+00:00',
                 'command': [adb, '-s', 'emulator-5554', 'install', '-r',
                             f'{recorded}/build/{consumer}/{variant}/consumer.apk']})
+            self.write(logs / 'clear_previous_evidence.command.json', {'cwd': recorded, 'exit_code': 0,
+                'started_utc': '2026-12-15T00:00:05.15+00:00',
+                'command': [adb, '-s', 'emulator-5554', 'shell', 'run-as', build['package'],
+                            'rm', '-rf', 'files/evidence']})
             self.write(logs / 'instrumentation.command.json', {'cwd': recorded, 'exit_code': 0,
                 'started_utc': '2026-12-15T00:00:05.2+00:00',
                 'command': [adb, '-s', 'emulator-5554', 'shell', 'am', 'instrument', '-w', '-e',
@@ -148,6 +152,13 @@ class P2ReadbackTests(unittest.TestCase):
                 'started_utc': '2026-12-15T00:00:05.3+00:00',
                 'command': [adb, '-s', 'emulator-5554', 'exec-out', 'run-as', build['package'],
                             'tar', '-C', 'files/evidence', '-cf', '-', '.']})
+            (logs / 'install.stdout').write_bytes(b'Success\n')
+            (logs / 'install.stderr').write_bytes(b'')
+            (logs / 'clear_previous_evidence.stdout').write_bytes(b'')
+            (logs / 'clear_previous_evidence.stderr').write_bytes(b'')
+            (logs / 'instrumentation.stdout').write_bytes(
+                b'INSTRUMENTATION_RESULT: evidence=files/evidence/result.json\nINSTRUMENTATION_CODE: 0\n')
+            (logs / 'instrumentation.stderr').write_bytes(b'')
             self.collect(consumer, variant)
         self.write(self.p2 / 'execution-results.json', executions)
         for name in self.module.REQUIRED_INPUTS:
@@ -158,7 +169,7 @@ class P2ReadbackTests(unittest.TestCase):
         for name in self.module.REQUIRED_SCRIPTS:
             path = self.p2 / 'scripts' / name
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text('// synthetic source; never executed\n')
+            path.write_text('# synthetic source, never executed\n')
         self.freeze()
 
     def freeze(self):
@@ -315,6 +326,85 @@ class P2ReadbackTests(unittest.TestCase):
                     path.unlink()
                 self.assertEqual(self.module.Reader(self.root).run()['status'], 'FAIL')
 
+    def test_completion_streams_required_for_every_configuration_including_deletion(self):
+        self.shared_fixture(guarded=True)
+        for consumer in self.module.CONSUMERS:
+            logs = self.folder(consumer, 'label_deletion').parent / 'logs'
+            (logs / 'install.stdout').write_bytes(
+                b'Serving...\nPerforming Incremental Install\nSuccess\nInstall command complete in 3414 ms\n')
+            (logs / 'install.stderr').write_bytes(b'All files should be loaded. Notifying the device.\n')
+        (self.folder().parent / 'logs/install.stdout').write_bytes(b'Performing Streamed Install\r\nSuccess\r\n')
+        result = self.readback('PASS')
+        for consumer in self.module.CONSUMERS:
+            for variant in self.module.VARIANTS:
+                logs = self.folder(consumer, variant).parent / 'logs'
+                for stage in ('install', 'clear_previous_evidence', 'instrumentation'):
+                    for suffix in ('command.json', 'stdout', 'stderr'):
+                        path = logs / (stage + '.' + suffix)
+                        self.assertEqual(result['read_file_sha256'][str(path)], digest(path.read_bytes()))
+        self.assertEqual(result['observed_input_records'], 18)
+        self.assertEqual(result['decoded_lists'], 16)
+
+    def test_zero_transport_exit_cannot_mask_failed_or_missing_completion(self):
+        # Keep controller, tar, and device return bytes intact, including the
+        # caught exceptions on deletion. One broken stream per configuration.
+        errors = [
+            ('install.stdout', b'Failure [INSTALL_FAILED]\nSuccess\n'),
+            ('install.stdout', b'Not a Success\n'),
+            ('install.stderr', b'adb: failed to install\n'),
+            ('clear_previous_evidence.stdout', b'rm: failed\n'),
+            ('clear_previous_evidence.stderr', b'Permission denied\n'),
+            ('instrumentation.stdout', b'INSTRUMENTATION_CODE: -1\nINSTRUMENTATION_CODE: 0\n'),
+            ('instrumentation.stdout', b'INSTRUMENTATION_RESULT: shortMsg=Process crashed.\nINSTRUMENTATION_CODE: 0\n'),
+            ('instrumentation.stderr', b'INSTRUMENTATION_FAILED\n'),
+            ('instrumentation.stdout', None),
+            ('install.stdout', None),
+        ]
+        failed = set()
+        units = [(c, v) for c in self.module.CONSUMERS for v in self.module.VARIANTS]
+        for (consumer, variant), (filename, content) in zip(units, errors, strict=True):
+            path = self.folder(consumer, variant).parent / 'logs' / filename
+            if content is None:
+                path.unlink()
+            else:
+                path.write_bytes(content)
+            failed.add(f'{consumer}/{variant}: {path.stem} completion output')
+        result = self.readback()
+        self.assertEqual(result['sections'], {'evidence_validity': 'FAIL', 'coverage': 'PASS',
+                                               'historical_outcomes': 'PASS'})
+        self.assertEqual({c['name'] for c in result['checks'] if c['status'] == 'FAIL'}, failed)
+
+    def test_completion_rejects_conflicts_and_wrong_evidence_target(self):
+        logs = self.folder().parent / 'logs'
+        normal = (logs / 'instrumentation.stdout').read_bytes()
+        for output in (normal.replace(b'CODE: 0', b'CODE: -1'), normal + b'INSTRUMENTATION_CODE: 0\n',
+                       normal.replace(b'result.json', b'other.json'), normal + b'Failed\n', b''):
+            with self.subTest(output=output), self.assertRaises(ValueError):
+                self.module.require_completion('instrumentation', output, b'')
+        with self.assertRaises(ValueError):
+            self.module.require_completion('unknown', b'', b'')
+
+    def test_cleanup_must_target_installed_consumer_between_install_and_instrumentation(self):
+        self.shared_fixture()
+        path = self.folder('task', 'label_deletion').parent / 'logs/clear_previous_evidence.command.json'
+        original = json.loads(path.read_text())
+        other = self.folder('wrapper', 'label_deletion').parent / 'logs' / path.name
+        command = original['command']
+        for changes in ({'exit_code': 1}, {'exit_code': False}, {'timeout_seconds': 120}, {'cwd': '/other'},
+                        {'command': json.loads(other.read_text())['command']},
+                        {'command': [*command[:-1], 'files/other']},
+                        {'command': [*command[:2], 'emulator-5556', *command[3:]]},
+                        {'started_utc': '2026-12-15T00:00:05.09+00:00'},
+                        {'started_utc': '2026-12-15T00:00:05.21+00:00'}, None):
+            with self.subTest(changes=changes):
+                if changes is None:
+                    path.unlink()
+                else:
+                    self.write(path, {**original, **changes})
+                result = self.module.Reader(self.root).run()
+                self.assertEqual(result['sections']['evidence_validity'], 'FAIL')
+                self.assertEqual(result['status'], 'FAIL')
+
     def test_controller_identity_build_observation_and_failure_are_required(self):
         path = self.p2 / 'execution-results.json'
         original = json.loads(path.read_text())
@@ -380,17 +470,22 @@ class P2ReadbackTests(unittest.TestCase):
         self.write(path, data)
         self.readback()
 
-    def shared_fixture(self):
+    def shared_fixture(self, guarded=False):
         (self.p2 / 'scripts/start_emulator.py').unlink()
         (self.scratch / 'PROTOCOL.md').write_text('shared device')
         protocol = digest((self.scratch / 'PROTOCOL.md').read_bytes())
         files = {}
-        for name in ['android/scripts/start_emulator.py', 'android/scripts/check_android_ready.py',
-                     'round/P2/scripts/run.py']:
+        scripts = ['android/scripts/start_emulator.py', 'android/scripts/check_android_ready.py',
+                   'round/P2/scripts/run.py']
+        if guarded:
+            scripts.extend(['round/P2/scripts/adb_completion.py', 'round/P2/scripts/generation_check.py'])
+            (self.p2 / 'scripts/run.py').write_text('from adb_completion import require_completion\n')
+            (self.p2 / 'scripts/prepare.py').write_text('import generation_check\n')
+        for name in scripts:
             path = self.scratch / name
             path.parent.mkdir(parents=True, exist_ok=True)
             if not path.is_file():
-                path.write_text('synthetic Android source')
+                path.write_text('# synthetic Android source\n')
             files[name] = digest(path.read_bytes())
 
         def stamp(t):
@@ -421,6 +516,32 @@ class P2ReadbackTests(unittest.TestCase):
     def test_shared_launcher_is_covered_by_prior_source_freeze(self):
         self.shared_fixture()
         self.readback('PASS')
+
+    def test_standalone_collector_import_requires_helper_even_if_file_and_freeze_entry_vanish(self):
+        (self.p2 / 'scripts/run.py').write_text('import adb_completion as guard\n')
+        (self.p2 / 'scripts/build.py').write_text('from generation_check import validate\n')
+        self.freeze()
+        result = self.readback()
+        check = next(c for c in result['checks'] if c['name'].startswith('freeze covers'))
+        self.assertEqual(check['missing'], ['scripts/adb_completion.py', 'scripts/generation_check.py'])
+
+    def test_shared_guard_must_also_match_prior_source_freeze(self):
+        self.shared_fixture(guarded=True)
+        path = self.scratch / 'provenance/pre-execution-source-freeze.json'
+        source = json.loads(path.read_text())
+        for name in ('adb_completion.py', 'generation_check.py'):
+            with self.subTest(name=name):
+                files = source['source_files'].copy()
+                del files['round/P2/scripts/' + name]
+                self.write(path, {**source, 'source_files': files})
+                result = self.module.Reader(self.root).run()
+                self.assertEqual(result['sections']['coverage'], 'FAIL')
+
+    def test_malformed_frozen_collector_is_reported_without_executing_it(self):
+        (self.p2 / 'scripts/run.py').write_text('from adb_completion import (\n')
+        self.freeze()
+        result = self.readback()
+        self.assertEqual(result['sections']['evidence_validity'], 'FAIL')
 
     def test_unit_commands_must_follow_freeze_and_stay_inside_execution_window(self):
         self.shared_fixture()

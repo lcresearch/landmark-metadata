@@ -7,6 +7,11 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import sys
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from experiment.run import stage_guards
 
 
 E2E = 'metadata-contract-e2e-20261004T030536Z'
@@ -72,12 +77,16 @@ def initialize(repo, root, port=5554):
         "'--timeout','60'],readiness_log,timeout=70)\n"
         "            if functional.returncode!=0: continue\n", 'functional readiness')
     scripts['start_emulator.py'] = startup.encode('utf-8')
+    for name, data in scripts.items():
+        if name.endswith('.py'):
+            scripts[name] = stage_guards.adapt(name, data.decode()).encode()
     provenance = {
         'base_source': str(repo / 'experiment/source-map.json'),
         'source_map_sha256': digest((repo / 'experiment/source-map.json').read_bytes()),
         'source_files': inputs,
         'adapter': {'path': str(Path(__file__).resolve()),
                     'sha256': digest(Path(__file__).read_bytes())},
+        'producer_guards_sha256': digest(Path(stage_guards.__file__).read_bytes()),
         'input_acquisition': {
             'status': 'NOT_ESTABLISHED',
             'source_bundle_note': LOCAL_INPUT_PROVENANCE,
@@ -88,6 +97,7 @@ def initialize(repo, root, port=5554):
             'Audit prepare_e2 gates on completed E1 primary; all replays remain required.',
             'Copied E1 source identifies local model inputs without asserting a retrieval method.',
             'Copied startup requires functional package/activity readiness and stable system_server observations.',
+            'Validate generator output and ADB completion. Sort extra JARs to match P2.',
             f'Copied runner and startup use emulator console port {port}.',
             'Default parent dependencies remain /workspace/{hand-contract-repro,metadata-contract-paper}.',
         ],

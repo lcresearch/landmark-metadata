@@ -74,8 +74,9 @@ decoder compatibility (D). P checks whether the intended intervention preserved
 computation and code. On deletion the wrapper exposes 999 labels before
 inference. Processing succeeds and the category getter rejects the mismatch.
 Task rejects it at construction on the same Android device. Rotation changes
-999 displayed names under equal score bits. The reference concerns display
-order. These observations establish neither task accuracy nor prevalence.
+999 returned label strings under equal score bits. We compare `getLabel()`.
+Task's localized `getDisplayName()` field was empty. The reference concerns
+display order. These observations establish neither task accuracy nor prevalence.
 E5 remains supporting context.
 
 [Support #770](https://github.com/tensorflow/tflite-support/issues/770) concerns
@@ -125,8 +126,10 @@ current/historical manuscript and evidence-index pins, and verifier regressions.
 They do not run model experiments or revalidate excluded raw evidence.
 Historical missing-evidence locators produce warnings; changed imported bytes fail.
 Use a full checkout. The archive check reads the pre-cleanup commit. The
-candidate check also verifies that the cited comparison guide, both readers
-and their tests match the indexed files at the cited Git revision.
+candidate check verifies the cited comparison files against their Git revision.
+The [index](docs/CURRENT_MANUSCRIPT.json) separately pins the maintained
+[stream reader](work/aist-review-20261215/crosscheck_streams.py). Later checks
+on that reader leave the cited version available at its original revision.
 
 ## Reproduction and manuscript builds
 
@@ -135,7 +138,10 @@ The [manuscript index](docs/CURRENT_MANUSCRIPT.json) identifies the source and
 the specific PDF for author review. The private ZIP contains the earlier baseline.
 Use the [December readback guide](work/rebuild-20261215/README.md) for the
 portable packages and the [focal runbook](experiment/RUNBOOK.md) for a fresh
-execution. The [validation record](work/rebuild-20261215/VALIDATION.md) covers
+execution. To select the December execution sources, first follow the
+[two-checkout instructions](work/rebuild-20261215/README.md#run-again-from-sources).
+Both execution routes use the maintained P2 reader.
+The [validation record](work/rebuild-20261215/VALIDATION.md) covers
 the 15 December baseline and tests. [AIST 2027](work/aist-review-20261215/T19_VENUE.md)
 is a working target. Venue, authors and submission are unconfirmed. The
 [historical reproduction inventory](docs/reproduction/README.md) preserves

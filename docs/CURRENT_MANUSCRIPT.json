@@ -129,8 +129,8 @@
   },
   "revision_notes": {
     "path": "work/rebuild-20261215/README.md",
-    "sha256": "f19ad44d8841dbcba8b0517779c7d9ddf749759bfa7aac1a186f763c1850a90e",
-    "bytes": 10556
+    "sha256": "c9c911b3a9dd489ce307005ba4d1cb5bf82f59b7c2ebde5e8cf79753bc3303d3",
+    "bytes": 13820
   },
   "validation": {
     "path": "work/rebuild-20261215/VALIDATION.md",
@@ -236,10 +236,14 @@
       "date_utc": "2026-12-16",
       "scope": "AI reviews of candidate before clarifications"
     },
+    "cited_stream_reader": {
+      "git_sha256": "57512fd5a0ccd50c94b039707e3c05bceab131bfefa3c40dcc81cfe69ab2fa05",
+      "git_bytes": 11448
+    },
     "stream_reader": {
       "path": "work/aist-review-20261215/crosscheck_streams.py",
-      "sha256": "57512fd5a0ccd50c94b039707e3c05bceab131bfefa3c40dcc81cfe69ab2fa05",
-      "bytes": 11448
+      "sha256": "f5d2c34a1daa53cd784438b88d2a005fab6c926bb6066af508030fecaa8c9354",
+      "bytes": 15114
     },
     "technical_review": {
       "path": "work/aist-review-20261215/REVIEW_20261216.md",
@@ -509,8 +513,8 @@
     },
     "guide": {
       "path": "work/reviewer-package-20261218/README.md",
-      "sha256": "5f6c00f6e95a396dd5ec7466f350dd2894a50e7a0dac506562672df42a41a4d6",
-      "bytes": 4581
+      "sha256": "40cf27e82a6dbb915303f89a011fa62fd30414b27f5d2b54c1f7d11a456c6796",
+      "bytes": 5591
     },
     "report": {
       "path": "work/reviewer-package-20261218/VALIDATION.md",

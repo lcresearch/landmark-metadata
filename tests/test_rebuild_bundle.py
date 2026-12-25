@@ -61,6 +61,23 @@ class BundleTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Bad sealed entry'):
             list(bundle.selection(self.dir, 'deep'))
 
+    def test_deep_aliases_rejected_before_writing_archive(self):
+        base = self.dir / 'deep'
+        record = base / 'gradle-download/attempt-1.json'
+        record.parent.mkdir(parents=True)
+        record.write_bytes(b'excluded transport record')
+        manifest = base / 'selected-evidence-manifest.json'
+        name = str(record.relative_to(base))
+        for paths in ([str(record)], ['./' + name], ['gradle-download//attempt-1.json'],
+                      ['gradle-download/./attempt-1.json'], ['../deep/' + name],
+                      [name, name], [name.replace('/', '\\')]):
+            with self.subTest(paths=paths):
+                manifest.write_text(json.dumps({'files': [
+                    {'path': alias, 'sha256': bundle.digest(record)} for alias in paths]}))
+                with self.assertRaisesRegex(ValueError, 'sealed path'):
+                    bundle.create(self.dir, 'deep', self.archive)
+                self.assertFalse(self.archive.exists())
+
     def test_invalid_relative_path(self):
         with zipfile.ZipFile(self.archive, 'x') as z:
             z.writestr('index.json', json.dumps({'files': {'../outside': 'key'}}))

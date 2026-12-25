@@ -28,15 +28,19 @@ class CollectedInvocationTest(unittest.TestCase):
         package = 'org.example.contract.consumer'
         commands = {
             'install': [*adb, 'install', '-r', str(self.recorded / 'E1/variants/label_deletion/build/consumer.apk')],
+            'clear_previous_evidence': [*adb, 'shell', 'run-as', package, 'rm', '-rf', 'files/evidence'],
             'instrumentation': [*adb, 'shell', 'am', 'instrument', '-w', '-e', 'variant', 'label_deletion',
                                 package + '/org.example.contract.ContractInstrumentation'],
             'evidence-tar': [*adb, 'exec-out', 'run-as', package, 'tar', '-C', 'files/evidence', '-cf', '-', '.'],
         }
         for n, (stage, command) in enumerate(commands.items(), 1):
+            (self.root / 'logs' / (stage + '.stderr')).write_bytes(b'')
             self.path(stage).write_text(json.dumps(dict(command=command, cwd=str(self.recorded),
                 exit_code=0, started_utc=f'2026-12-15T00:00:0{n}+00:00')))
         (self.root / 'logs/install.stdout').write_bytes(b'Success\n')
-        (self.root / 'logs/instrumentation.stdout').write_bytes(b'INSTRUMENTATION_CODE: 0\n')
+        (self.root / 'logs/clear_previous_evidence.stdout').write_bytes(b'')
+        (self.root / 'logs/instrumentation.stdout').write_bytes(
+            b'INSTRUMENTATION_RESULT: evidence=files/evidence/result.json\nINSTRUMENTATION_CODE: 0\n')
         self.tar()
 
     def path(self, stage):
@@ -81,7 +85,22 @@ class CollectedInvocationTest(unittest.TestCase):
             self.verify()
         path.write_bytes(before)
         (self.root / 'logs/instrumentation.stdout').write_bytes(b'INSTRUMENTATION_CODE: -1\n')
-        with self.assertRaisesRegex(ValueError, 'Instrumentation completion'):
+        with self.assertRaisesRegex(ValueError, 'completion output for instrumentation'):
+            self.verify()
+
+    def test_stale_or_contradictory_evidence_cannot_pass_completion(self):
+        for name, data in [('clear_previous_evidence.stderr', b'Permission denied\n'),
+                           ('install.stdout', b'Failure\nSuccess\n'),
+                           ('instrumentation.stdout', b'Aborted\nINSTRUMENTATION_CODE: 0\n')]:
+            path = self.root / 'logs' / name
+            before = path.read_bytes()
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'completion output'):
+                path.write_bytes(data)
+                self.verify()
+            path.write_bytes(before)
+        path = self.path('clear_previous_evidence')
+        path.write_text(json.dumps({**json.loads(path.read_text()), 'exit_code': 1}))
+        with self.assertRaisesRegex(ValueError, 'clear_previous_evidence transport incomplete'):
             self.verify()
 
     def test_empty_or_malformed_tar_cannot_reuse_valid_device_output(self):
