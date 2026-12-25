@@ -5,11 +5,15 @@ import difflib
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
 
 REPO = Path(__file__).resolve().parents[2]
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(REPO))
+from experiment.run import stage_guards
 SCRIPT_AREAS = ('android/scripts', 'round/P2/scripts')
 
 
@@ -104,18 +108,26 @@ def prepare_consumer_layout(root, inputs, inventory, protocol):
 
 
 def adapt_sources(root):
-    """Replace historical roots only in staged copies and retain complete patches."""
+    """Adapt staged P2 scripts and redirect Python string literals in one pass."""
     provenance = root / 'provenance'
     mapping = {'/workspace/hand-contract-repro': str(root / 'hand'),
                '/workspace/metadata-contract-paper': str(root / 'corpus'),
                '/workspace/metadata-contract-e2e-20261004T030536Z': str(root / 'android')}
     adaptations = []
+    # Each preserved root occurs in a single-quoted literal. Replace whole
+    # literals once so a new directory resembling a historical path is safe.
+    roots = re.compile(r"'(" + '|'.join(map(re.escape, mapping)) + r")(/scripts)?'")
+    def replacement(match):
+        return repr(mapping[match[1]] + (match[2] or ''))
+
     for area in SCRIPT_AREAS:
         for path in sorted((root / area).glob('*.py')):
             before = path.read_text()
-            after = before
-            for old, new in mapping.items():
-                after = after.replace(old, new)
+            # The Android adapter already applied its guards before recording
+            # SOURCE_PROVENANCE.json, including for standalone Android staging.
+            after = stage_guards.adapt(path.name, before) if area == 'round/P2/scripts' else before
+            after = roots.sub(replacement, after)
+            compile(after, str(path), 'exec')
             if before == after:
                 continue
             path.write_text(after)
@@ -152,6 +164,8 @@ def initialize(root, inputs, refs):
     root, inputs, refs = (Path(p).resolve() for p in (root, inputs, refs))
     if root.exists() or root.is_relative_to(REPO):
         raise ValueError('Choose a new external run root')
+    if any(char in str(root) for char in (':', '\r', '\n')):
+        raise ValueError('Run root contains a classpath separator or line break')
     inventory, verified = verify_inputs(inputs, refs)
     root.mkdir(parents=True, exist_ok=False)
     (root / 'provenance').mkdir()

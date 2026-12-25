@@ -149,6 +149,11 @@ def check_candidate(root, current, failures):
         raise ValueError('Missing comparison manifest')
     for key in ('paired_guide', 'paired_reader', 'stream_reader', 'regression_tests'):
         pin = candidate[key]
+        # T29/T35 update the maintained stream reader. The paper still cites
+        # the original bytes. Validate the two versions independently.
+        if key == 'stream_reader' and 'cited_stream_reader' in candidate:
+            historical = candidate['cited_stream_reader']
+            pin = dict(path=pin['path'], sha256=historical['git_sha256'], bytes=historical['git_bytes'])
         blob = subprocess.run(['git', '-C', str(root), 'cat-file', 'blob', commit + ':' + pin['path']],
                               capture_output=True)
         if (blob.returncode or cited.get(key) != pin or len(blob.stdout) != pin['bytes']

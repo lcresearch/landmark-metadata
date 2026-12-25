@@ -47,11 +47,20 @@ def selection(root, phase):
         # Use the sealed selection, omitting the acquisition record with a signed URL.
         base = root / 'deep'
         manifest = base / 'selected-evidence-manifest.json'
+        if manifest.resolve() != manifest or not manifest.is_file():
+            raise ValueError('Expected a regular DeepLab manifest')
+        seen = set()
         for row in json.loads(manifest.read_bytes())['files']:
-            path = base / row['path']
-            if not path.resolve().is_relative_to(base) or path.resolve() != path or digest(path) != row['sha256']:
+            name = row['path']
+            rel = Path(name)
+            if (not rel.parts or rel.is_absolute() or '..' in rel.parts or '\\' in name
+                    or rel.as_posix() != name or rel in seen):
+                raise ValueError('Invalid or duplicate sealed path')
+            seen.add(rel)
+            path = base / rel
+            if path == manifest or path.resolve() != path or not path.is_file() or digest(path) != row['sha256']:
                 raise ValueError('Bad sealed entry: ' + str(path))
-            if not row['path'].startswith('gradle-download/') and not excluded(path.relative_to(root)):
+            if rel.parts[0].lower() != 'gradle-download' and not excluded(path.relative_to(root)):
                 yield path
         yield manifest
         return
@@ -73,8 +82,10 @@ def selection(root, phase):
 def create(root, phase, archive):
     rows = {}
     seen = set()
+    # Reject an invalid selection before writing any part of an archive.
+    paths = list(selection(root, phase))
     with zipfile.ZipFile(archive, 'x', zipfile.ZIP_DEFLATED, compresslevel=1) as z:
-        for path in selection(root, phase):
+        for path in paths:
             key = digest(path)
             rows[path.relative_to(root).as_posix()] = key
             if key not in seen:
@@ -131,7 +142,8 @@ def main():
                     rows = root / 'focal/android' / exp / 'executions' / phase / 'results.json'
                     if not rows.is_file() or len(json.loads(rows.read_bytes())) != 4:
                         parser.error('Missing or incomplete phase: ' + str(rows))
-            if args.mode == 'focal' and not (root / 'focal/readback/p2.json').is_file():
+            if args.mode == 'focal' and not any((root / 'focal/readback' / report).is_file()
+                                                for report in ('p2-current.json', 'p2.json')):
                 parser.error('Missing P2 readback')
         result = create(root, args.mode, archive)
     print(json.dumps(result, indent=2))

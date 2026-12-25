@@ -52,15 +52,17 @@ P0–P4 denote priority here. P in the study denotes preservation.
 
 ## Repository review and follow-up
 
+See the [repair report and verification limits](docs/T29_T36_REPAIRS.md).
+
 - [x] **T28** [Review the repository after #38](docs/T28_REPOSITORY_REVIEW.md). Recheck public inputs, local evidence, synthetic counterexamples and paper layout. Keep H1–H7 unsigned.
-- [ ] **T29** Require full stream coverage and consistent exception headers, frames and causes in the Table I readers. Add negative tests and recheck sealed records.
-- [ ] **T30** Check P2 cleanup, installation and instrumentation completion against the command records. Test contradictory logs.
-- [ ] **T31** Give separate execution and reader checkout commands, preserve the old P2 failure and document continuation. Redirect historical human audit entries and clarify returned label terminology.
-- [ ] **T32** Before repackaging, reject noncanonical DeepLab paths and fail archive verification when the manifest is missing.
-- [ ] **T33** Before fresh collection, recover completed E1/E2 attempts after interrupted promotion. Test recovery and the stage chronology.
-- [ ] **T34** Guard generation and source equality against unsuccessful or empty output. Preserve historical producer bytes.
-- [ ] **T35** Compare Task order on validated float32 values in both readers. Add a decimal tie regression.
-- [ ] **T36** Test temporary storage under the workspace, quoted staging paths and deterministic extra-JAR order.
+- [x] **T29** Require full stream coverage and consistent exception headers, frames and causes in the Table I readers. Add negative tests and recheck sealed records.
+- [x] **T30** Check P2 cleanup, installation and instrumentation completion against the command records. Test contradictory logs.
+- [x] **T31** Give separate execution and reader checkout commands, preserve the old P2 failure and document continuation. Redirect historical human audit entries and clarify returned label terminology.
+- [x] **T32** Before repackaging, reject noncanonical DeepLab paths and fail archive verification when the manifest is missing.
+- [x] **T33** Before fresh collection, recover completed E1/E2 attempts after interrupted promotion. Test recovery and the stage chronology.
+- [x] **T34** Guard generation and source equality against unsuccessful or empty output. Preserve historical producer bytes.
+- [x] **T35** Compare Task order on validated float32 values in both readers. Add a decimal tie regression.
+- [x] **T36** Test temporary storage under the workspace, quoted staging paths and deterministic extra-JAR order.
 
 ## Completed reconstruction and reviews
 

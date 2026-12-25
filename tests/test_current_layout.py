@@ -5,6 +5,7 @@ import importlib.util
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -36,12 +37,15 @@ class CurrentSourceBundle(unittest.TestCase):
             for row in rows:
                 self.assertEqual((root / row['destination']).read_bytes(),
                                  (REPO / row['source']).read_bytes())
+            (root / 'provenance').mkdir()
+            INIT.adapt_sources(root)
             # These modules are imported at runtime from the external staged layout.
             for directory in ('android/scripts', 'round/P2/scripts', 'corpus/scripts'):
                 for path in (root / directory).glob('*.py'):
                     for node in ast.walk(ast.parse(path.read_text())):
                         if isinstance(node, ast.ImportFrom) and node.module in {
-                            'common', 'prepare_e1', 'suite_static', 'inspect_suite'}:
+                            'common', 'prepare_e1', 'suite_static', 'inspect_suite',
+                            'generation_check', 'adb_completion'}:
                             module_dir = ('corpus/scripts' if node.module in
                                           {'suite_static', 'inspect_suite'} else directory)
                             self.assertTrue((root / module_dir / (node.module + '.py')).is_file(), path)
@@ -89,6 +93,21 @@ class CurrentSourceBundle(unittest.TestCase):
 
 
 class HistoricalArchive(unittest.TestCase):
+    def test_missing_manifest_fails_cli_and_restore_before_output(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder) / 'copy'
+            script = root / 'archive/catalog.py'
+            script.parent.mkdir(parents=True)
+            script.write_bytes((REPO / 'archive/catalog.py').read_bytes())
+            dest = Path(folder) / 'restore'
+            for args in ([], ['--restore', str(dest)]):
+                result = subprocess.run([sys.executable, '-B', str(script), *args],
+                                        capture_output=True, text=True)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('archive/manifest.json', result.stderr)
+                self.assertNotIn('PASS', result.stdout)
+                self.assertFalse(dest.exists())
+
     def fixture(self, folder):
         root = Path(folder)
         (root / 'archive').mkdir()

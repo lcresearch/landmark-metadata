@@ -1,8 +1,9 @@
-# Human audit entry — verification pending
+# Historical human audit of the October manuscript
 
-This entry prepares a person to audit the current manuscript. **No human review
-has been completed or signed here.** Agent preparation, source checks, manuscript
-review and earlier automated experiments remain distinct from human verification.
+**For T18, use the [current H1–H7 author handoff](../../work/rebuild-20261215/ARTIFACT_HANDOFF.md)
+and [manuscript index](../CURRENT_MANUSCRIPT.json).** The ten items here apply
+only to the October manuscript. Keep this template and its 16 claims separate
+from the December evidence. No human review has been completed or signed here.
 
 The target is the manuscript delivered by PR #9 at repository commit
 `ba1b5c5a0e5df44c28e7232b044bc6741d29bb47`:
@@ -11,10 +12,12 @@ The target is the manuscript delivered by PR #9 at repository commit
   `43b92dbb0230fc1232093be6a33fca435188dc2f43ae499ac6bfa8e362f37bb2`.
 - [Claim–evidence ledger](../../work/paper-rewrite-20261004/CLAIM_EVIDENCE.md)
   and [source index](../../work/paper-rewrite-20261004/claim-sources.json).
-- [Current manuscript pointer](../CURRENT_MANUSCRIPT.json). If its target/digest
-  changes, record and review the changed claims before carrying forward a verdict.
 
-## Start the audit
+Resolve the preparation hashes at that commit. The live command guide has
+changed since October. For example, `git show ba1b5c5:docs/reproduction/COMMANDS.md | sha256sum`
+checks the guide against its original entry in [audit-map.json](audit-map.json).
+
+## Inspect the historical target
 
 1. Read the [checklist](CHECKLIST.md). HA01–HA07 cover the focal execution,
    preservation, same-Android comparison and qualified reference. HA08–HA10
@@ -23,7 +26,7 @@ The target is the manuscript delivered by PR #9 at repository commit
 2. Copy the [human review record template](REVIEW_RECORD_TEMPLATE.md) to a new
    review record. Leave identity, observations and attestation blank until the
    person performing the review supplies them. Declare scope and relationship
-   to the work; author verification is not independent human reproduction.
+   to the work. Distinguish author verification from independent human reproduction.
 3. Locate the required bytes using the checklist, [input inventory](../reproduction/INPUTS.md)
    and [toolchain inventory](../reproduction/TOOLCHAIN.md). Record expected-hash
    provenance and observed identities. Source files in Git are not the excluded

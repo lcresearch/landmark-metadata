@@ -6,6 +6,7 @@ bounded consistency result, not authentication of an execution or a new model ru
 Task comparisons concern returned category scores, never native raw tensors.
 """
 import argparse
+import ast
 from collections import Counter
 from datetime import datetime
 import hashlib
@@ -20,6 +21,7 @@ import zipfile
 
 REPOSITORY = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPOSITORY))
+from experiment.run.adb_completion import require_completion
 from support.collected_evidence import collected_files, timestamp
 VARIANTS = ('original', 'description_control', 'label_deletion',
             'label_permutation', 'restoration')
@@ -51,6 +53,21 @@ ERRORS = (OSError, ValueError, TypeError, KeyError, IndexError, OverflowError,
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def staged_helpers(source):
+    """Read direct helper imports without executing staged code."""
+    try:
+        tree = ast.parse(source)
+    except SyntaxError as exc:
+        raise ValueError('Cannot inspect recorded P2 script imports') from exc
+    modules = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom):
+            modules.add(node.module)
+        elif isinstance(node, ast.Import):
+            modules.update(alias.name for alias in node.names)
+    return {'scripts/' + name + '.py' for name in modules & {'adb_completion', 'generation_check'}}
 
 
 def reject_constant(value):
@@ -101,7 +118,7 @@ class Reader:
     def load(self, path):
         return json.loads(self.read_bytes(path), parse_constant=reject_constant)
 
-    def shared_launcher(self, execution):
+    def shared_launcher(self, execution, helpers):
         """Current focal layout uses the already running E1/E2 AVD for P2."""
         focal = self.root.parent
         source = self.load(focal / 'provenance/pre-execution-source-freeze.json')
@@ -117,9 +134,15 @@ class Reader:
                   source['created_utc'] == plan['created_utc'],
                   source['protocol_sha256'] == plan['protocol_sha256'] == sha(self.read_bytes(focal / 'PROTOCOL.md')),
                   execution['status'] == 'before_first_model_execution']
-        for name in (launcher, probe, 'round/P2/scripts/run.py'):
+        scripts = [launcher, probe, 'round/P2/scripts/run.py']
+        scripts.extend('round/P2/' + path for path in sorted(helpers))
+        source_files = source['source_files']
+        if not isinstance(source_files, dict):
+            raise ValueError('Missing shared launcher source identities')
+        for name in scripts:
             path = focal / name
-            checks.append(path.resolve() == path and sha(self.read_bytes(path)) == source['source_files'][name])
+            checks.append(path.resolve() == path and path.is_file() and
+                          sha(self.read_bytes(path)) == source_files.get(name))
         for stage in (boot, ready, run):
             checks.append(stage['status'] == 'COMPLETED' and type(stage['exit_code']) is int and
                           stage['exit_code'] == 0 and stage['cwd'] == str(base))
@@ -185,6 +208,7 @@ class Reader:
         self.freeze_time = timestamp(execution['utc'])
         frozen = execution['files']
         seen = set()
+        helpers = set()
         for row in frozen:
             relative = Path(row['path'])
             path = (self.p2 / relative).resolve()
@@ -192,15 +216,20 @@ class Reader:
                     not path.is_relative_to(self.p2) or str(relative) in seen):
                 raise ValueError('Unsafe or duplicate frozen input path')
             seen.add(str(relative))
-            self.check('evidence_validity', 'frozen input ' + str(relative),
-                       sha(self.read_bytes(path)) == row['sha256'])
+            data = self.read_bytes(path)
+            self.check('evidence_validity', 'frozen input ' + str(relative), sha(data) == row['sha256'])
+            if str(relative) in ('scripts/run.py', 'scripts/prepare.py', 'scripts/build.py', 'scripts/codegen_one.py'):
+                helpers.update(staged_helpers(data))
         required = set(REQUIRED_INPUTS) | {'scripts/' + name for name in REQUIRED_SCRIPTS} | {
             f'build/{consumer}/{variant}/consumer.apk' for consumer in CONSUMERS for variant in VARIANTS}
+        # Older runs lacked the helpers. If imported they must be in the
+        # freeze even when both the script and its recorded entry disappear.
+        required.update(helpers)
         # Keep the original requirement for standalone P2 runs and any local launcher.
         if (not (self.p2 / 'scripts/start_emulator.py').exists() and
                 'scripts/start_emulator.py' not in seen and
                 (self.root.parent / 'provenance/pre-execution-source-freeze.json').is_file() and
-                self.shared_launcher(execution)):
+                self.shared_launcher(execution, helpers)):
             required.remove('scripts/start_emulator.py')
         postprocessing = {'scripts/' + name for name in POSTPROCESSING_SCRIPTS}
         required.update(str(path.relative_to(self.p2)) for path in (self.p2 / 'scripts').rglob('*')
@@ -255,8 +284,12 @@ class Reader:
 
         logs = self.p2 / relative / 'logs'
         install = self.load(logs / 'install.command.json')
+        cleanup = self.load(logs / 'clear_previous_evidence.command.json')
         instrumentation = self.load(logs / 'instrumentation.command.json')
         collection = self.load(logs / 'evidence-tar.command.json')
+        records = (install, cleanup, instrumentation, collection)
+        if any(not isinstance(r, dict) for r in records):
+            raise ValueError('Expected recorded ADB command objects')
         cwd = PurePosixPath(install['cwd'])
         command = install['command']
         if (not cwd.is_absolute() or '..' in cwd.parts or str(cwd) != install['cwd'] or
@@ -271,6 +304,11 @@ class Reader:
                    type(install.get('exit_code')) is int and install['exit_code'] == 0 and
                    command == [adb, '-s', serial, 'install', '-r',
                                str(cwd / 'build' / consumer / variant / 'consumer.apk')])
+        self.check('evidence_validity', prefix + ': successful clearance of previous evidence',
+                   cleanup.get('cwd') == str(cwd) and
+                   type(cleanup.get('exit_code')) is int and cleanup['exit_code'] == 0 and
+                   cleanup.get('command') == [adb, '-s', serial, 'shell', 'run-as', package,
+                                              'rm', '-rf', 'files/evidence'])
         self.check('evidence_validity', prefix + ': successful selected instrumentation',
                    instrumentation.get('cwd') == str(cwd) and
                    type(instrumentation.get('exit_code')) is int and instrumentation['exit_code'] == 0 and
@@ -281,7 +319,15 @@ class Reader:
                    collection.get('cwd') == str(cwd) and collection.get('command') == [
                        adb, '-s', serial, 'exec-out', 'run-as', package,
                        'tar', '-C', 'files/evidence', '-cf', '-', '.'])
-        records = (install, instrumentation, collection)
+        for operation in ('install', 'clear_previous_evidence', 'instrumentation'):
+            name = prefix + ': ' + operation + ' completion output'
+            try:
+                require_completion(operation, self.read_bytes(logs / (operation + '.stdout')),
+                                   self.read_bytes(logs / (operation + '.stderr')))
+            except (OSError, ValueError) as exc:
+                self.check('evidence_validity', name, False, error=str(exc))
+            else:
+                self.check('evidence_validity', name, True)
         self.check('evidence_validity', prefix + ': no transport timeout',
                    all(not r.get('timeout') and 'timeout_seconds' not in r for r in records))
         times = [timestamp(r['started_utc']) for r in records]

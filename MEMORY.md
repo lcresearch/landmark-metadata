@@ -8,13 +8,15 @@ belongs in its work record and Git history.
 
 ## Repository review
 
-[T28](docs/T28_REPOSITORY_REVIEW.md) reviewed `fb150a2` after #38. All four
-pinned comparison reports matched. The old P2 reader still fails on the shared
-launcher. The maintained reader passed 396 checks. Separate checks confirmed
-completion logs for ten runs and consistent headers for three P2 failures.
-[Follow-up tasks](TODO.md#repository-review-and-follow-up) start with stream
-coverage, exception identity, completion evidence and the execution handoff.
-The review left the paper, private packages and human decisions unchanged.
+[T29–T36](docs/T29_T36_REPAIRS.md) address the [T28 review](docs/T28_REPOSITORY_REVIEW.md)
+of `fb150a2`. Use the [maintained runbook](experiment/RUNBOOK.md) and its
+separate reader checkout when using December sources. Keep the original P2
+shared-launcher failure. The maintained P2 reader passed 436 checks on 207
+files, including completion logs. The four pinned comparison reports matched.
+All 13 regenerated Java files matched the saved sources. No new Android
+execution took place. The paper, private packages and H1–H7 remain unchanged.
+Continue with [author decisions](TODO.md#p3--prepare-the-submission) and
+T15 rights review. The Table I ZIP stays local under T16.
 
 ## AIST short-paper candidate
 

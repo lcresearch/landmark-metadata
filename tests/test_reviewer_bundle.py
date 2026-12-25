@@ -336,6 +336,31 @@ class BundleArchiveTest(unittest.TestCase):
             verifier.check_bundle(self.destination)
 
 
+WRAPPER_TRACE = """java.lang.IllegalArgumentException: Label number 999 mismatch the shape on axis 1
+    at org.tensorflow.lite.support.common.internal.SupportPreconditions.checkArgument(SupportPreconditions.java:1)
+    at org.tensorflow.lite.support.label.TensorLabel.<init>(TensorLabel.java:2)
+    at org.tensorflow.lite.support.label.TensorLabel.<init>(TensorLabel.java:3)
+    at org.example.contract.ContractModel$Outputs.getProbabilityAsCategoryList(ContractModel.java:4)
+    at org.example.contract.ContractInstrumentation.onStart(ContractInstrumentation.java:5)
+    at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:6)
+"""
+TASK_TRACE = """java.lang.IllegalStateException: Error getting native address of native library: task_vision_jni
+    at org.tensorflow.lite.task.core.TaskJniUtils.createHandleFromLibrary(TaskJniUtils.java:1)
+    at org.tensorflow.lite.task.core.TaskJniUtils.createHandleFromFdAndOptions(TaskJniUtils.java:2)
+    at org.tensorflow.lite.task.vision.classifier.ImageClassifier.createFromFileAndOptions(ImageClassifier.java:3)
+    at org.example.contract.TaskInstrumentation.onStart(TaskInstrumentation.java:4)
+    at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:5)
+Caused by: java.lang.IllegalArgumentException: Error occurred when initializing ImageClassifier: Got 1000 class(es) for output index 0, expected 999 according to the label map.
+    at org.tensorflow.lite.task.vision.classifier.ImageClassifier.initJniWithModelFdAndOptions(Native Method)
+    at org.tensorflow.lite.task.vision.classifier.ImageClassifier.access$000(ImageClassifier.java:6)
+    at org.tensorflow.lite.task.vision.classifier.ImageClassifier$1.createHandle(ImageClassifier.java:7)
+    at org.tensorflow.lite.task.vision.classifier.ImageClassifier$1.createHandle(ImageClassifier.java:8)
+    at org.tensorflow.lite.task.core.TaskJniUtils$1.createHandle(TaskJniUtils.java:9)
+    at org.tensorflow.lite.task.core.TaskJniUtils.createHandleFromLibrary(TaskJniUtils.java:10)
+    ... 4 more
+"""
+
+
 def semantic_fixture():
     """Generated, nonhistorical scores and labels with the real RGB formulas."""
     payloads, manifest = fixture()
@@ -372,18 +397,23 @@ def semantic_fixture():
                                  expected_sha256=digest(resource), bytes=len(resource))))
         for arm in ('wrapper', 'task'):
             result = dict(variant=condition, platform='synthetic-platform', api=30,
+                          interface=('ContractModel.newInstance -> process -> Outputs.getProbabilityAsCategoryList'
+                                     if arm == 'wrapper' else
+                                     'ImageClassifier.createFromFileAndOptions -> classify(TensorImage)'),
                           loaded_asset_name='model.tflite', loaded_asset_sha256=model['expected_sha256'],
                           loaded_asset_bytes=model['bytes'], asset_identity_status='PASS')
             files = {}
             if arm == 'task' and condition == 'label_deletion':
-                cause = 'Got 1000 class(es) for output index 0, expected 999 according to the label map.'
+                outer = 'Error getting native address of native library: task_vision_jni'
+                cause = ('Error occurred when initializing ImageClassifier: '
+                         'Got 1000 class(es) for output index 0, expected 999 according to the label map.')
                 result.update(model_initialization_status='FAIL',
                               earliest_failing_stage='model_initialization',
                               exception_type='java.lang.IllegalStateException',
-                              exception_message='native address',
-                              cause_chain=[dict(type='java.lang.IllegalStateException', message='native address'),
+                              exception_message=outer,
+                              cause_chain=[dict(type='java.lang.IllegalStateException', message=outer),
                                            dict(type='java.lang.IllegalArgumentException', message=cause)],
-                              stack_trace='ImageClassifier.createFromFileAndOptions(\n' + cause)
+                              stack_trace=TASK_TRACE)
             else:
                 result['model_loading_status' if arm == 'wrapper' else 'model_initialization_status'] = 'PASS'
                 if arm == 'wrapper':
@@ -401,7 +431,7 @@ def semantic_fixture():
                             obs.update(generated_getter_status='FAIL', earliest_failing_stage='generated_getter',
                                        exception_type='java.lang.IllegalArgumentException',
                                        exception_message='Label number 999 mismatch the shape on axis 1',
-                                       stack_trace='TensorLabel.<init>(\nContractModel$Outputs.getProbabilityAsCategoryList(')
+                                       stack_trace=WRAPPER_TRACE)
                             continue
                         obs.update(generated_getter_status='PASS', category_count=1000)
                         decoded = [dict(list_position=i, category_index_field=-1, label=labels[i],
@@ -464,8 +494,20 @@ class BundleSemanticTest(unittest.TestCase):
                                   'check', str(self.destination)], cwd=self.root,
                                  capture_output=True, text=True)
         self.assertEqual(process.returncode, 0, process.stderr)
+        self.assertIn('Using bundled calculation modules', process.stderr)
         self.assertEqual(len(json.loads(process.stdout)['rank']['rows']), 8)
         self.assertEqual(list(self.destination.rglob('__pycache__')), [])
+
+    def test_checkout_uses_its_own_readers_even_when_bundled_code_differs(self):
+        for name in ('compare_returns', 'crosscheck_streams', 'score_order'):
+            self.payloads['code/' + name + '.py'] = b'raise AssertionError("imported bundled code")'
+        self.check()
+        process = subprocess.run([sys.executable, '-I', '-B', SPEC.origin,
+                                  'check', str(self.destination)], cwd=self.root,
+                                 capture_output=True, text=True)
+        self.assertEqual(process.returncode, 0, process.stderr)
+        self.assertIn('Using checkout calculation modules', process.stderr)
+        self.assertEqual(json.loads(process.stdout)['counts']['deletion_failures'], 3)
 
     def test_semantic_rejects_duplicate_task_category_key(self):
         files = self.collections[('task', 'original')]
@@ -530,6 +572,53 @@ class BundleSemanticTest(unittest.TestCase):
         self.update_result('wrapper', 'label_deletion', lambda result:
                            result['observations'][0].update(stack_trace='unrelated failure'))
         with self.assertRaises(ValueError):
+            self.check()
+
+    def test_semantic_rejects_wrong_getter_exception_with_expected_frames(self):
+        wrong = WRAPPER_TRACE.replace('IllegalArgumentException', 'NullPointerException')
+        self.update_result('wrapper', 'label_deletion', lambda result:
+                           result['observations'][0].update(stack_trace=wrong))
+        with self.assertRaisesRegex(ValueError, 'wrapper diagnosis'):
+            self.check()
+
+    def test_semantic_rejects_reversed_getter_frames(self):
+        stack = WRAPPER_TRACE.splitlines()
+        stack[2], stack[4] = stack[4], stack[2]
+        self.update_result('wrapper', 'label_deletion', lambda result:
+                           result['observations'][1].update(stack_trace='\n'.join(stack)))
+        with self.assertRaisesRegex(ValueError, 'wrapper getter frames'):
+            self.check()
+
+    def test_semantic_rejects_task_header_disagreeing_with_outer_message(self):
+        wrong = TASK_TRACE.replace('task_vision_jni', 'unrelated')
+        self.update_result('task', 'label_deletion', lambda result: result.update(stack_trace=wrong))
+        with self.assertRaisesRegex(ValueError, 'Task diagnosis'):
+            self.check()
+
+    def test_semantic_rejects_wrong_nested_task_exception_with_expected_text(self):
+        wrong = TASK_TRACE.replace('IllegalArgumentException', 'NullPointerException')
+        self.update_result('task', 'label_deletion', lambda result: result.update(stack_trace=wrong))
+        with self.assertRaisesRegex(ValueError, 'Task cause header'):
+            self.check()
+
+    def test_semantic_rejects_native_frame_before_cause(self):
+        stack = TASK_TRACE.splitlines()
+        stack[6], stack[7] = stack[7], stack[6]
+        self.update_result('task', 'label_deletion', lambda result: result.update(stack_trace='\n'.join(stack)))
+        with self.assertRaisesRegex(ValueError, 'Task construction frames'):
+            self.check()
+
+    def test_semantic_rejects_reordered_task_cause_frames(self):
+        stack = TASK_TRACE.splitlines()
+        stack[7], stack[8] = stack[8], stack[7]
+        self.update_result('task', 'label_deletion', lambda result: result.update(stack_trace='\n'.join(stack)))
+        with self.assertRaisesRegex(ValueError, 'Task cause frames'):
+            self.check()
+
+    def test_semantic_rejects_wrong_consumer_identity(self):
+        self.update_result('wrapper', 'original', lambda result:
+                           result.update(interface='ImageClassifier.createFromFileAndOptions -> classify(TensorImage)'))
+        with self.assertRaisesRegex(ValueError, 'Recorded asset identity'):
             self.check()
 
     def test_semantic_rejects_missing_initialization_failure_trace(self):

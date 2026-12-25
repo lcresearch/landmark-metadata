@@ -75,6 +75,30 @@ association command remains a partial check; use the complete focal command
 for the command and collection chain. Reports from this later reader revision
 are recorded separately from the original sealed readback ZIP.
 
+### Recheck P2 only
+
+From the current checkout root, after restoring the focal ZIP above, run the
+[maintained reader](../review-fixes-20261021/verify_p2_records.py) with
+Python 3.11+ and the standard library. The explicit model directory selects
+the restored copies even if the original absolute paths still exist.
+This check can also run independently of the full Python environment.
+Choose a new report path on every invocation.
+
+```sh
+python3 -B work/review-fixes-20261021/verify_p2_records.py \
+  --round-root "$review/focal-copy/focal/round" \
+  --models "$review/focal-copy/inputs/models" \
+  --output "$review/p2-current.json"
+```
+
+Keep `focal/readback/p2.json` inside the restored tree unchanged. The
+[original coverage failure](CLAIM_EVIDENCE.md#acquisition-and-review-exceptions)
+came from a reader expecting a separate launcher. The maintained reader checks
+the shared launcher's identity and timing. T30 also requires install success,
+clearance of old device evidence and completion of instrumentation for every
+configuration. Check the evidence, coverage and historical-outcome sections
+separately. The caught deletion failures are expected consumer observations.
+
 ### Inspect the separate segmentation case
 
 Use the same checkout and shell variables. Retain the strict failure in `deep/validation/strict.json` together with the controller summary. Run the supplementary check explicitly.
@@ -97,9 +121,72 @@ continues to fail on this package. Neither check runs the model.
 
 ## Run again from sources
 
-Start in a clean checkout of the execution revision. Use the [input tools](../../experiment/inputs/README.md) with the versioned original URL recorded in the claim map. Use fresh absolute directories. Preserve failed downloads separately. Then use the [focal runbook](../../experiment/RUNBOOK.md) with the new input and reference locations. For this run the first I06 request returned HTTP 503. A second acquisition into `refs2` matched all six pins. The offline P3 step and P2 builds ran early while preparing the device. The P2 execution freeze preceded all classifier instrumentation. The actual commands, arguments and UTC times are in `focal/stages/*/command.json`, the per-APK log directories and the pre-execution source records.
+For a new run with current guards start at the
+[maintained runbook](../../experiment/RUNBOOK.md). The following optional
+route selects the **December device sources** with today's P2 checks. Both
+routes produce new observations. Neither recovers the lost historical runs.
 
-The sole focal AVD ran the E1 and E2 primary and replay phases followed by P2, with the E1/E2 app removed before P2. Each E1/E2 condition ran once per phase using `resume_android_phase.py` from the start. Its per-condition attempt directories and hard-copy analysis views are the same observations. Use the [updated P2 reader](../review-fixes-20261021/verify_p2_records.py) on the new round for shared-launcher coverage. Retain any first report. The original script at the execution revision expects a historical second launcher in the P2 folder and returns a coverage failure on this layout. A negative public call and a failed evidence check mean different things.
+### Select the December sources
+
+Start at the root of a clean maintained checkout of this guide. It serves
+as the reader worktree. Use an external temporary directory for a second,
+detached execution worktree. PR #25 was squash-merged, so a clone of main
+may lack its exact pre-merge commit. The fetch below assumes `origin` points
+to the project. Stop if the commit or tree checks fail.
+
+```sh
+set -eu
+umask 077
+reader_root="$(pwd -P)"
+execution_revision=88aed79cccfde6aa9e08ac695384ceca940b05b4
+merged_revision=44a5f49423a171e2c2d24e9bd5fd08a56386bfd0
+execution_tree=37ef0ea40e9616d55f7af0f2ae16cad6ebecc92f
+if ! git cat-file -e "$execution_revision^{commit}" 2>/dev/null
+then
+    git fetch --no-tags origin refs/pull/25/head
+fi
+test "$(git rev-parse "$execution_revision^{tree}")" = "$execution_tree"
+test "$(git rev-parse "$merged_revision^{tree}")" = "$execution_tree"
+december_sources="$(mktemp -d)/execution"
+git worktree add --detach "$december_sources" "$execution_revision"
+test "$(git -C "$december_sources" rev-parse HEAD)" = "$execution_revision"
+git -C "$december_sources" diff --quiet HEAD --
+(cd "$december_sources" && sha256sum --check --strict <<'PINS'
+e594d17957cf25e356b95701704e99405dedeb5d9c4e144eb71205cb9cc27bf8  experiment/RUNBOOK.md
+13d4fece15c8defc4977d4b95be799f7ab8ed8d6cb0571594af330f78c5dfca9  work/review-fixes-20261021/verify_p2_records.py
+PINS
+)
+```
+
+Stay in `reader_root` with `december_sources` set. Keep both worktrees
+available through readback. Use the [input tools](../../experiment/inputs/README.md)
+with the [versioned original](CLAIM_EVIDENCE.md#acquisition-and-review-exceptions)
+and follow the [current runbook](../../experiment/RUNBOOK.md#select-sources-and-paths)
+in this shell. It prints the reader revision and SHA-256 values and uses
+the historical initializer, staged producers and execution driver. These
+producers lack the later generation, collection and retry guards. Record
+any differences from the saved commands. Use fresh absolute directories
+and preserve failed acquisitions.
+
+The old runbook in the second worktree calls its own `p2-readback`. In
+the shared-launcher layout that reader exits 1 and `set -e` can stop the
+shell before P3. Preserve the old failure. For an interrupted, unsealed run
+follow the [P2 and P3 continuation](../../experiment/RUNBOOK.md#read-back-p2-and-analyze-p3)
+with a new stage and output. The saved December run had already completed
+P3 separately. For a portable copy use [P2 only](#recheck-p2-only) or
+the full readback above without running the device.
+
+### December execution history
+
+The first I06 request returned HTTP 503. A second acquisition into `refs2`
+matched all six pins. The offline P3 step and P2 builds ran early while
+preparing the device. The P2 execution freeze preceded classifier
+instrumentation. The same AVD ran E1 and E2 primary and replay phases
+followed by P2, with the E1/E2 app removed before P2. Each E1/E2 condition
+ran once per phase using `resume_android_phase.py` from the start. Its
+per-condition attempt directories and copied analysis views represent
+the same observations. Check `focal/stages/*/command.json`, per-APK logs
+and pre-execution source records for exact commands and UTC times.
 
 For the separate reported case use [the bounded generation and runtime procedure](../support770-reconstruction-20261111/README.md) and [protocol](../support770-reconstruction-20261111/PROTOCOL.md) at the execution revision. Replace the historical previous-root argument with this fresh focal directory. Run only after stopping the owned focal emulator. We staged the AGP generation and APKs in advance, used an external Java trust store with the environment's CA certificates, and required functional readiness before instrumentation. Exactly one generator invocation used Gradle 7.5.1 with AGP 7.4.2. Inspect `deep/stages` for commands and logs. Texts copied into the source snapshots, including previous results and run-time estimates, describe their original dates.
 

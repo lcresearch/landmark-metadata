@@ -24,9 +24,23 @@ class ReadbackTests(unittest.TestCase):
         self.module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.module)
         # Redirect the actual reader's absolute evidence paths, retaining file I/O.
-        self.module.Path = lambda value: (
-            self.root / str(value).removeprefix('/workspace/')
-            if str(value).startswith('/workspace/') else Path(value))
+        self.module.Path = self.redirect
+
+    def redirect(self, value):
+        path = Path(value)
+        if path.is_relative_to(self.root):
+            return path
+        if path.is_relative_to('/workspace') and len(path.parts) > 2 and path.parts[2] in {
+                'repro-hand', 'repro-android', 'repro-task', 'repro-external'}:
+            return self.root / path.relative_to('/workspace')
+        return path
+
+    def test_redirection_is_idempotent_for_workspace_tempdirs(self):
+        self.root = Path('/workspace/repro-hand/tmp/fixture')
+        dest = self.module.Path('/workspace/repro-android/E1/results.json')
+        self.assertEqual(dest, self.root / 'repro-android/E1/results.json')
+        self.assertEqual(self.module.Path(dest), dest)
+        self.assertEqual(self.module.Path('/workspace/other'), Path('/workspace/other'))
 
     def write(self, relative, value):
         path = self.root / relative

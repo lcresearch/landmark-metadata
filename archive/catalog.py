@@ -19,12 +19,14 @@ def read_archive(root):
     """Read all catalogued Git blobs; missing history or altered pins fails closed."""
     root = Path(root).resolve()
     manifest = root / 'archive/manifest.json'
-    if not manifest.exists():
-        return {}
+    if not manifest.is_file() or manifest.is_symlink():
+        raise ValueError('Expected a regular archive/manifest.json')
     index = json.loads(manifest.read_text())
     if index['commit'] != ARCHIVE_COMMIT:
         raise ValueError('Unexpected historical archive commit')
     rows = index['files']
+    if not isinstance(rows, list) or not rows:
+        raise ValueError('Empty archive manifest')
     names = [str(safe_path(row['path'])) for row in rows]
     if any((root / name).exists() or (root / name).is_symlink() for name in names):
         raise ValueError('Archived path reintroduced into the working tree')
@@ -96,12 +98,15 @@ def main():
     parser.add_argument('--restore', type=Path, help='Restore the full historical source tree outside this checkout')
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
-    records = read_archive(root)
-    if args.restore:
-        print(restore(root, args.restore))
-    else:
-        print(json.dumps({'status': 'PASS', 'archived_files_verified': len(records),
-                          'commit': ARCHIVE_COMMIT, 'external_evidence_verified': False}))
+    try:
+        if args.restore:
+            print(restore(root, args.restore))
+        else:
+            records = read_archive(root)
+            print(json.dumps({'status': 'PASS', 'archived_files_verified': len(records),
+                              'commit': ARCHIVE_COMMIT, 'external_evidence_verified': False}))
+    except (ValueError, OSError, KeyError, subprocess.CalledProcessError) as exc:
+        parser.error(str(exc))
 
 
 if __name__ == '__main__':

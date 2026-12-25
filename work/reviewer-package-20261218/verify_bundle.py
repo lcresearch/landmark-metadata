@@ -276,7 +276,7 @@ def read_directory(directory):
 
 
 def calculations(code_dir):
-    """Import the three copied calculation modules only after integrity validation."""
+    """Load the three readers from one directory, with dependencies first."""
     result = {}
     names = ('compare_returns', 'crosscheck_streams', 'score_order')
     previous = {name: sys.modules.get(name) for name in names}
@@ -340,7 +340,8 @@ def review_payloads(payloads, manifest, collections, code_dir):
             files = collections[arm, condition]
             result = loads(files['result.json'])
             model = models[condition]['primary_model']
-            require(result['variant'] == condition and result['loaded_asset_name'] == 'model.tflite'
+            require(result['variant'] == condition and result['interface'] == streams.INTERFACES[arm]
+                    and result['loaded_asset_name'] == 'model.tflite'
                     and result['loaded_asset_sha256'] == model['expected_sha256']
                     and type(result['loaded_asset_bytes']) is int
                     and result['loaded_asset_bytes'] == model['bytes']
@@ -431,11 +432,22 @@ def review_payloads(payloads, manifest, collections, code_dir):
                                  sha256={image: digest(raw_original[image]) for image in IMAGES}), rank=rank)
 
 
-def check_bundle(directory):
+def check_bundle(directory, *, announce=False):
     directory = Path(directory)
     payloads = read_directory(directory)
     manifest, collections = validate_payloads(payloads)
-    return review_payloads(payloads, manifest, collections, directory / 'code')
+    # Choose readers by the verifier's own location, never by a bundle's manifest.
+    # The checkout must run its maintained checks even on a historical selection.
+    here = Path(__file__).resolve().parent
+    if here == directory.resolve() / 'code':
+        source, code_dir = 'bundled', here
+    else:
+        require(here.name == 'reviewer-package-20261218',
+                'Run check from the source checkout or the selected bundle/code')
+        source, code_dir = 'checkout', here.parent / 'aist-review-20261215'
+    if announce:
+        print(f'Using {source} calculation modules', file=sys.stderr)
+    return review_payloads(payloads, manifest, collections, code_dir)
 
 
 def main():
@@ -450,7 +462,7 @@ def main():
     args = parser.parse_args()
     try:
         result = (extract_archive(args.zip, args.destination, args.sha256) if args.command == 'extract'
-                  else check_bundle(args.directory))
+                  else check_bundle(args.directory, announce=True))
         print(json.dumps(result, indent=2, allow_nan=False))
     except (OSError, ValueError, KeyError, TypeError, IndexError, OverflowError,
             tarfile.TarError, zipfile.BadZipFile) as exc:
