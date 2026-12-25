@@ -13,8 +13,9 @@ records remain private. For the two file checks alone, use
 
 ## Run the public checks
 
-Use Linux x86_64, CPython 3.11 with venv and pip, and JDK 17 with both
-`java` and `javac` on PATH. Run from the repository root. Choose a scratch
+Use Linux x86_64 with glibc 2.27 or newer, CPython 3.11 with venv and
+a pip that supports manylinux_2_27 wheels, and JDK 17 with both `java`
+and `javac` on PATH. Run from the repository root. Choose a scratch
 directory outside Git. The commands below use the system temporary directory.
 Allow network access for PyPI, Google Storage and Maven Central. Stop on
 a version or hash mismatch. Keep the output outside the checkout.
