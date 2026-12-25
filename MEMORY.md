@@ -6,6 +6,16 @@ Use the [repository map](docs/REPOSITORY_CLEANUP.md) to distinguish maintained
 code from preserved snapshots. This file summarizes current state; dated detail
 belongs in its work record and Git history.
 
+## Repository review
+
+[T28](docs/T28_REPOSITORY_REVIEW.md) reviewed `fb150a2` after #38. All four
+pinned comparison reports matched. The old P2 reader still fails on the shared
+launcher. The maintained reader passed 396 checks. Separate checks confirmed
+completion logs for ten runs and consistent headers for three P2 failures.
+[Follow-up tasks](TODO.md#repository-review-and-follow-up) start with stream
+coverage, exception identity, completion evidence and the execution handoff.
+The review left the paper, private packages and human decisions unchanged.
+
 ## AIST short-paper candidate
 
 [T27](work/aist-review-20261215/README.md#t27--current-author-review-copy)
