@@ -15,11 +15,12 @@ and H4/H5 audit](work/aist-review-20261215/REVIEW_20261216.md). Author review is
 [Run the public checks without Android](work/aist-review-20261215/PUBLIC_CHECKS.md)
 to reproduce the first three rows of Table II, compare the graph and
 regenerate the Java source. The isolated JVM test uses synthetic scores.
-A separate [fixed baseline comparison](work/aist-review-20261215/FIXED_BASELINE.md)
+The [T40 revision](work/aist-review-20261215/README.md#t40--current-author-review-copy)
+adds a column to Table I. The [fixed baseline comparison](work/aist-review-20261215/FIXED_BASELINE.md)
 uses the saved Android returns. Keeping either API on the original package
 revealed all 999 changes that same-package agreement missed.
 
-The [T38 revision](work/aist-review-20261215/README.md#t38--current-author-review-copy)
+The [T38 revision](work/aist-review-20261215/README.md#t38--previous-author-review-copy)
 applies the [independent agent audit and simulated reviews](work/aist-review-20261215/T37_AUDIT.md).
 The wrapper reports class index −1, so the test saves tensor positions before
 sorting. Both APIs agreed on the first five ranked names in every successful
@@ -56,9 +57,11 @@ Author verification remains pending.
 
 The [minimal reviewer candidate](work/reviewer-package-20261218/README.md)
 contains the selected P2 returns, raw tensors, inputs and deletion traces in
-a 547,892-byte private ZIP. Its standalone reader reproduced Table I in two
+a 547,892-byte private ZIP. Its standalone reader reproduced the earlier Table I in two
 isolated checks with no access to the repository, full archive or external
-network. The [validation receipt](work/reviewer-package-20261218/VALIDATION.json)
+network. The [new column](work/aist-review-20261215/README.md#check-the-new-column-from-the-small-private-zip)
+gave identical counts from this selection and the full private archive.
+The [validation receipt](work/reviewer-package-20261218/VALIDATION.json)
 records its identity. Models and APKs remain outside that selection. The ZIP is
 local. The [rights and access review](work/reviewer-package-20261218/RIGHTS_AND_ACCESS.md)
 found device identifiers and complete label lists in the nested records.
@@ -111,7 +114,7 @@ auxiliary evidence readers are separated from the focal execution in [support](s
 
 | Task | Entry point |
 |---|---|
-| Read the current paper | [Current manuscript source](work/aist-review-20261215/manuscript/paper.tex), [build instructions](work/aist-review-20261215/README.md#rebuild-the-candidate), [Table I and rank check](work/aist-review-20261215/SCORE_ORDER.md), [Table II file checks](work/aist-review-20261215/PACKAGE_CHECKS.md), [claim–evidence map](work/rebuild-20261215/CLAIM_EVIDENCE.md) |
+| Read the current paper | [Current manuscript source](work/aist-review-20261215/manuscript/paper.tex), [build instructions](work/aist-review-20261215/README.md#rebuild-the-candidate), [Table I and rank check](work/aist-review-20261215/SCORE_ORDER.md), [Table I fixed baseline](work/aist-review-20261215/FIXED_BASELINE.md), [Table II public checks](work/aist-review-20261215/PUBLIC_CHECKS.md), [claim–evidence map](work/rebuild-20261215/CLAIM_EVIDENCE.md) |
 | Inspect historical reported-case work | [#770 reconstruction](work/support770-reconstruction-20261111/RESULTS.md), [original screening/stop rules](work/case-screening-20261111/SHORTLIST.md); #319 remains unexecuted |
 | Inspect the historical November execution | [Observed results](work/focal-rerun-20261110/RESULTS.md), [runbook and prerequisites](work/focal-rerun-20261110/README.md), [local archive receipt](work/focal-rerun-20261110/delivery-record.json) |
 | Continue the project | [Active TODO](TODO.md), [current memory](MEMORY.md), [decisions](docs/DECISIONS.md), [repository policy](AGENTS.md) |

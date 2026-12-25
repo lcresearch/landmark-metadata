@@ -1,7 +1,7 @@
 {
   "repository_path": "work/aist-review-20261215/manuscript/paper.tex",
-  "sha256": "ae95d0113fa7ecd4e2d8d028840f1f43cb9ecbcb5651ae887f60e134c663e6e7",
-  "bytes": 26587,
+  "sha256": "2aa12d23965227d1f1ec8f870318779e62e7f87982d61c7dbbc6fe9600fd6d2b",
+  "bytes": 26006,
   "derived_from_repository_path": "research/20261004-p2-p3/manuscript/paper.tex",
   "derived_from_sha256": "118ccc9820454f8ac1d3b0416ba456401e5ef3f9e9d0199ba1c59991103ec5a9",
   "editorial_predecessor_companion": {
@@ -100,7 +100,7 @@
   "editorial_predecessor_repository_path": "work/acceptance-paper-revision-20261111/manuscript/paper.tex",
   "editorial_predecessor_sha256": "d3876b7d9279528e479807a8ef2d655ac8061b86b28558e3dafea61a3e4a42aa",
   "editorial_predecessor_bytes": 22617,
-  "scope": "AIST short paper for author review. The first snapshot covers list, index and reference checks. The second adds score ranks, generation tracing and public file comparisons. The December baseline retains the archived manuscript and execution.",
+  "scope": "AIST short paper for author review. Table I compares the saved Android lists with both APIs on the candidate and with either one on the original. Public host checks cover the first three rows of Table II. The December baseline retains the archived manuscript and execution.",
   "full_companion_status": "HISTORICAL_OCTOBER_ONLY",
   "claim_ledger": {
     "path": "work/rebuild-20261215/CLAIM_EVIDENCE.md",
@@ -196,13 +196,13 @@
     "reviewed_baseline_pdf_sha256": "38f603ece8e30ffbc480bcb8b0daf26f028786f97531fad2ff3529ebcfbd20c9",
     "manuscript": {
       "path": "work/aist-review-20261215/manuscript/paper.tex",
-      "sha256": "ae95d0113fa7ecd4e2d8d028840f1f43cb9ecbcb5651ae887f60e134c663e6e7",
-      "bytes": 26587
+      "sha256": "2aa12d23965227d1f1ec8f870318779e62e7f87982d61c7dbbc6fe9600fd6d2b",
+      "bytes": 26006
     },
     "review": {
       "path": "work/aist-review-20261215/README.md",
-      "sha256": "bf291230192ab4f2df4d9514211cbdcd0deb46bf8ac448567285d2009b10d58f",
-      "bytes": 17464
+      "sha256": "77f73a9cda5c732ae670718ff2e985fabd91aa06972a96713b69ed46178a9e6f",
+      "bytes": 21561
     },
     "paired_guide": {
       "path": "work/aist-review-20261215/EVIDENCE.md",
@@ -223,8 +223,8 @@
     "paired_json_sha256": "fdfec03f33ab34a84aab785c4906f2e1198e37fe2dec5dc6dace6207fb742063",
     "new_android_or_model_inference": false,
     "post_hoc_saved_return_comparison": true,
-    "pdf_name": "aist-short-candidate-20261225-t38.pdf",
-    "pdf_sha256": "5682244dc4dae4e39cf60588a9b5e9abee3b127a1de612bf42400a6f6fc8628e",
+    "pdf_name": "aist-short-candidate-20261225-t40.pdf",
+    "pdf_sha256": "e2cb5cc1d49428ee295a552c2c3127804bae021beaa48f959bd94125bff9cfc3",
     "pdf_pages": 4,
     "author_block": "placeholder",
     "human_verification": "PENDING",
@@ -252,11 +252,11 @@
     },
     "stream_json_sha256": "e418557147b1c92e32f04077e57a267e8876d6209c3dcea1e07a0e105bc0de9d",
     "previous_candidate": {
-      "commit": "dba835c692c6381e2da7befaa9f6088154f5e89f",
-      "source_sha256": "b3b794ac3909d172eb7ec71676e14a6e30ae03e95895b2411e017d9361731c59",
-      "source_bytes": 26075,
-      "pdf_name": "aist-short-candidate-20261225-t27.pdf",
-      "pdf_sha256": "df5148a9d06732fd2fd2f54afd663b865d18db5618b8835ee2ac39aeca6ae358"
+      "commit": "76991c53a52ac48f51ca2e0253a91d89dc505dd8",
+      "source_sha256": "ae95d0113fa7ecd4e2d8d028840f1f43cb9ecbcb5651ae887f60e134c663e6e7",
+      "source_bytes": 26587,
+      "pdf_name": "aist-short-candidate-20261225-t38.pdf",
+      "pdf_sha256": "5682244dc4dae4e39cf60588a9b5e9abee3b127a1de612bf42400a6f6fc8628e"
     },
     "earlier_candidates": [
       {
@@ -314,6 +314,13 @@
         "source_bytes": 25101,
         "pdf_name": "aist-short-candidate-20261219-t20.pdf",
         "pdf_sha256": "ec9a195337e81234a321aab1a79cf703c05706e704399c252579ccdf9c73322b"
+      },
+      {
+        "commit": "dba835c692c6381e2da7befaa9f6088154f5e89f",
+        "source_sha256": "b3b794ac3909d172eb7ec71676e14a6e30ae03e95895b2411e017d9361731c59",
+        "source_bytes": 26075,
+        "pdf_name": "aist-short-candidate-20261225-t27.pdf",
+        "pdf_sha256": "df5148a9d06732fd2fd2f54afd663b865d18db5618b8835ee2ac39aeca6ae358"
       }
     ],
     "score_order": {
@@ -552,10 +559,29 @@
       "synthetic_jvm_probe": true,
       "scope": "Post hoc comparisons of the same lists. New public population, generation and library checks.",
       "human_verification": "PENDING"
+    },
+    "t40_revision": {
+      "date_utc": "2026-12-25",
+      "status": "PENDING_FINAL_BYLINE_AND_AUTHOR_REVIEW",
+      "public_checks_commit": "f10a3f65ed51a77fec39b013e70aa152c8cc9496",
+      "human_verification": "PENDING",
+      "submission_made": false,
+      "new_android_or_model_inference": false,
+      "post_hoc_fixed_baseline": true,
+      "saved_lists": 16,
+      "bibliography_entries": 21,
+      "unique_pdf_urls_matched_to_source": 30,
+      "layout_trial": {
+        "placeholder_lines": 5,
+        "pages_including_references": 4,
+        "final_author_block_checked": false
+      },
+      "table_ii_unchanged_from_t38": true,
+      "ai_system": "OpenAI Codex"
     }
   },
-  "base_commit": "8c80264fdab202cb192b2c80e8c1afe46950ff27",
-  "feature_branch": "codex/t38-aist-revision",
+  "base_commit": "f10a3f65ed51a77fec39b013e70aa152c8cc9496",
+  "feature_branch": "codex/t40-migration-baseline",
   "new_android_or_model_inference": false,
   "december_baseline": {
     "manuscript": {

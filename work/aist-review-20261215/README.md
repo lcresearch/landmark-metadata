@@ -37,7 +37,86 @@ disagreement. Once the keys are aligned, the APIs can still agree on the same
 changed labels. A team approving a vocabulary change needs an authority outside
 the two returns. The existing Support label-count check is prior work.
 
-## T38 · Current author review copy
+## T40 · Current author review copy
+
+Table I now tests a migration decision. If both APIs read the rotated
+package, matching by class index exposes zero differences. Keeping either
+API on the original exposes 999 per input with identical score bits.
+The [fixed comparison](FIXED_BASELINE.md) reuses 16 saved lists. It tests
+stability against an earlier release. Approving the order itself still
+requires an expectation chosen outside the two returns.
+
+After a simulated review and a technical read, we clarified the column
+headings, input layout, thread count and Task settings. The
+[public checks](PUBLIC_CHECKS.md) cover the first three rows of Table II,
+graph preservation, generation and a separate JVM probe on synthetic
+scores. The new column uses the private P2 archive. The [smaller private
+selection](#check-the-new-column-from-the-small-private-zip) also suffices. We ran no new Android calls or model inference.
+
+Use the [T40 index](../../docs/CURRENT_MANUSCRIPT.json) for the current
+source and PDF identities. Both the one-line placeholder and a five-line
+trial fit four pages with 21 references. The two tables occupy pages 2
+and 3. Table II is unchanged from T38. All fonts are embedded and all 30
+distinct PDF link targets match the source. The
+[author decisions](#author-decisions-before-submission) remain open.
+
+### Check the new column from the small private ZIP
+
+The frozen reader predates the new column. We checked the same comparisons
+using the [maintained verifier](../reviewer-package-20261218/verify_bundle.py)
+and the original 547,892-byte selection. The verifier checks the ten collection
+streams, input bytes, wrapper positions and Task indices before pairing.
+This route needs neither the full archive nor any code from the ZIP.
+It still requires private returns. [T16](../reviewer-package-20261218/RIGHTS_AND_ACCESS.md)
+keeps the selection local.
+
+From the repository root, set `candidate` to the local path of
+`table-i-candidate.zip`. Use Python 3.11 or later.
+
+```sh
+python3 -B - "$candidate" <<'PY'
+import io, sys
+from pathlib import Path
+from zipfile import ZipFile
+
+src = Path("work/aist-review-20261215")
+review = Path("work/reviewer-package-20261218")
+sys.path.insert(0, str(review))
+import verify_bundle as v
+
+pin, _ = (review / "CANDIDATE.sha256").read_text().split()
+data = Path(sys.argv[1]).read_bytes()
+v.require(v.digest(data) == pin, "Wrong private ZIP")
+with ZipFile(io.BytesIO(data)) as z:
+    payloads = {name: z.read(name) for name in z.namelist()}
+manifest, streams = v.validate_payloads(payloads)
+report = v.review_payloads(payloads, manifest, streams, src)
+v.require(report["counts"]["successful_pairs"] == 8, "Pair coverage")
+
+def keyed(arm, package, image):
+    entries = v.loads(streams[arm, package][image + "-decoded.json"])
+    if arm == "task":
+        entries = sorted(entries[0]["categories"], key=lambda e: e["category_index_field"])
+    return [(e["score_float_bits"], e["label"]) for e in entries]
+
+for fixed, other in (("wrapper", "task"), ("task", "wrapper")):
+    for row in report["rank"]["rows"]:
+        package, image = row["condition"], row["image"]
+        left = keyed(fixed, "original", image)
+        right = keyed(other, package, image)
+        v.require(len(left) == len(right) == 1000, "Incomplete lists")
+        v.require(all(a[0] == b[0] for a, b in zip(left, right)), "Different scores")
+        print(fixed, package, image, sum(a[1] != b[1] for a, b in zip(left, right)))
+PY
+```
+
+The 16 output lines exactly matched the [full archive readback](FIXED_BASELINE.md)
+on 25 December 2026. SHA-256 of stdout including the final LF was
+`1c29db47ee7a614282c3206c522825ee89adaa2072b59b837a3172b2faada053`.
+Both routes read the same observations. The small ZIP lacks model and
+build artifacts, so it cannot establish graph or executable identity.
+
+## T38 · Previous author review copy
 
 The [revision record](T38_REVISION.md) follows the [T37 independent agent
 audit](T37_AUDIT.md). The article asks which checks to use when migrating
@@ -54,7 +133,7 @@ the existing Support tests that already check expected class indices, scores
 and names. The strict #770 collection failure, shared-launcher correction,
 private records and unsigned author decisions remain explicit.
 
-Use the [indexed T38 source and PDF](../../docs/CURRENT_MANUSCRIPT.json).
+See the [archived T38 index](https://github.com/lcresearch/landmark-metadata/blob/76991c53a52ac48f51ca2e0253a91d89dc505dd8/docs/CURRENT_MANUSCRIPT.json).
 Confirm the authors, byline and Codex disclosure, then repeat the
 [layout check](#rebuild-the-candidate). Both placeholder layouts have four
 pages including 21 references. The two tables match T27 exactly.
@@ -164,12 +243,12 @@ Page references in the review table refer to that version.
 
 | Concern | Response and remaining limit |
 |---|---|
-| Contribution beyond known checks | Abstract and §§I, IV lead with two ways an API comparison can mislead. Table I compares the same eight pairs three ways across APIs and checks each API against the reference. The post hoc readback uses existing P2 lists and the P3 reference. It adds no models or executions. |
+| Contribution beyond known checks | Abstract and §§I, IV lead with two ways an API comparison can mislead. Table I compares eight same-package pairs three ways, keeps either API on the original for the [fixed comparison](FIXED_BASELINE.md), and checks each API against the reference. The post hoc readback uses existing P2 lists and the P3 reference. It adds no models or executions. |
 | Strong static baselines | [Table II](PACKAGE_CHECKS.md) compares SHA-256 of the complete model with the original and the ordered resource with the external strings. The restored package matches the strings but differs in eight timestamp bytes. The receiver of a new package must decide which changes to allow. |
 | Which operation fails | §§II–III give the generated call sequence and separate Task call, outer error and nested diagnosis. Table II separates resource length from getter access. The interpreter integrations still differ. |
 | Association and coverage | §§IV, VI spell out wrapper position, Task index, complete key sets, repeated names and background offset. They also explain how to report partial coverage. T38 uses an offline synthetic test to exchange two names below the first five ranks. We make no claim of superior detection for the observed rotation. |
-| Evidence access | The [guide](EVIDENCE.md) links a public source for the reference arithmetic and an offline reader for the saved returns. Public arithmetic cannot validate private device observations. Redistribution remains unresolved and the selected records stay local. |
-| Space and scope | §V retains #770 as a separate decoder-axis example, including the failed strict collection check. §VII treats preflight as a possible earlier check. It makes no new E5 effectiveness claim. The December reconstruction excluded Hand and external screening. Their historical results stay outside this candidate. |
+| Evidence access | The [guide](EVIDENCE.md) links a public source for the reference arithmetic and an offline reader for the saved returns. The [public host route](PUBLIC_CHECKS.md) covers only the first three rows of Table II. Device observations remain private. Redistribution remains unresolved and the selected records stay local. |
+| Space and scope | §V retains #770 as a separate decoder-axis example, including the failed strict collection check. §VI covers checks before release. The paper makes no E5 effectiveness claim. The December reconstruction excluded Hand and external screening. Their historical results stay outside this candidate. |
 
 The main remaining rejection risk is significance. A skeptical reader may
 still find both edits predictable. The paper separates three decisions about
@@ -191,7 +270,8 @@ their recorded scope. The author decisions below remain unsigned.
    [wrapper](../../experiment/p2/ContractInstrumentation.java) and
    [Task collector](../../experiment/p2/TaskInstrumentation.java). Verify the
    raw comparison covers the wrapper alone. Recheck [the two tied pairs](SCORE_ORDER.md)
-   in each gray list and trace the two deletion failures.
+   in each gray list. Verify both directions of the [fixed comparison](FIXED_BASELINE.md)
+   and trace the two deletion failures.
 3. **H1–H3 and H6.** Check execution identity, preservation, controls and
    reversals. Reproduce [the two file checks](PACKAGE_CHECKS.md) and inspect
    the timestamp offsets. Check the generator command paths and model assets.
