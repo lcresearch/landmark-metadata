@@ -8,19 +8,27 @@ belongs in its work record and Git history.
 
 ## AIST short-paper candidate
 
+[T20](work/aist-review-20261215/README.md#t20--author-review-copy) revises
+the release checks and clarifies the separate evidence needed to compare
+classes and approve names. The owner identified OpenAI Codex and requested
+a placeholder byline with a reminder before submission. The acknowledgments
+describe the affected sections, tables and simulated reviews. Both the current
+PDF and a separate five-line byline trial fit four pages with references.
+Rebuild after inserting the actual authors and confirming the disclosure.
+The index keeps the T17 review target separate. Saved-record checks matched
+four existing digests. No inference, reviewer delivery or human sign-off.
+
 [T19](work/aist-review-20261215/T19_VENUE.md) remains open after the
 19 December check. AIST lists 4 February 2027 for submission and requires
 one author to register and present if accepted. The cutoff time and zone,
 portal, workshop day and registration terms still need confirmation.
-At T20 replace the brief AI statement with author-verified acknowledgments
-and recheck the four-page limit. The inquiry is an unsent draft. T16,
-the manuscript and H1–H7 are unchanged.
+The inquiry is an unsent draft. T20 addresses the disclosure issue raised
+in the T19 check. H1–H7 remain unsigned.
 
-[T17](work/aist-review-20261215/T17_REVIEW.md) used the indexed four-page
+[T17](work/aist-review-20261215/T17_REVIEW.md) used the previous four-page
 T10–T11 PDF. Three separate paper-only AI sessions gave weak accepts.
-At T20 consider shortening §V and explaining the order guarantee, ties and
-separately approved label mapping in §§VI–VII. The temporary layout trial
-fit four pages. The manuscript, private evidence and H1–H7 are unchanged.
+They recommended shortening §V and explaining the order guarantee, ties
+and separately approved label mapping in §§VI–VII.
 The T16 local-only decision still applies. The validity reviewer's request
 for an inspectable export remains open.
 
