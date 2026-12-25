@@ -165,6 +165,25 @@ class PhaseRecovery(unittest.TestCase):
                 patch('builtins.print'):
             return stage.main()
 
+    def run_controller(self, *args, **kwargs):
+        self.invoke()
+        return subprocess.CompletedProcess(args, 0)
+
+    def interrupt_at_index(self, *, after):
+        publish = resume.publish
+
+        def interrupted(path, value):
+            if path != self.view / 'results.json':
+                return publish(path, value)
+            if after:
+                publish(path, value)
+            raise KeyboardInterrupt
+
+        def process(*args, **kwargs):
+            with patch.object(resume, 'publish', interrupted):
+                self.invoke()
+        return process
+
     def test_retry_keeps_original_stage_window_and_refuses_overlap(self):
         self.prepare()
         with patch.object(resume.shutil, 'copytree', side_effect=KeyboardInterrupt):
@@ -180,10 +199,7 @@ class PhaseRecovery(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.run_stage('e1-primary-attempt3', first)
 
-        def retry(*args, **kwargs):
-            self.invoke()
-            return subprocess.CompletedProcess(args, 0)
-        self.assertEqual(self.run_stage('e1-primary-attempt2', retry), 0)
+        self.assertEqual(self.run_stage('e1-primary-attempt2', self.run_controller), 0)
         self.assertEqual(prior.read_bytes(), previous)
         self.assertEqual(len(self.calls), 1)
         frozen = reader.timestamp(record['started_utc'])
@@ -254,22 +270,8 @@ row = dict(variant='original', experiment_id='E1', variant_sha256='fixed',
     def test_completed_retry_needs_its_own_final_manifest(self):
         self.prepare()
 
-        def interrupt_after_index(*args, **kwargs):
-            publish = resume.publish
-
-            def interrupted(path, value):
-                publish(path, value)
-                if path == self.view / 'results.json':
-                    raise KeyboardInterrupt
-            with patch.object(resume, 'publish', interrupted):
-                self.invoke()
-
-        def retry(*args, **kwargs):
-            self.invoke()
-            return subprocess.CompletedProcess(args, 0)
-
-        self.assertEqual(self.run_stage('e1-primary', interrupt_after_index), 1)
-        self.assertEqual(self.run_stage('e1-primary-attempt2', retry), 0)
+        self.assertEqual(self.run_stage('e1-primary', self.interrupt_at_index(after=True)), 1)
+        self.assertEqual(self.run_stage('e1-primary-attempt2', self.run_controller), 0)
         self.assertEqual(len(self.calls), 1)
         final = self.executions / 'primary-continuation-2-provenance/continuation.json'
         valid = json.loads(final.read_bytes())
@@ -280,6 +282,16 @@ row = dict(variant='original', experiment_id='E1', variant_sha256='fixed',
             return reader.phase_records(self.root, self.root, 'E1', 'primary', ('original',), frozen)
         with patch.object(reader, 'check_unit', return_value=1):
             self.assertEqual(verify(), {'original': 1})
+            first = self.executions / 'primary-continuation-1-provenance/continuation.json'
+            previous = json.loads(first.read_bytes())
+            promotion, = previous['resumed_conditions']
+            for change in (None, {'collector_command': ['wrong']}, {'sha256': {}},
+                           {'analysis_view': '/other'}, {'source': '/other'}, {'recovered': True}):
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    items = [] if change is None else [{**promotion, **change}]
+                    first.write_text(json.dumps({**previous, 'resumed_conditions': items}))
+                    verify()
+            first.write_text(json.dumps(previous))
             for bad in ({'retained_conditions': []}, {'retained_conditions': ['original', 'original']},
                         {'status': 'INTERRUPTED'}, {'failed_transport_attempt': 'lost'},
                         {'collector_sha256': 'changed'}, {'started_utc': '2000-01-01T00:00:00+00:00'}):
@@ -292,6 +304,54 @@ row = dict(variant='original', experiment_id='E1', variant_sha256='fixed',
             final.parent.rename(self.root / 'missing-provenance')
             with self.assertRaises((ValueError, KeyError)):
                 verify()
+
+    def test_retention_checks_intermediate_promotions_and_original_window(self):
+        self.prepare()
+
+        def verify():
+            frozen = reader.timestamp('2000-01-01T00:00:00+00:00')
+            return reader.phase_records(self.root, self.root, 'E1', 'primary', ('original',), frozen)
+
+        # The first stage collects. Only the second stage promotes the result.
+        with patch.object(resume.shutil, 'copytree', side_effect=KeyboardInterrupt):
+            self.assertEqual(self.run_stage('e1-primary', self.run_controller), 1)
+        self.assertEqual(self.run_stage('e1-primary-attempt2', self.interrupt_at_index(after=True)), 1)
+        self.assertEqual(self.run_stage('e1-primary-attempt3', self.run_controller), 0)
+        self.assertEqual(len(self.calls), 1)
+        first = self.executions / 'primary-continuation-1-provenance/continuation.json'
+        second = self.executions / 'primary-continuation-2-provenance/continuation.json'
+        origin = json.loads(first.read_bytes())
+        middle = json.loads(second.read_bytes())
+        item, = middle['resumed_conditions']
+        self.assertTrue(item['recovered'])
+        with patch.object(reader, 'check_unit', return_value=1) as check:
+            self.assertEqual(verify(), {'original': 1})
+            stage_record = json.loads((self.root / 'stages/e1-primary/command.json').read_bytes())
+            self.assertEqual(check.call_args.args[-2:], (reader.timestamp(origin['started_utc']),
+                                                         reader.timestamp(stage_record['completed_utc'])))
+            for change in ({'resumed_conditions': []}, {'resumed_conditions': [item, item]},
+                           {'resumed_conditions': [{**item, 'sha256': {}}]},
+                           {'resumed_conditions': [{**item, 'recovered': False}]},
+                           {'started_utc': origin['started_utc']},
+                           {'completed_utc': '2100-01-01T00:00:00+00:00'}):
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    second.write_text(json.dumps({**middle, **change}))
+                    verify()
+            second.unlink()
+            with self.assertRaisesRegex(ValueError, 'retained condition'):
+                verify()
+
+    def test_retry_can_republish_a_promotion_interrupted_before_index(self):
+        self.prepare()
+        with patch.object(resume, 'publish', side_effect=KeyboardInterrupt):
+            self.assertEqual(self.run_stage('e1-primary', self.run_controller), 1)
+        self.assertEqual(self.run_stage('e1-primary-attempt2', self.interrupt_at_index(after=False)), 1)
+        self.assertEqual(self.run_stage('e1-primary-attempt3', self.run_controller), 0)
+        self.assertEqual(len(self.calls), 1)
+        frozen = reader.timestamp('2000-01-01T00:00:00+00:00')
+        with patch.object(reader, 'check_unit', return_value=1):
+            records = reader.phase_records(self.root, self.root, 'E1', 'primary', ('original',), frozen)
+            self.assertEqual(records, {'original': 1})
 
     def test_phase_rejects_mismatched_cwd_before_log_creation(self):
         self.prepare()

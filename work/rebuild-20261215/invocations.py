@@ -58,6 +58,53 @@ def check_unit(folder, recorded_android, experiment, variant, lower, upper):
     return collected_files(folder / 'logs/evidence-tar.stdout', folder / 'device')
 
 
+def continuation_history(executions, phase, variants, windows, next_number, collector_digest):
+    """Trace each retained condition to the promotion that published its view."""
+    require(1 < next_number <= len(windows) + 1, 'Wrong continuation count')
+    bounds = {}
+    promotions = {variant: [] for variant in variants}
+    previous_stage = -1
+    required, possible = set(), set()
+    for number in range(1, next_number):
+        name = f'{phase}-continuation-{number}'
+        path = executions / (name + '-provenance') / 'continuation.json'
+        final = number == next_number - 1
+        # A stop before the initial publication leaves no collector attempt.
+        # prior_attempts has already required a manifest for every collector.
+        if not final and not path.exists():
+            continue
+        record = read(path)
+        require(record['collector_sha256'] == collector_digest, 'Wrong continuation collector')
+        started = timestamp(record['started_utc'])
+        matches = [i for i, (lo, hi) in enumerate(windows) if lo <= started <= hi]
+        require(len(matches) == 1 and previous_stage < matches[0], 'Wrong continuation stage')
+        previous_stage = matches[0]
+        upper = windows[previous_stage][1]
+        end = timestamp(record['completed_utc']) if 'completed_utc' in record else upper
+        require(started <= end <= upper, 'Wrong continuation end')
+        bounds[name] = (started, end)
+
+        retained, resumed = record['retained_conditions'], record['resumed_conditions']
+        require(isinstance(retained, list) and isinstance(resumed, list), 'Wrong continuation lists')
+        added = [item['variant'] for item in resumed]
+        coverage = set(retained + added)
+        require(len(coverage) == len(retained) + len(added) and coverage <= set(variants),
+                'Duplicate or unknown continuation condition')
+        require(required <= set(retained) <= possible, 'Unverified retained condition')
+        for item in resumed:
+            promotions[item['variant']].append((name, item))
+        # The controller publishes each promotion before updating results.json.
+        # An interruption between those writes may leave the last one unindexed.
+        possible = coverage
+        required = coverage if 'completed_utc' in record else set(retained + added[:-1])
+        if final:
+            require(previous_stage == len(windows) - 1 and 'completed_utc' in record and
+                    record['status'] == 'COMPLETE_TRANSPORT_COLLECTION_REQUIRES_SCIENTIFIC_AUDIT' and
+                    'failed_transport_attempt' not in record and coverage == set(variants),
+                    'Incomplete or misplaced final continuation')
+    return bounds, promotions
+
+
 def phase_records(focal, recorded, experiment, phase, variants, frozen):
     """Bind each selected row to its own collection window, including before a retry."""
     label = experiment.lower() + '-' + phase
@@ -70,22 +117,9 @@ def phase_records(focal, recorded, experiment, phase, variants, frozen):
     expected = {row['variant']: row for row in static}
     require(len(static) == len(variants) and set(expected) == set(variants), 'Wrong static conditions')
     attempts, next_number = prior_attempts(executions / phase, expected)
-    final_name = f'{phase}-continuation-{next_number - 1}'
-    final = read(executions / (final_name + '-provenance') / 'continuation.json')
-    last_start, last_end = windows[-1]
-    require(final['status'] == 'COMPLETE_TRANSPORT_COLLECTION_REQUIRES_SCIENTIFIC_AUDIT' and
-            'failed_transport_attempt' not in final and
-            last_start <= timestamp(final['started_utc']) <= timestamp(final['completed_utc']) <= last_end,
-            'Incomplete or misplaced final continuation')
     collector = focal / 'android/scripts/run_android.py'
-    require(final['collector_sha256'] == hashlib.sha256(collector.read_bytes()).hexdigest(),
-            'Wrong final collector')
-    retained = final['retained_conditions']
-    promoted = final['resumed_conditions']
-    require(isinstance(retained, list) and isinstance(promoted, list) and
-            sorted(retained + [item['variant'] for item in promoted]) == sorted(variants),
-            'Wrong final continuation coverage')
-    promotions = {item['variant']: item for item in promoted}
+    bounds, promotions = continuation_history(executions, phase, variants, windows, next_number,
+                                               hashlib.sha256(collector.read_bytes()).hexdigest())
     rows = read(executions / phase / 'results.json')
     require(len(rows) == len(variants) and {r['variant'] for r in rows} == set(variants),
             'Wrong phase conditions')
@@ -94,29 +128,20 @@ def phase_records(focal, recorded, experiment, phase, variants, frozen):
         variant, run = row['variant'], row['execution_run']
         require(attempts.get(variant) == row, 'Wrong selected attempt')
         continuation = run.removesuffix('-' + variant)
-        provenance = executions / (continuation + '-provenance') / 'continuation.json'
-        origin = read(provenance)
-        started = timestamp(origin['started_utc'])
-        bounds = [(lo, hi) for lo, hi in windows if lo <= started <= hi]
-        require(len(bounds) == 1, 'No unique enclosing attempt')
+        started, end = bounds[continuation]
         folder = executions / phase / variant
         original = executions / run / variant
         files = hashes(original)
         require(files == hashes(folder), 'Collection and analysis view differ')
-        recovered = continuation != final_name
-        if variant in promotions:
-            item = promotions[variant]
-            command = [str(recorded / 'hand/.venv/bin/python'), str(recorded / 'android/scripts/run_android.py'),
-                       '--experiment', experiment, '--run', run, '--variants', variant]
+        command = [str(recorded / 'hand/.venv/bin/python'), str(recorded / 'android/scripts/run_android.py'),
+                   '--experiment', experiment, '--run', run, '--variants', variant]
+        for name, item in promotions[variant]:
+            recovered = name != continuation
+            require(not recovered or end <= bounds[name][0], 'Promotion precedes collection')
             require(item['collector_command'] == command and item['sha256'] == files and
                     item['source'] == str(recorded / original.relative_to(focal)) and
                     item['analysis_view'] == str(recorded / folder.relative_to(focal)) and
-                    item.get('recovered', False) is recovered, 'Wrong final continuation selection')
-        else:
-            require(recovered, 'New attempt marked retained')
-        require((bounds[0] != windows[-1]) == recovered, 'Wrong continuation stage')
-        end = timestamp(origin['completed_utc']) if 'completed_utc' in origin else bounds[0][1]
-        require(started <= end <= bounds[0][1], 'Wrong continuation end')
+                    item.get('recovered', False) is recovered, 'Wrong continuation selection')
         records[variant] = check_unit(folder, recorded / 'android', experiment, variant, started, end)
     return records
 

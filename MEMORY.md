@@ -13,6 +13,8 @@ of `fb150a2`. Use the [maintained runbook](experiment/RUNBOOK.md) and its
 separate reader checkout when using December sources. Keep the original P2
 shared-launcher failure. The maintained P2 reader passed 436 checks on 207
 files, including completion logs. The four pinned comparison reports matched.
+After an independent agent reproduced a gap in the retry checks, T33 also
+verifies the copy records behind retained observations across earlier attempts.
 All 13 regenerated Java files matched the saved sources. No new Android
 execution took place. The paper, private packages and H1–H7 remain unchanged.
 Continue with [author decisions](TODO.md#p3--prepare-the-submission) and

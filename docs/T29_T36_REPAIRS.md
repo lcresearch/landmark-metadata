@@ -22,7 +22,12 @@ files, archived observations and Table I ZIP retain their previous bytes.
 
 - Ran `python3 -B -m unittest discover -s tests -v` with the default temporary
   directory and with `TMPDIR` in a separate directory under `/workspace`.
-  Each run passed 405 tests. The source checker verified 280 archived files.
+  Both passed 405 tests at `b3d8887`. During independent agent review a
+  synthetic retry exposed one more T33 gap. A retained row could pass
+  after removal or alteration of its earlier copy record. Readback now
+  verifies the command, hashes, source, destination and time bounds across
+  continuations, including an intermediate recovery. The two additional
+  regressions bring the suite to 407. The source checker verified 280 archived files.
 - Checked the [local archive and four delivery digests](../work/rebuild-20261215/README.md#verify-the-private-backup).
   The [restored-copy readback](../work/rebuild-20261215/README.md#inspect-the-portable-copies)
   matched 27 frozen P2 files. All 436 P2 checks passed on 207 files. The
