@@ -1,6 +1,6 @@
 # AIST 2027 short paper review and revision
 
-19 December 2026. [Current manuscript source](manuscript/paper.tex) · [Table I and score ranks](SCORE_ORDER.md) · [List, index and reference checks](EVIDENCE.md) · [Original source](../rebuild-20261215/manuscript/paper.tex) · [Unsigned handoff](../rebuild-20261215/ARTIFACT_HANDOFF.md)
+25 December 2026. [Current manuscript source](manuscript/paper.tex) · [Table I and score ranks](SCORE_ORDER.md) · [List, index and reference checks](EVIDENCE.md) · [Original source](../rebuild-20261215/manuscript/paper.tex) · [Unsigned handoff](../rebuild-20261215/ARTIFACT_HANDOFF.md)
 
 For author review, use the [current index](../../docs/CURRENT_MANUSCRIPT.json)
 and the [unsigned H1–H7 checklist](../rebuild-20261215/ARTIFACT_HANDOFF.md).
@@ -37,9 +37,42 @@ disagreement. Once the keys are aligned, the APIs can still agree on the same
 changed labels. A team approving a vocabulary change needs an authority outside
 the two returns. The existing Support label-count check is prior work.
 
+## T27 · Current author review copy
+
+This revision applies the [T26 review](T26_NOVELTY_SIGNIFICANCE.md) to the
+[indexed paper](../../docs/CURRENT_MANUSCRIPT.json). Its abstract and §IV
+compare the rows in Table I. For a fixed input, position, rank and index give
+the same three disagreement counts in all four successful conditions. The
+external reference separates the rotation from the controls.
+
+- **Rank and reference.** Sections I and VI distinguish display regression
+  from checking the full mapping. In the [eight saved pairs](SCORE_ORDER.md)
+  the top five labels agreed across APIs after sorting. Checking the first
+  label against the reference caught rotation on both inputs. The test used
+  full lists. We made no calls capped at five.
+- **Diagnosis.** Section III compares the Task 0.4.0 example's log statement
+  with our Task 0.4.4 trace. It would omit the cause identifying the label
+  count. Section V credits the original #770 reporter's axis diagnosis.
+- **Related work.** Section VII compares the study with DLLens and Support's
+  MobileNet regression test. It retains the limits of count checks, the
+  public file comparison and the need for private Android records. The
+  [rank supplement](https://github.com/lcresearch/landmark-metadata/blob/d07fc28d4abf4e20b9f3a8f6befe5a4d8a74e641/work/aist-review-20261215/SCORE_ORDER.md)
+  is now linked directly. The Codex disclosure includes example inspection
+  and related-work checks.
+
+The two table sources match T20 byte for byte. The four saved reports match
+their recorded digests. Both the one-line and five-line placeholder renders
+fit four pages including 21 references. Tables I and II appear on pages 2
+and 3. All fonts are embedded and all 26 distinct PDF link targets match the
+TeX URLs. No new inference or change to the
+[local-only decision](../reviewer-package-20261218/RIGHTS_AND_ACCESS.md#local-retention-decision)
+occurred. Replace the placeholder, confirm the disclosure and repeat the
+[build](#rebuild-the-candidate) before submission. H1–H7 remain unsigned.
+
 ## T20 · Author review copy
 
-The abstract now leads with the original gray input. A comparison by list
+The [19 December source](https://github.com/lcresearch/landmark-metadata/blob/0d0bf8ffb13b261ef92b00994d0a842bf6e29cd6/work/aist-review-20261215/manuscript/paper.tex)
+was the target of T26. Its abstract leads with the original gray input. A comparison by list
 position, stable score rank and class index gives 999, four and zero unequal
 labels, respectively. With rotation, the APIs agree by index and each differs
 from the external order at 999 indices. The two results motivate separate
@@ -78,7 +111,7 @@ remain pending.
   21 labels agree with §V. No model ran during this revision.
 - Both table environments and all 21 bibliography entries are byte-identical
   to the previous source. The [index](../../docs/CURRENT_MANUSCRIPT.json)
-  identifies the four-page PDF inspected. Tables I and II appear on pages 2
+  retains this PDF identity under `previous_candidate`. Tables I and II appear on pages 2
   and 3. All fonts are embedded. A separate trial with four affiliation and
   contact lines below the placeholder also fit four pages. Recheck once the
   actual author layout is known.

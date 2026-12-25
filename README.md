@@ -12,10 +12,13 @@ After rotation, both APIs agreed by index while each differed from the external
 order at 999 positions. This post hoc comparison follows the [candidate reviews
 and H4/H5 audit](work/aist-review-20261215/REVIEW_20261216.md). Author review is pending.
 
-The [25 December novelty and significance review](work/aist-review-20261215/T26_NOVELTY_SIGNIFICANCE.md)
-compares the result with official tests and prior differential testing.
-It recommends three edits for author consideration. The indexed T20 paper
-remains the review copy.
+The [T27 paper](work/aist-review-20261215/README.md#t27--current-author-review-copy)
+applies the [25 December review](work/aist-review-20261215/T26_NOVELTY_SIGNIFICANCE.md).
+For each input, the three cross-API counts stayed fixed through rotation.
+The top five labels agreed across APIs in all eight pairs of sorted full lists.
+Checking just the first label against the reference caught rotation on both
+inputs. The revision connects these observations to official Android tests,
+diagnostic logging and prior differential testing.
 
 The [AIST short-paper call](work/aist-review-20261215/T19_VENUE.md)
 lists **4 February 2027** for submission. The cutoff time and zone, portal,
