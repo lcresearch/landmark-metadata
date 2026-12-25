@@ -12,13 +12,14 @@ After rotation, both APIs agreed by index while each differed from the external
 order at 999 positions. This post hoc comparison follows the [candidate reviews
 and H4/H5 audit](work/aist-review-20261215/REVIEW_20261216.md). Author review is pending.
 
-The [T27 paper](work/aist-review-20261215/README.md#t27--current-author-review-copy)
-applies the [25 December review](work/aist-review-20261215/T26_NOVELTY_SIGNIFICANCE.md).
-For each input, the three cross-API counts stayed fixed through rotation.
-The top five labels agreed across APIs in all eight pairs of sorted full lists.
-Checking just the first label against the reference caught rotation on both
-inputs. The revision connects these observations to official Android tests,
-diagnostic logging and prior differential testing.
+The [T38 revision](work/aist-review-20261215/README.md#t38--current-author-review-copy)
+applies the [independent agent audit and simulated reviews](work/aist-review-20261215/T37_AUDIT.md).
+The wrapper reports class index −1, so the test saves tensor positions before
+sorting. Both APIs agreed on the first five ranked names in every successful
+pair. Looking up just the highest-scoring index in the reference detected the
+rotation on both inputs. A separate [offline example](work/aist-review-20261215/SCORE_ORDER.md#t37--what-does-checking-only-five-names-cover)
+shows how an exchange below the top five can still pass all five expected-name
+checks. It uses artificial lists and needs no model or private data.
 
 The [AIST short-paper call](work/aist-review-20261215/T19_VENUE.md)
 lists **4 February 2027** for submission. The cutoff time and zone, portal,

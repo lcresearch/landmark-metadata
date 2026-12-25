@@ -13,7 +13,7 @@ streams and official tests. Both simulated reviews leaned weak reject over
 novelty and private evidence. All table cells were reproduced. Two new
 [synthetic checks](work/aist-review-20261215/SCORE_ORDER.md#t37--what-does-checking-only-five-names-cover)
 demonstrate the limits of agreement and top-five checks offline. T19 remains
-open. Use the reviewer findings for T38.
+open. [T38](work/aist-review-20261215/T38_REVISION.md) applies the findings.
 
 The owner authorized continued independent agent review, revisions and
 squash merging of verified paper-project PRs on 25 December. Keep the
@@ -30,22 +30,28 @@ files, including completion logs. The four pinned comparison reports matched.
 After an independent agent reproduced a gap in the retry checks, T33 also
 verifies the copy records behind retained observations across earlier attempts.
 All 13 regenerated Java files matched the saved sources. No new Android
-execution took place. The paper, private packages and H1–H7 remain unchanged.
+execution took place. Those repairs left the paper, private packages and H1–H7 unchanged.
 Continue with [author decisions](TODO.md#p3--prepare-the-submission) and
 T15 rights review. The Table I ZIP stays local under T16.
 
 ## AIST short-paper candidate
 
-[T27](work/aist-review-20261215/README.md#t27--current-author-review-copy)
-applies [the merged review](https://github.com/lcresearch/landmark-metadata/pull/37).
 Use this [indexed source](docs/CURRENT_MANUSCRIPT.json) for author review.
+[T38](work/aist-review-20261215/README.md#t38--current-author-review-copy)
+separates how to match categories during migration from how to choose
+expected names. A fresh simulated reviewer of the final PDF leaned weak
+accept. Modest novelty and private device records remain concerns. The two
+tables are unchanged. Both placeholder layouts fit four pages. Start author
+review at [H4 and H5](work/rebuild-20261215/ARTIFACT_HANDOFF.md), replace the
+placeholder byline and confirm the disclosure before the final build.
+
+[T27](work/aist-review-20261215/README.md#t27--previous-author-review-copy)
+applies [the merged review](https://github.com/lcresearch/landmark-metadata/pull/37).
 The same eight pairs show agreement on the top five labels across APIs
 and detection of rotation by checking the first label against the reference.
 The paper cites official tests, DLLens and the Android example's logging
 behavior. Both placeholder layouts fit four pages. Four saved reports matched
 their digests. No new inference, human sign-off or release of private data.
-Replace the placeholder, confirm the expanded Codex disclosure and rebuild
-with the final byline before submission.
 
 [T26](work/aist-review-20261215/T26_NOVELTY_SIGNIFICANCE.md) reviews the merged T20 paper.
 For each input the three cross-API counts are the same in all four paired
@@ -64,7 +70,7 @@ The index keeps the T17 review target separate. Saved-record checks matched
 four existing digests. No inference, reviewer delivery or human sign-off.
 
 [T19](work/aist-review-20261215/T19_VENUE.md) remains open after the
-19 December check. AIST lists 4 February 2027 for submission and requires
+25 December check. AIST lists 4 February 2027 for submission and requires
 one author to register and present if accepted. The cutoff time and zone,
 portal, workshop day and registration terms still need confirmation.
 The inquiry is an unsent draft. T20 addresses the disclosure issue raised

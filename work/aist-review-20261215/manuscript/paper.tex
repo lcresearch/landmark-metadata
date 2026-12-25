@@ -12,15 +12,13 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Two classifier APIs agreed at every class index even after a change to their shared label file. We tested one EfficientNet model through a generated Android wrapper and Task ImageClassifier. On a gray input, the original lists differed in 999 labels by position, four by score rank and zero by class index. Ties explained the rank differences. A cyclic shift of the labels preserved all three disagreement counts on each of two inputs. Both APIs then disagreed with a publisher-linked order at 999 of 1,000 indices. Deleting one label caused Task initialization to fail. The wrapper completed inference and failed at its category getter. Both edits preserved the graph, weights, generated code and observed wrapper tensors. File checks detected both edits. Executing the public calls located each rejection and showed which labels reached callers.
+When migrating an Android classifier, can a test use one API's labels as the expected results for another? We compared a generated wrapper and Task ImageClassifier on one EfficientNet model. On a gray input the original lists differed at 999 positions. Sorting by score left four differences at ties. The wrapper reported class index $-1$ throughout. Recovering the indices from tensor order resolved all four differences. After we rotated the shared label file, both APIs still agreed at all 1,000 class indices. Each differed from a publisher-linked order at 999 indices. Checking just the name at the highest-scoring index against that order detected rotation on both inputs. Deleting one label caused Task to reject the package at construction. The wrapper completed inference and failed at the category getter. Both edits preserved the graph, weights, generated code and observed wrapper tensors.
 \end{abstract}
 
 \section{The Acceptance Decision}
-Google's Android codelab sorts generated categories by score for display~\cite{flowers}. A TensorFlow Android test checks three expected labels by rank~\cite{androidtest}. When switching APIs, can matching top results verify the full class mapping?
+Google's Android codelab sorts generated classifier results by score for display~\cite{flowers}. A TensorFlow Android test checks three ranked names against expected values~\cite{androidtest}. During an API migration, a team might instead compare the names returned by the old and new APIs. Those APIs may enumerate classes in different orders while reading the same label file appended to a TensorFlow Lite model~\cite{schema}.
 
-A TensorFlow Lite package can carry an appended label file identified by embedded metadata~\cite{schema}. A generated wrapper~\cite{codegen-doc} and a task-specific classifier can read that same file. Their lists can enumerate identical mappings in different orders. They can also inherit the same change to the mapping.
-
-We test two edits with controls and reversals. \textbf{RQ1} asks which public call first rejects a missing label. \textbf{RQ2} asks whether agreement between APIs distinguishes a shared change in label order from the controls. We match entries by position, rank and index. A separate reference supplies the expected names.
+We compare a generated wrapper~\cite{codegen-doc} and a task-specific classifier on the same packages. \textbf{RQ1} asks which public call first rejects a missing label. \textbf{RQ2} asks whether agreement between APIs distinguishes a shared change in label order from the controls. We vary the comparison key on the same returns and check each API separately against an external order.
 
 \section{Contracts and Controls}
 We distinguish structural acceptance by a specified tool ($S$), agreement of an ordered association with a supplied reference ($I$), and compatibility with the selected decoder ($D$). A decoder can require one label per score without specifying which label belongs first. A missing reference leaves $I$ unresolved. Preservation checks ($P$) establish which factors the intervention held fixed.
@@ -84,14 +82,14 @@ Restoration & 999 / 1,000 & 4 / 0 & 0 / 0 & 0 / 0\\
 \end{table}
 
 \section{When Both APIs Agree}
-For each input, the three cross-API disagreement counts in Table~\ref{tab:pairs} are identical across the four packages with paired results. No threshold on these counts separates rotation from the controls. Comparing each API with the external order does.
+For each input, both APIs kept their respective index sequences across the four successful packages. All three cross-API counts in Table~\ref{tab:pairs} stayed fixed. For entries with indices $i$ and $j$ in the shared list $L$, a test compares $L[i]$ with $L[j]$. With unique names, these agree exactly when $i=j$ under any shared permutation. Here two names repeat, but neither produced an extra match at different indices.
 
-The ten same-device configurations yield 18 input observations, ten wrapper tensors and 16 lists. Task rejects deletion before either input. Its \code{classify} call combines inference and decoding. We observe Task scores only on return. We use \code{Category.getLabel()}. Task's localized field was empty.
+The ten same-device configurations yielded 18 input observations, ten wrapper tensors and 16 lists. Task rejected deletion before either input. Its \code{classify} call combines inference and decoding. We record the returned indices and scores, without observing Task's raw tensor. We compare names from \code{getLabel()}. Task's localized field was empty.
 
 \subsection{List position and score rank}
-We compared the eight successful pairs after data collection. On the original package, the wrapper starts with class 0, “tench”. Task starts with class 649 on gray and 904 on the pattern. Comparing list positions yields 999 and 1,000 unequal labels, respectively.
+We compared eight successful pairs after collection. On the original, the wrapper starts with class 0, “tench”. Task starts with class 649 on gray and 904 on the pattern. On gray only list position 879 matches, where Task also returns class 879. On the pattern no position matches.
 
-We stably sorted the wrapper by descending float32 score, keeping tensor order on ties. We retained Task's observed descending order. All 8,000 ranks matched in score bits. On gray, Task put 788 before 133 and 925 before 828 at tied scores. Labels differed only at zero-based ranks 551--552 and 705--706. The pattern had 1,000 distinct scores. Task compares scores alone~\cite{task-classifier}, so tie order can vary by build.
+We stably sorted the wrapper by descending float32 score, keeping tensor order on ties. We kept Task's descending order. All 8,000 ranks matched in score bits. On gray, Task put 788 before 133 and 925 before 828 at tied scores. Labels differed only at zero-based ranks 551--552 and 705--706. The pattern had 1,000 distinct scores. Task's comparator specifies no index tie-break~\cite{task-classifier}.
 
 \subsection{Class indices resolve the disagreement}
 Every wrapper category reports index $-1$. We can recover the index because this version of \code{TensorLabel} pairs successive labels with consecutive scores in tensor order~\cite{tensorlabel}. We retain each zero-based list position before sorting and check its score word against the corresponding raw output. Equal scores alone cannot distinguish the tied entries. For Task we call \code{setMaxResults(1000)} and use the class index returned for head zero. We verified that each keyed list covers every index from 0 through 999 exactly once. All eight pairs agree on every aligned label and float32 score word.
@@ -119,7 +117,7 @@ Returned labels vs.\ reference by index ($I$) & Match & Match & No list & 999 di
 \end{table*}
 
 \subsection{The consumers share a changed association}
-On the patterned input, position 904 keeps the highest score, 0.23542051. Both APIs return “window screen” there on the original and “window shade” after rotation. Across all 1,000 positions, rotation changes 999 strings. Two adjacent positions both contain “maillot”, so position 638 retains its name. The top five indices stay fixed on both inputs. Inverse rotation restores both complete lists.
+On the pattern, class index 904 ranks first with score 0.23542051. Both APIs return “window screen” at that index on the original and “window shade” after rotation. Only index 638 retains its name because entries 638 and 639 both read “maillot”. The top five indices stay fixed on each input. Inverse rotation restores both complete lists.
 
 \paragraph{Choosing the reference}
 We compare the publisher model with a TFHub Lite0 fp32/2 artifact. The ordered graph, all 165 non-metadata buffers and label payload match. The pinned Lite card names classification/1 as its parent~\cite{tfhub-lite-card}. That card specifies an external label list and removal of the background entry~\cite{tfhub-parent-card,imagenet-display}. This fixes output $i$ to file line $i+2$ using zero-based positions and one-based lines. We compare all 1,000 positions, including duplicates.
@@ -127,13 +125,11 @@ We compare the publisher model with a TFHub Lite0 fp32/2 artifact. The ordered g
 For each input and each API, all 1,000 returned labels agree with the reference on the original, description control and restoration. Rotation agrees at only one position. This comparison uses a later catalog snapshot and pinned bytes from an unversioned label URL. It establishes agreement with the referenced strings. Stable class identifiers, training lineage and prediction accuracy remain open.
 
 \section{When the Decoder Selects a Spatial Axis}
-The reporter of Support issue \#770 identified the spatial-axis mismatch in March 2022. A project member described the Android Studio import as unsupported and recommended Task Library~\cite{support770,support770reply}. We used Android Gradle Plugin 7.4.2 ML Model Binding, Gradle 7.5.1 and the Android example's DeepLabV3 \code{metadata/2}~\cite{deeplab}. Its shape and label count match the report. Its October 2022 Last-Modified header postdates the issue. The reporter's digest, versions and input are unknown.
+Support issue \#770 reported a spatial-axis mismatch in March 2022. A project member called the Android Studio import unsupported and recommended Task Library~\cite{support770,support770reply}. We studied a related configuration using Android Gradle Plugin 7.4.2 ML Model Binding, Gradle 7.5.1 and the example's DeepLabV3 \code{metadata/2}~\cite{deeplab}. The shape and label count match the report. The asset's October 2022 Last-Modified header postdates it. The reporter's digest, versions and input are unknown.
 
-The 21 labels match the class count in \code{[1,257,257,21]}. The getter passes the list to Support 0.4.4’s \code{TensorLabel}, which selects spatial axis 1 of size 257. On a fresh API-30 AVD, we ran each consumer once on gray. The unmodified wrapper completed \code{process}. Its segmentation getter threw “Label number 21 mismatch the shape on axis 1”. Task ImageSegmenter 0.4.4 returned a pixel mask and 21 labels.
+For \code{[1,257,257,21]}, 21 labels match the class dimension. The generated getter passes the list to Support 0.4.4's \code{TensorLabel}, which selects spatial axis 1 of size 257. On a fresh API-30 AVD each consumer ran once on gray. The unmodified wrapper completed \code{process}. Its getter threw “Label number 21 mismatch the shape on axis 1”. Task ImageSegmenter 0.4.4 returned a pixel mask and 21 labels. Both this getter and the classifier's deletion case failed in the \code{Map} constructor before category conversion.
 
-The classifier getter with deletion and the segmentation getter both failed in the \code{Map} constructor of \code{TensorLabel}. Neither reached \code{getCategoryList()}. By inspection, that method recomputes the first axis of size greater than one, requires it to be last and checks for one score per label~\cite{tensorlabel}.
-
-Wrapper log retrieval timed out. The controller recorded \code{FAIL} for collection and \code{NOT\_REACHED} for the result. The strict audit still fails. We verified the wrapper record, raw buffer and stack separately using a fallback transfer.
+Wrapper log retrieval timed out. A fallback transfer recovered the device record, raw buffer and stack. The controller still reports collection \code{FAIL} and result \code{NOT\_REACHED}. The strict collection audit still fails.
 
 \section{What to Check Before Release}
 \paragraph{Verify a fixed package}
@@ -145,27 +141,29 @@ Checking length and order against the external list detects both edits offline. 
 \paragraph{Exercise the application path}
 Repeat the API checks after a decoder update even if the model digest stays fixed. For this wrapper, check the loaded count against 1,000 before inference and call the getter after processing. For Task, retain the nested cause if initialization fails.
 
-\paragraph{Match entries by class}
-Use explicit indices or a verified ordering rule. Otherwise leave the mapping unresolved. This wrapper reports index $-1$. Since it emits entries in tensor order, retain their positions before sorting. Match each to a Task class index on head zero. Require every key exactly once. For this reference, compare index $i$ with line $i+2$ to skip the background entry. For filtered lists, report missing keys on each side. Compare the intersection only if partial coverage is acceptable. Names can repeat and scores can tie. A hypothetical swap of names at tied indices 133 and 788 in one API on gray would preserve the multiset of (score word, label) pairs.
+\paragraph{Preserve class identity}
+For this wrapper, save each position before sorting. Require one entry per expected key on each side. Among 1,000 classes, “crane” and “maillot” each occur twice. A map storing one score per name would keep only 998 entries. With filtered lists, report missing keys. Without explicit indices or a verified ordering rule, leave the mapping unresolved.
 
-\paragraph{Test the ranked display}
-Compare displayed names by rank with expected names. After sorting the wrapper results, we found identical top-five labels across APIs in all eight pairs of full lists. We did not test calls capped at five. Checking just the top label against the reference caught rotation on both inputs. Checking all indices measured its extent.
+\paragraph{Choose the expected names}
+The top five names agreed across APIs in all eight pairs of ranked full lists. We made no calls capped at five. Looking up the observed winner's index in the external list detected rotation on both inputs, at 649 on gray and 904 on the pattern. This checks the name attached to a score without predicting which class should win.
+
+What can five expected names miss? In a separate \href{https://github.com/lcresearch/landmark-metadata/blob/8c80264fdab202cb192b2c80e8c1afe46950ff27/tests/test_aist_score_order.py\#L164-L205}{synthetic test}, two lists share 1,000 distinct artificial names. In both lists we exchange the names of two classes tied for sixth place. The scores stay fixed. Both lists still agree by index and pass all five expected-name checks. Comparing every index against the original mapping exposes both changes.
 
 \section{Related Work and Scope}
 The test oracle problem~\cite{oracle} persists when APIs agree. In DLLens, Li et al. report a bug that gave the same wrong answer on CPU and GPU~\cite{dllens}. Here both APIs read the same packaged label file. Numerical comparisons such as NNSmith's~\cite{nnsmith} leave the expected names open. MLGuard proposes guards from developer specifications~\cite{mlguard}. A count rule admits every permutation. A guard for label order needs an expected mapping.
 
-Support's MobileNet test checks the top three class indices, names and scores against expected values~\cite{tasktest}. We compare all 1,000 entries across two APIs after editing a shared label file. Support already checks label counts. A preflight check can apply that rule given the resource and decoder axis. Execution reveals which public calls reject the file and which labels reach callers on success.
+Support tests MobileNet's top three indices, names and scores. Its flower tests inject scores and check all five classes across filtering cases~\cite{tasktest}. Our contribution is a controlled comparison of two Android paths consuming the same edited files. Checking label count against the decoder axis can flag deletion offline. Execution locates the first rejection and shows which names reach callers.
 
 \paragraph{Evidence and limitations}
-We reconstructed the study in December 2026 after losing access to the October and November raw packages. We knew the earlier outcomes. We retained failed readiness probes and a failed check for a separate launcher. A revised reader verified the shared launcher against frozen source and recorded commands. Injected edits on one classifier with two synthetic inputs support no frequency or accuracy estimate.
+We lost access to the October and November raw packages and reconstructed the study in December 2026 knowing earlier outcomes. We retained failed readiness probes. The first same-device audit failed because it expected a separate launcher. A revised reader verified the shared launcher against frozen source and recorded commands. One classifier, two synthetic inputs and injected edits support no frequency or accuracy estimate.
 
-Our \href{https://github.com/lcresearch/landmark-metadata/blob/00c049c454c27b55b524290d313283ddc7058eec/work/aist-review-20261215/EVIDENCE.md}{evidence guide}~\cite{audit} and \href{https://github.com/lcresearch/landmark-metadata/blob/d07fc28d4abf4e20b9f3a8f6befe5a4d8a74e641/work/aist-review-20261215/SCORE_ORDER.md}{rank analysis}~\cite{package-checks} provide the post hoc comparison code. Public inputs suffice to check the reference arithmetic and reproduce the first two rows of Table~\ref{tab:scope}. Recomputing Table~\ref{tab:pairs} and inspecting the exception traces require private Android records unavailable to reviewers. Author verification remains pending.
+The \href{https://github.com/lcresearch/landmark-metadata/blob/00c049c454c27b55b524290d313283ddc7058eec/work/aist-review-20261215/EVIDENCE.md}{evidence guide}~\cite{audit} and \href{https://github.com/lcresearch/landmark-metadata/blob/d07fc28d4abf4e20b9f3a8f6befe5a4d8a74e641/work/aist-review-20261215/SCORE_ORDER.md}{rank analysis}~\cite{package-checks} link the comparison code. Readers can run our synthetic tests offline and reproduce the first two rows of Table~\ref{tab:scope} with public files. Recomputing Table~\ref{tab:pairs} and inspecting the traces require private Android records unavailable to reviewers. Author verification remains pending.
 
 \section{Conclusion}
-Matching by class index resolved the differences at tied scores. A separate reference exposed the shared label rotation. To test a release, run the public call the application uses, match entries by a verified key and check their names against an approved mapping.
+A migration test needs both a key for matching entries and a source of expected names. For this wrapper, saving tensor positions before sorting resolved the apparent disagreement at ties. Checking the names against a separate mapping detected the rotation that both APIs shared.
 
 \section*{Acknowledgments}
-OpenAI Codex helped write and run experimental code, inspect library and example sources (Sections I--V and VII), check related work (Section VII) and analyze records (Tables I and II). It drafted and revised the abstract and Sections I--VIII. We also used Codex to simulate reviews of earlier drafts.
+OpenAI Codex helped write and run experiment and test code, inspect sources and related work (Sections I--VII), and analyze records (Tables I and II). It drafted and revised the abstract and Sections I--VIII and simulated reviews of earlier drafts.
 
 \IEEEtriggeratref{9}
 
@@ -201,9 +199,9 @@ Support for Programming Languages and Operating Systems (ASPLOS)}, Volume 2,
 \href{https://doi.org/10.1145/3575693.3575707}{doi:10.1145/3575693.3575707}.
 \bibitem{mlguard} Sheng Wong et al. MLGuard: Defend Your Machine Learning Model! In \emph{Proceedings of the 1st International Workshop on Dependability and Trustworthiness of Safety-Critical Systems with Machine Learned Components (SE4SafeML)}, 2023. \href{https://doi.org/10.1145/3617574.3617859}{doi:10.1145/3617574.3617859}.
 
-\bibitem{tasktest} TensorFlow Lite Support. \emph{ImageClassifier tests}, v0.4.4. \href{https://github.com/tensorflow/tflite-support/blob/133228616ca14e1b64c03f6a0ea8610f41a60783/tensorflow_lite_support/cc/test/task/vision/image_classifier_test.cc\#L78-L94}{\code{image\_classifier\_test.cc}, lines 78--94} and \href{https://github.com/tensorflow/tflite-support/blob/133228616ca14e1b64c03f6a0ea8610f41a60783/tensorflow_lite_support/cc/test/task/vision/image_classifier_test.cc\#L268-L307}{268--307}.
+\bibitem{tasktest} TensorFlow Lite Support. \emph{ImageClassifier tests}, v0.4.4. \href{https://github.com/tensorflow/tflite-support/blob/133228616ca14e1b64c03f6a0ea8610f41a60783/tensorflow_lite_support/cc/test/task/vision/image_classifier_test.cc\#L78-L94}{\code{image\_classifier\_test.cc}, lines 78--94}, \href{https://github.com/tensorflow/tflite-support/blob/133228616ca14e1b64c03f6a0ea8610f41a60783/tensorflow_lite_support/cc/test/task/vision/image_classifier_test.cc\#L268-L307}{268--307}, and \href{https://github.com/tensorflow/tflite-support/blob/133228616ca14e1b64c03f6a0ea8610f41a60783/tensorflow_lite_support/cc/test/task/vision/image_classifier_test.cc\#L601-L725}{601--725}.
 
 \bibitem{audit} Study materials. Paired-list comparison, claim map and readback instructions. Revision \code{00c049c}. \url{https://github.com/lcresearch/landmark-metadata/blob/00c049c454c27b55b524290d313283ddc7058eec/work/aist-review-20261215/EVIDENCE.md}.
-\bibitem{package-checks} Study materials. Public file checks and \href{https://github.com/lcresearch/landmark-metadata/blob/d07fc28d4abf4e20b9f3a8f6befe5a4d8a74e641/work/aist-review-20261215/SCORE_ORDER.md}{score ranks}. Revision \code{d07fc28}. \url{https://github.com/lcresearch/landmark-metadata/blob/d07fc28d4abf4e20b9f3a8f6befe5a4d8a74e641/work/aist-review-20261215/PACKAGE_CHECKS.md}.
+\bibitem{package-checks} Study materials. Public file checks and \href{https://github.com/lcresearch/landmark-metadata/blob/d07fc28d4abf4e20b9f3a8f6befe5a4d8a74e641/work/aist-review-20261215/SCORE_ORDER.md}{\code{SCORE\_ORDER.md}}. Revision \code{d07fc28}. See also \href{https://github.com/lcresearch/landmark-metadata/blob/8c80264fdab202cb192b2c80e8c1afe46950ff27/tests/test_aist_score_order.py\#L164-L205}{\code{SyntheticLabelTest}} in \code{tests/test\_aist\_score\_order.py}, rev.\ \code{8c80264}. \url{https://github.com/lcresearch/landmark-metadata/blob/d07fc28d4abf4e20b9f3a8f6befe5a4d8a74e641/work/aist-review-20261215/PACKAGE_CHECKS.md}.
 \end{thebibliography}
 \end{document}
