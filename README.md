@@ -12,6 +12,13 @@ After rotation, both APIs agreed by index while each differed from the external
 order at 999 positions. This post hoc comparison follows the [candidate reviews
 and H4/H5 audit](work/aist-review-20261215/REVIEW_20261216.md). Author review is pending.
 
+[Run the public checks without Android](work/aist-review-20261215/PUBLIC_CHECKS.md)
+to reproduce the first three rows of Table II, compare the graph and
+regenerate the Java source. The isolated JVM test uses synthetic scores.
+A separate [fixed baseline comparison](work/aist-review-20261215/FIXED_BASELINE.md)
+uses the saved Android returns. Keeping either API on the original package
+revealed all 999 changes that same-package agreement missed.
+
 The [T38 revision](work/aist-review-20261215/README.md#t38--current-author-review-copy)
 applies the [independent agent audit and simulated reviews](work/aist-review-20261215/T37_AUDIT.md).
 The wrapper reports class index −1, so the test saves tensor positions before

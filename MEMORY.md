@@ -8,6 +8,15 @@ belongs in its work record and Git history.
 
 ## Independent review and handoff
 
+[T39](work/aist-review-20261215/PUBLIC_CHECKS.md) reproduced the first three
+Table II rows, graph preservation and Java generation from public packages.
+The isolated JVM probe uses synthetic scores. It cannot verify Android
+execution. The [fixed baseline](work/aist-review-20261215/FIXED_BASELINE.md)
+reuses recorded lists. Keeping either API on the original package revealed
+999 unequal labels on rotation for each input. The maintained reader now
+cross-checks loaded label counts. The archived report digests still match.
+T15 and H1–H7 remain open. T16 keeps the review ZIP local.
+
 [T37](work/aist-review-20261215/T37_AUDIT.md) checked T27 against the original
 streams and official tests. Both simulated reviews leaned weak reject over
 novelty and private evidence. All table cells were reproduced. Two new

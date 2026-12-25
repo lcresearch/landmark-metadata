@@ -87,6 +87,12 @@ def collected(stream):
     return result
 
 
+def check_loaded_label_count(result, labels):
+    """Compare the wrapper's pre-inference count with the verified APK label list."""
+    count = result.get('loaded_label_count')
+    check(type(count) is int and count == len(labels), 'wrapper loaded label count')
+
+
 def check_frames(lines, expected, diagnostic):
     """Check this recorded Java call path in order, ignoring line numbers."""
     methods = []
@@ -258,6 +264,8 @@ def check_archive(archive, identity, inventory):
             status = 'model_initialization_status' if task else 'model_loading_status'
             check(result[status] == 'PASS' and [r['input'] for r in result['observations']]
                   == list(IMAGES), 'initialization or input coverage')
+            if not task:
+                check_loaded_label_count(result, labels)
             for obs in result['observations']:
                 image = obs['input']
                 rgb = files.pop(image + '-input.rgb')
