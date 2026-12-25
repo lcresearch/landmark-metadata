@@ -13,7 +13,7 @@ records remain private. For the two file checks alone, use
 
 ## Run the public checks
 
-Use Linux x86_64 with glibc 2.27 or newer, CPython 3.11 with venv and
+Use Linux x86_64 with glibc, CPython 3.11 with venv and
 a pip that supports manylinux_2_27 wheels, and JDK 17 with both `java`
 and `javac` on PATH. Run from the repository root. Choose a scratch
 directory outside Git. The commands below use the system temporary directory.
@@ -79,7 +79,8 @@ select another output directory and keep the installed environment.
 
 ## Results on 25 December 2026 UTC
 
-A fresh virtual environment used CPython 3.11.16, Support 0.4.4 and
+A fresh virtual environment used glibc 2.41, CPython 3.11.16, pip 24.0,
+Support 0.4.4 and
 Temurin 17.0.12+7 with `javac --release 8`. Two fresh output directories
 gave the same report hash shown above. All five packages passed population,
 had shape [1,1000] and matched all 165 non-metadata buffers.

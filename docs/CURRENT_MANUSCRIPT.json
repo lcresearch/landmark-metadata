@@ -518,8 +518,8 @@
       "date_utc": "2026-12-25",
       "public_guide": {
         "path": "work/aist-review-20261215/PUBLIC_CHECKS.md",
-        "sha256": "83ef44a7e5bd9d84286d4cd5bd2d87481dbf63d3092c7a8a703aa9915d254437",
-        "bytes": 5965
+        "sha256": "37b6ec2d466e9224fd965784572973c502f90c6cca47d454cc7e24b51d281562",
+        "bytes": 5973
       },
       "host_driver": {
         "path": "work/aist-review-20261215/public_host.py",
