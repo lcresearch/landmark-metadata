@@ -1,4 +1,4 @@
-"""Synthetic checks of P2 inventory coverage and Task float32 score order."""
+"""Synthetic checks of P2 coverage, wrapper label counts and Task float32 score order."""
 from pathlib import Path
 import struct
 import sys
@@ -20,6 +20,21 @@ class StreamCoverageTest(unittest.TestCase):
             with self.subTest(ids=ids), self.assertRaisesRegex(ValueError, 'model condition coverage'):
                 inventory = {'model_conditions': [{'id': name} for name in ids]}
                 streams.check_archive(None, 'synthetic', inventory)
+
+    def test_wrapper_count_includes_repeated_names_and_tracks_deletion(self):
+        for count, wrong in ((1000, 999), (999, 1000)):
+            with self.subTest(count=count):
+                labels = ['same'] * count
+                streams.check_loaded_label_count({'loaded_label_count': count}, labels)
+                with self.assertRaisesRegex(ValueError, 'wrapper loaded label count'):
+                    streams.check_loaded_label_count({'loaded_label_count': wrong}, labels)
+
+    def test_missing_or_noninteger_wrapper_count_fails(self):
+        labels = ['same'] * 999
+        for record in ({}, {'loaded_label_count': 999.0}, {'loaded_label_count': '999'}):
+            with self.subTest(record=record):
+                with self.assertRaisesRegex(ValueError, 'wrapper loaded label count'):
+                    streams.check_loaded_label_count(record, labels)
 
 
 class StreamOrderingTest(unittest.TestCase):

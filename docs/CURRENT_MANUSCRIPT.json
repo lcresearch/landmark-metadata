@@ -242,8 +242,8 @@
     },
     "stream_reader": {
       "path": "work/aist-review-20261215/crosscheck_streams.py",
-      "sha256": "f5d2c34a1daa53cd784438b88d2a005fab6c926bb6066af508030fecaa8c9354",
-      "bytes": 15114
+      "sha256": "c36facf70bac073e374ef5fba2a853455f9e3a087eafc06b253b0ca966716523",
+      "bytes": 15460
     },
     "technical_review": {
       "path": "work/aist-review-20261215/REVIEW_20261216.md",
@@ -513,6 +513,45 @@
         "final_author_block_checked": false
       },
       "ai_system": "OpenAI Codex"
+    },
+    "t39_checks": {
+      "date_utc": "2026-12-25",
+      "public_guide": {
+        "path": "work/aist-review-20261215/PUBLIC_CHECKS.md",
+        "sha256": "37b6ec2d466e9224fd965784572973c502f90c6cca47d454cc7e24b51d281562",
+        "bytes": 5973
+      },
+      "host_driver": {
+        "path": "work/aist-review-20261215/public_host.py",
+        "sha256": "6d715f5b9045508f1b31b5e608d750d30b7e46e4e86921355e1ed8ba9e3c0b26",
+        "bytes": 7353
+      },
+      "isolated_decoder": {
+        "path": "work/aist-review-20261215/PublicDecoder.java",
+        "sha256": "11601d3dac68fca4510176420c7e30a9e1b679062bfe15745dca952f291e4899",
+        "bytes": 3891
+      },
+      "regression_tests": {
+        "path": "tests/test_aist_public_host.py",
+        "sha256": "5c17d095f4912745fe41a47ccf9a39a915c84bdb4cbb852b5677b3a93ddd0c5f",
+        "bytes": 3672
+      },
+      "count_tests": {
+        "path": "tests/test_aist_streams.py",
+        "sha256": "2da2fd055a6faf90af105c202fbd0cbba46d8666710c0aad1176eb61fa9484be",
+        "bytes": 3730
+      },
+      "fixed_baseline": {
+        "path": "work/aist-review-20261215/FIXED_BASELINE.md",
+        "sha256": "1e9ffdba302f8c00bb5d36480bdd7e186ca77dcefb9992ca31698a45eb99aff6",
+        "bytes": 4622
+      },
+      "host_report_sha256": "5cdc05aafbf173fcf8101b9a8a43828582619fcef91662f1d379fec12c0a4dc7",
+      "fixed_baseline_stdout_sha256": "1c29db47ee7a614282c3206c522825ee89adaa2072b59b837a3172b2faada053",
+      "new_android_or_model_inference": false,
+      "synthetic_jvm_probe": true,
+      "scope": "Post hoc comparisons of the same lists. New public population, generation and library checks.",
+      "human_verification": "PENDING"
     }
   },
   "base_commit": "8c80264fdab202cb192b2c80e8c1afe46950ff27",
