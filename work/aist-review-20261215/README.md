@@ -37,10 +37,32 @@ disagreement. Once the keys are aligned, the APIs can still agree on the same
 changed labels. A team approving a vocabulary change needs an authority outside
 the two returns. The existing Support label-count check is prior work.
 
-## T27 · Current author review copy
+## T38 · Current author review copy
+
+The [revision record](T38_REVISION.md) follows the [T37 independent agent
+audit](T37_AUDIT.md). The article asks which checks to use when migrating
+an Android classifier. The wrapper exposes −1 in its index field. Matching
+its verified tensor positions to Task indices resolves the apparent rank
+differences on gray. Both APIs can still agree at every index on a changed
+mapping. In the saved runs a reference lookup at the observed winner caught
+the change. This checks the name associated with an index, without judging
+the model's prediction.
+
+Section VI adds a [synthetic example](SCORE_ORDER.md#t37--what-does-checking-only-five-names-cover)
+with a shared edit outside the first five entries. Section VII identifies
+the existing Support tests that already check expected class indices, scores
+and names. The strict #770 collection failure, shared-launcher correction,
+private records and unsigned author decisions remain explicit.
+
+Use the [indexed T38 source and PDF](../../docs/CURRENT_MANUSCRIPT.json).
+Confirm the authors, byline and Codex disclosure, then repeat the
+[layout check](#rebuild-the-candidate). Both placeholder layouts have four
+pages including 21 references. The two tables match T27 exactly.
+
+## T27 · Previous author review copy
 
 This revision applies the [T26 review](T26_NOVELTY_SIGNIFICANCE.md) to the
-[indexed paper](../../docs/CURRENT_MANUSCRIPT.json). Its abstract and §IV
+[T27 source](https://github.com/lcresearch/landmark-metadata/blob/dba835c692c6381e2da7befaa9f6088154f5e89f/work/aist-review-20261215/manuscript/paper.tex). Its abstract and §IV
 compare the rows in Table I. For a fixed input, position, rank and index give
 the same three disagreement counts in all four successful conditions. The
 external reference separates the rotation from the controls.
@@ -87,7 +109,7 @@ checks for correspondence and expected names.
 | Evidence access | §VII identifies the public file checks and the private returns and traces required for Table I and failure inspection. The [T16 decision](../reviewer-package-20261218/RIGHTS_AND_ACCESS.md#local-retention-decision) still applies. |
 
 The [previous paper](https://github.com/lcresearch/landmark-metadata/blob/09785869d8c7ce19a298039bbfa82bee2e77c6fa/work/aist-review-20261215/manuscript/paper.tex)
-is the version described by the [T19 disclosure check](T19_VENUE.md#paper-and-author-checks).
+is the version described by the [19 December T19 check](https://github.com/lcresearch/landmark-metadata/blob/dba835c692c6381e2da7befaa9f6088154f5e89f/work/aist-review-20261215/T19_VENUE.md#paper-and-author-checks).
 T20 adds an acknowledgments section identifying OpenAI Codex, programming,
 execution and source inspection in §§II–V, analysis for both tables, drafting
 and revision of the abstract and §§I–VIII, and simulated reviews. The author
@@ -111,7 +133,7 @@ remain pending.
   21 labels agree with §V. No model ran during this revision.
 - Both table environments and all 21 bibliography entries are byte-identical
   to the previous source. The [index](../../docs/CURRENT_MANUSCRIPT.json)
-  retains this PDF identity under `previous_candidate`. Tables I and II appear on pages 2
+  retains the earlier PDF identity under `earlier_candidates`. Tables I and II appear on pages 2
   and 3. All fonts are embedded. A separate trial with four affiliation and
   contact lines below the placeholder also fit four pages. Recheck once the
   actual author layout is known.
@@ -145,7 +167,7 @@ Page references in the review table refer to that version.
 | Contribution beyond known checks | Abstract and §§I, IV lead with two ways an API comparison can mislead. Table I compares the same eight pairs three ways across APIs and checks each API against the reference. The post hoc readback uses existing P2 lists and the P3 reference. It adds no models or executions. |
 | Strong static baselines | [Table II](PACKAGE_CHECKS.md) compares SHA-256 of the complete model with the original and the ordered resource with the external strings. The restored package matches the strings but differs in eight timestamp bytes. The receiver of a new package must decide which changes to allow. |
 | Which operation fails | §§II–III give the generated call sequence and separate Task call, outer error and nested diagnosis. Table II separates resource length from getter access. The interpreter integrations still differ. |
-| Association and coverage | §§IV, VI spell out wrapper position, Task index, complete key sets, repeated names and background offset. They also explain how to report partial coverage. The example of exchanging names at two tied scores is hypothetical. We make no claim of superior detection for the observed rotation. |
+| Association and coverage | §§IV, VI spell out wrapper position, Task index, complete key sets, repeated names and background offset. They also explain how to report partial coverage. T38 uses an offline synthetic test to exchange two names below the first five ranks. We make no claim of superior detection for the observed rotation. |
 | Evidence access | The [guide](EVIDENCE.md) links a public source for the reference arithmetic and an offline reader for the saved returns. Public arithmetic cannot validate private device observations. Redistribution remains unresolved and the selected records stay local. |
 | Space and scope | §V retains #770 as a separate decoder-axis example, including the failed strict collection check. §VII treats preflight as a possible earlier check. It makes no new E5 effectiveness claim. The December reconstruction excluded Hand and external screening. Their historical results stay outside this candidate. |
 
