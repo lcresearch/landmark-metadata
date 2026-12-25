@@ -8,18 +8,28 @@ belongs in its work record and Git history.
 
 ## AIST short-paper candidate
 
+[T27](work/aist-review-20261215/README.md#t27--current-author-review-copy)
+applies [the merged review](https://github.com/lcresearch/landmark-metadata/pull/37).
+Use this [indexed source](docs/CURRENT_MANUSCRIPT.json) for author review.
+The same eight pairs show agreement on the top five labels across APIs
+and detection of rotation by checking the first label against the reference.
+The paper cites official tests, DLLens and the Android example's logging
+behavior. Both placeholder layouts fit four pages. Four saved reports matched
+their digests. No new inference, human sign-off or release of private data.
+Replace the placeholder, confirm the expanded Codex disclosure and rebuild
+with the final byline before submission.
+
 [T26](work/aist-review-20261215/T26_NOVELTY_SIGNIFICANCE.md) reviews the merged T20 paper.
 For each input the three cross-API counts are the same in all four paired
 conditions. The reference distinguishes rotation. Support already tests
-expected top-three indices, names and scores. Focus the revision on the
-choice of comparison key and expected names. The optional local four-page
-trial leaves the indexed draft unchanged. No new inference or human review.
+expected top-three indices, names and scores. The local trial explored the
+choice of comparison key and expected names. It left T20 unchanged.
 
 [T20](work/aist-review-20261215/README.md#t20--author-review-copy) revises
 the release checks and clarifies the separate evidence needed to compare
 classes and approve names. The owner identified OpenAI Codex and requested
 a placeholder byline with a reminder before submission. The acknowledgments
-describe the affected sections, tables and simulated reviews. Both the current
+describe the affected sections, tables and simulated reviews. Both the T20
 PDF and a separate five-line byline trial fit four pages with references.
 Rebuild after inserting the actual authors and confirming the disclosure.
 The index keeps the T17 review target separate. Saved-record checks matched

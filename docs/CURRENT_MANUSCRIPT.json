@@ -1,7 +1,7 @@
 {
   "repository_path": "work/aist-review-20261215/manuscript/paper.tex",
-  "sha256": "8cd6a7e59db39a3347076bf8c5a36e3499d0cf81d59674abb3ab08093dcfa2d0",
-  "bytes": 25101,
+  "sha256": "b3b794ac3909d172eb7ec71676e14a6e30ae03e95895b2411e017d9361731c59",
+  "bytes": 26075,
   "derived_from_repository_path": "research/20261004-p2-p3/manuscript/paper.tex",
   "derived_from_sha256": "118ccc9820454f8ac1d3b0416ba456401e5ef3f9e9d0199ba1c59991103ec5a9",
   "editorial_predecessor_companion": {
@@ -196,13 +196,13 @@
     "reviewed_baseline_pdf_sha256": "38f603ece8e30ffbc480bcb8b0daf26f028786f97531fad2ff3529ebcfbd20c9",
     "manuscript": {
       "path": "work/aist-review-20261215/manuscript/paper.tex",
-      "sha256": "8cd6a7e59db39a3347076bf8c5a36e3499d0cf81d59674abb3ab08093dcfa2d0",
-      "bytes": 25101
+      "sha256": "b3b794ac3909d172eb7ec71676e14a6e30ae03e95895b2411e017d9361731c59",
+      "bytes": 26075
     },
     "review": {
       "path": "work/aist-review-20261215/README.md",
-      "sha256": "62998dd776c65486dad989248802fa18685eb0002fe43589bf9d1aef88449180",
-      "bytes": 13707
+      "sha256": "6174a61149b5ad2e1771962818fd53f381d20bbbeee6a0e74577a27887866c49",
+      "bytes": 15957
     },
     "paired_guide": {
       "path": "work/aist-review-20261215/EVIDENCE.md",
@@ -223,8 +223,8 @@
     "paired_json_sha256": "fdfec03f33ab34a84aab785c4906f2e1198e37fe2dec5dc6dace6207fb742063",
     "new_android_or_model_inference": false,
     "post_hoc_saved_return_comparison": true,
-    "pdf_name": "aist-short-candidate-20261219-t20.pdf",
-    "pdf_sha256": "ec9a195337e81234a321aab1a79cf703c05706e704399c252579ccdf9c73322b",
+    "pdf_name": "aist-short-candidate-20261225-t27.pdf",
+    "pdf_sha256": "df5148a9d06732fd2fd2f54afd663b865d18db5618b8835ee2ac39aeca6ae358",
     "pdf_pages": 4,
     "author_block": "placeholder",
     "human_verification": "PENDING",
@@ -248,11 +248,11 @@
     },
     "stream_json_sha256": "e418557147b1c92e32f04077e57a267e8876d6209c3dcea1e07a0e105bc0de9d",
     "previous_candidate": {
-      "commit": "09785869d8c7ce19a298039bbfa82bee2e77c6fa",
-      "source_sha256": "afb5062f8492dd1f74172a0a7592048edd6b0b8c196aef278b8fddfbeb86ee26",
-      "source_bytes": 25370,
-      "pdf_name": "aist-short-candidate-20261218-t10-t11.pdf",
-      "pdf_sha256": "41f19f1ad8fa1b7d7e5864c02f77c85cc3dc51803ed4ecf38e67c432248da05f"
+      "commit": "0d0bf8ffb13b261ef92b00994d0a842bf6e29cd6",
+      "source_sha256": "8cd6a7e59db39a3347076bf8c5a36e3499d0cf81d59674abb3ab08093dcfa2d0",
+      "source_bytes": 25101,
+      "pdf_name": "aist-short-candidate-20261219-t20.pdf",
+      "pdf_sha256": "ec9a195337e81234a321aab1a79cf703c05706e704399c252579ccdf9c73322b"
     },
     "earlier_candidates": [
       {
@@ -296,6 +296,13 @@
         "source_bytes": 25333,
         "pdf_name": "aist-short-candidate-20261218-t08-t09.pdf",
         "pdf_sha256": "c4bf048fbca8ab7f4197c7e3c6ab3a1ca9bcfe13cf2b7b84a21a387f397f90cd"
+      },
+      {
+        "commit": "09785869d8c7ce19a298039bbfa82bee2e77c6fa",
+        "source_sha256": "afb5062f8492dd1f74172a0a7592048edd6b0b8c196aef278b8fddfbeb86ee26",
+        "source_bytes": 25370,
+        "pdf_name": "aist-short-candidate-20261218-t10-t11.pdf",
+        "pdf_sha256": "41f19f1ad8fa1b7d7e5864c02f77c85cc3dc51803ed4ecf38e67c432248da05f"
       }
     ],
     "score_order": {
@@ -428,10 +435,39 @@
         "pages_including_references": 4,
         "final_author_block_checked": false
       }
+    },
+    "t26_review": {
+      "report": {
+        "path": "work/aist-review-20261215/T26_NOVELTY_SIGNIFICANCE.md",
+        "sha256": "ee5dc6096ca9fedf709f1ce089dadb972f7a11123a95167ac76074657ab003a3",
+        "bytes": 9528
+      },
+      "reviewed_commit": "0d0bf8ffb13b261ef92b00994d0a842bf6e29cd6",
+      "source_sha256": "8cd6a7e59db39a3347076bf8c5a36e3499d0cf81d59674abb3ab08093dcfa2d0",
+      "pdf_sha256": "ec9a195337e81234a321aab1a79cf703c05706e704399c252579ccdf9c73322b",
+      "review_merge_commit": "02f444edfaf38b19610120afaa98634117ec6fc9",
+      "human_verification": "PENDING"
+    },
+    "t27_revision": {
+      "date_utc": "2026-12-25",
+      "status": "PENDING_FINAL_BYLINE_AND_AUTHOR_REVIEW",
+      "ai_system": "OpenAI Codex",
+      "acknowledgments": "Updated example, source and literature review scope for author confirmation",
+      "submission_made": false,
+      "new_android_or_model_inference": false,
+      "saved_report_digests_matched": 4,
+      "table_sources_unchanged_from_t20": true,
+      "bibliography_entries": 21,
+      "unique_pdf_urls_matched_to_source": 26,
+      "layout_trial": {
+        "placeholder_lines": 5,
+        "pages_including_references": 4,
+        "final_author_block_checked": false
+      }
     }
   },
-  "base_commit": "09785869d8c7ce19a298039bbfa82bee2e77c6fa",
-  "feature_branch": "codex/t20-aist-revision",
+  "base_commit": "02f444edfaf38b19610120afaa98634117ec6fc9",
+  "feature_branch": "codex/t27-aist-release-tests",
   "new_android_or_model_inference": false,
   "december_baseline": {
     "manuscript": {
