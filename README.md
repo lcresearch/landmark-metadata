@@ -2,7 +2,7 @@
 
 Source repository for **Testing Android Classifier Labels Beyond Inference and Cross-API Agreement**.
 
-## Current state — 19 December 2026 UTC
+## Current state — 25 December 2026 UTC
 
 The [AIST short-paper candidate](work/aist-review-20261215/manuscript/paper.tex)
 compares the saved Android lists by position, [score rank](work/aist-review-20261215/SCORE_ORDER.md)
@@ -11,6 +11,11 @@ left four unequal labels at tied scores. Matching by index resolved all four.
 After rotation, both APIs agreed by index while each differed from the external
 order at 999 positions. This post hoc comparison follows the [candidate reviews
 and H4/H5 audit](work/aist-review-20261215/REVIEW_20261216.md). Author review is pending.
+
+The [25 December novelty and significance review](work/aist-review-20261215/T26_NOVELTY_SIGNIFICANCE.md)
+compares the result with official tests and prior differential testing.
+It recommends three edits for author consideration. The indexed T20 paper
+remains the review copy.
 
 The [AIST short-paper call](work/aist-review-20261215/T19_VENUE.md)
 lists **4 February 2027** for submission. The cutoff time and zone, portal,

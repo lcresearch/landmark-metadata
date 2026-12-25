@@ -1,12 +1,19 @@
 # Project continuation
 
-Current as of 19 December 2026 UTC. Read [TODO](TODO.md),
+Current as of 25 December 2026 UTC. Read [TODO](TODO.md),
 [decisions](docs/DECISIONS.md) and [repository policy](AGENTS.md) before work.
 Use the [repository map](docs/REPOSITORY_CLEANUP.md) to distinguish maintained
 code from preserved snapshots. This file summarizes current state; dated detail
 belongs in its work record and Git history.
 
 ## AIST short-paper candidate
+
+[T26](work/aist-review-20261215/T26_NOVELTY_SIGNIFICANCE.md) reviews the merged T20 paper.
+For each input the three cross-API counts are the same in all four paired
+conditions. The reference distinguishes rotation. Support already tests
+expected top-three indices, names and scores. Focus the revision on the
+choice of comparison key and expected names. The optional local four-page
+trial leaves the indexed draft unchanged. No new inference or human review.
 
 [T20](work/aist-review-20261215/README.md#t20--author-review-copy) revises
 the release checks and clarifies the separate evidence needed to compare

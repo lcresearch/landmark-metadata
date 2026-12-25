@@ -1,11 +1,11 @@
 # Current research TODO
 
-Updated 19 December 2026 UTC. This is the single active checklist.
+Updated 25 December 2026 UTC. This is the single active checklist.
 Start with [MEMORY](MEMORY.md) and follow [AGENTS](AGENTS.md).
 
 ## Submission tasks
 
-Keep each T number after completion. Assign new tasks from T26 onward.
+Keep each T number after completion. Assign new tasks from T27 onward.
 P0–P4 denote priority here. P in the study denotes preservation.
 
 ### P0 · Fix the review target
@@ -36,9 +36,10 @@ P0–P4 denote priority here. P in the study denotes preservation.
 ### P3 · Prepare the submission
 
 - [x] **T17** Run the [paper-only AIST review](work/aist-review-20261215/T17_REVIEW.md) on the four-page T10–T11 PDF. Three fresh AI sessions gave weak accepts. The report distinguishes proposed edits from the unchanged reviewed paper.
+- [x] **T26** Recheck [novelty and practical significance](work/aist-review-20261215/T26_NOVELTY_SIGNIFICANCE.md) against official tests, differential testing and the eight saved pairs. The local editorial trial fits four pages. The indexed T20 draft is unchanged.
 - [ ] **T18** Obtain human decisions on [H1–H7](work/rebuild-20261215/ARTIFACT_HANDOFF.md). Start with H4 and H5. Inspect the shared launcher and separate #770 configuration. Record the reviewed digests, evidence, scope and date.
 - [ ] **T19** [Checked AIST on 19 December](work/aist-review-20261215/T19_VENUE.md). Submission is due 4 February 2027. Confirm the portal, cutoff time and zone, workshop day, eligible author pass, price and registration deadline. Plan for one author to attend and present in person.
-- [ ] **T20** [Revised the paper and checked four pages](work/aist-review-20261215/README.md#t20--author-review-copy) with a placeholder byline and Codex acknowledgments. Before submission, replace the placeholder with confirmed author names in order, affiliations, cities, countries and contact details. Confirm disclosure wording, rebuild and check the final four pages. Record the final TeX and PDF hashes.
+- [ ] **T20** [Revised the paper and checked four pages](work/aist-review-20261215/README.md#t20--author-review-copy) with a placeholder byline and Codex acknowledgments. Consider the [T26 edits](work/aist-review-20261215/T26_NOVELTY_SIGNIFICANCE.md) before final layout. Before submission, replace the placeholder with confirmed author names in order, affiliations, cities, countries and contact details. Confirm disclosure wording, rebuild and check the final four pages. Record the final TeX and PDF hashes.
 - [ ] **T21** Obtain final author approval and submit.
 
 ### P4 · Optional research after the short paper
