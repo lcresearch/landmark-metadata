@@ -46,13 +46,19 @@ T15 rights review. The Table I ZIP stays local under T16.
 ## AIST short-paper candidate
 
 Use this [indexed source](docs/CURRENT_MANUSCRIPT.json) for author review.
-[T38](work/aist-review-20261215/README.md#t38--current-author-review-copy)
+[T40](work/aist-review-20261215/README.md#t40--current-author-review-copy)
+adds the fixed comparison to Table I. The original ZIP, read with the
+[additional comparison](work/aist-review-20261215/README.md#check-the-new-column-from-the-small-private-zip),
+gave the same counts as the full private archive. The frozen reader predates
+the new column.
+Both trial layouts fit four pages. Verify H4 and H5, replace the byline
+and confirm the Codex disclosure before the final build.
+
+[T38](work/aist-review-20261215/README.md#t38--previous-author-review-copy)
 separates how to match categories during migration from how to choose
 expected names. A fresh simulated reviewer of the final PDF leaned weak
 accept. Modest novelty and private device records remain concerns. The two
-tables are unchanged. Both placeholder layouts fit four pages. Start author
-review at [H4 and H5](work/rebuild-20261215/ARTIFACT_HANDOFF.md), replace the
-placeholder byline and confirm the disclosure before the final build.
+tables in T38 match T27. The [author form](work/rebuild-20261215/ARTIFACT_HANDOFF.md) remains unsigned.
 
 [T27](work/aist-review-20261215/README.md#t27--previous-author-review-copy)
 applies [the merged review](https://github.com/lcresearch/landmark-metadata/pull/37).
