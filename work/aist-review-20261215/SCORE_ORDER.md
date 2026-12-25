@@ -107,3 +107,35 @@ These tests cover distinct scores, tied ranks in matching and reversed
 order, duplicate labels and multiplicity, decimal rounding, signed zeros,
 malformed records and mixed collection files. They exercise the reader.
 Only a readback with the pinned archive verifies the device observations.
+
+## T37 · What does checking only five names cover?
+
+Run this example from the repository root with Python 3.11 or newer. It
+uses the same comparison function as Table I with artificial lists. It
+needs no model, private archive, third-party Python package or network.
+
+```sh
+python3 -B tests/test_aist_score_order.py -v SyntheticLabelTest
+```
+
+The [two tests](../../tests/test_aist_score_order.py) specify an expected
+sequence of 1,000 unique strings, `name-0` through `name-999`. The scores
+in tensor order start at 6, 7, 5, 4, 3, 2, 2 and continue decreasing by one.
+The wrapper list starts in tensor order. Stable sorting puts indices
+1, 0, 2, 3, 4, 5, 6 first. The Task fixture lists 1, 0, 2, 3, 4, 6, 5.
+Only the tied indices 5 and 6 differ after sorting. The expected names
+stay fixed when both fixtures receive the same edit.
+
+| Shared names | Unequal between lists by position / rank / index | Unequal to expected names at first five ranked indices per list | Unequal to expected names at all indices per list |
+|---|---:|---:|---:|
+| Original | 4 / 2 / 0 | 0 | 0 |
+| Rotate all names one place left | 4 / 2 / 0 | 5 | 1,000 |
+| Exchange names at indices 5 and 6 | 4 / 2 / 0 | 0 | 2 |
+
+The third row starts from the original. The swap is outside the first five
+ranks, so even checking those five against the reference misses it. Checking
+all names against the fixed sequence detects both changes. The [one-sided
+swap](../../tests/test_aist_score_order.py#L95-L102) above changes only one
+list and therefore produces a different result. These fixtures illustrate
+coverage of the comparison logic. The Android observations used a vocabulary
+with duplicates and no below-cutoff swap.

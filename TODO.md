@@ -5,7 +5,7 @@ Start with [MEMORY](MEMORY.md) and follow [AGENTS](AGENTS.md).
 
 ## Submission tasks
 
-Keep each T number after completion. Assign new tasks from T37 onward.
+Keep each T number after completion. Assign new tasks from T39 onward.
 P0–P4 denote priority here. P in the study denotes preservation.
 
 ### P0 · Fix the review target
@@ -38,8 +38,10 @@ P0–P4 denote priority here. P in the study denotes preservation.
 - [x] **T17** Run the [paper-only AIST review](work/aist-review-20261215/T17_REVIEW.md) on the four-page T10–T11 PDF. Three fresh AI sessions gave weak accepts. The report distinguishes proposed edits from the unchanged reviewed paper.
 - [x] **T26** Recheck [novelty and practical significance](work/aist-review-20261215/T26_NOVELTY_SIGNIFICANCE.md) against official tests, differential testing and the eight saved pairs. The trial left the T20 draft unchanged.
 - [x] **T27** Apply [T26](work/aist-review-20261215/T26_NOVELTY_SIGNIFICANCE.md) to the [current four-page paper](work/aist-review-20261215/README.md#t27--current-author-review-copy). Separate rank agreement from checking expected names. Update the diagnostic example, nearest comparisons, Codex disclosure and manuscript index.
+- [x] **T37** [Audit the T27 paper independently](work/aist-review-20261215/T37_AUDIT.md), compare the closest official tests, and publish two synthetic regressions with no private inputs. Both tables reproduced. Two simulated reviews raised novelty and access concerns.
+- [ ] **T38** Revise the paper around the choice of comparison key and expected names. Include the synthetic coverage example, preserve evidence limits and recheck the rendered draft.
 - [ ] **T18** Obtain human decisions on [H1–H7](work/rebuild-20261215/ARTIFACT_HANDOFF.md). Start with H4 and H5. Inspect the shared launcher and separate #770 configuration. Record the reviewed digests, evidence, scope and date.
-- [ ] **T19** [Checked AIST on 19 December](work/aist-review-20261215/T19_VENUE.md). Submission is due 4 February 2027. Confirm the portal, cutoff time and zone, workshop day, eligible author pass, price and registration deadline. Plan for one author to attend and present in person.
+- [ ] **T19** [Rechecked AIST on 25 December](work/aist-review-20261215/T19_VENUE.md). Submission is due 4 February 2027. Confirm the portal, cutoff time and zone, workshop day, eligible author pass, price and registration deadline. Plan for one author to attend and present in person.
 - [ ] **T20** The [current paper](work/aist-review-20261215/README.md#t27--current-author-review-copy) retains the placeholder byline and draft Codex acknowledgments. Before submission, replace the placeholder with confirmed author names in order, affiliations, cities, countries and contact details. Confirm disclosure wording, rebuild and check the final four pages. Record the final TeX and PDF hashes.
 - [ ] **T21** Obtain final author approval and submit.
 
