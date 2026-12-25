@@ -5,7 +5,7 @@ Start with [MEMORY](MEMORY.md) and follow [AGENTS](AGENTS.md).
 
 ## Submission tasks
 
-Keep each T number after completion. Assign new tasks from T28 onward.
+Keep each T number after completion. Assign new tasks from T37 onward.
 P0–P4 denote priority here. P in the study denotes preservation.
 
 ### P0 · Fix the review target
@@ -49,6 +49,18 @@ P0–P4 denote priority here. P in the study denotes preservation.
 - [ ] **T23** Investigate distinct natural cases under the stopping rules below.
 - [ ] **T24** Assess a consumer-specific extension to E5. Keep preflight ancillary in this paper.
 - [ ] **T25** Consider another framework or runtime.
+
+## Repository review and follow-up
+
+- [x] **T28** [Review the repository after #38](docs/T28_REPOSITORY_REVIEW.md). Recheck public inputs, local evidence, synthetic counterexamples and paper layout. Keep H1–H7 unsigned.
+- [ ] **T29** Require full stream coverage and consistent exception headers, frames and causes in the Table I readers. Add negative tests and recheck sealed records.
+- [ ] **T30** Check P2 cleanup, installation and instrumentation completion against the command records. Test contradictory logs.
+- [ ] **T31** Give separate execution and reader checkout commands, preserve the old P2 failure and document continuation. Redirect historical human audit entries and clarify returned label terminology.
+- [ ] **T32** Before repackaging, reject noncanonical DeepLab paths and fail archive verification when the manifest is missing.
+- [ ] **T33** Before fresh collection, recover completed E1/E2 attempts after interrupted promotion. Test recovery and the stage chronology.
+- [ ] **T34** Guard generation and source equality against unsuccessful or empty output. Preserve historical producer bytes.
+- [ ] **T35** Compare Task order on validated float32 values in both readers. Add a decimal tie regression.
+- [ ] **T36** Test temporary storage under the workspace, quoted staging paths and deterministic extra-JAR order.
 
 ## Completed reconstruction and reviews
 
