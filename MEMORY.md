@@ -6,6 +6,20 @@ Use the [repository map](docs/REPOSITORY_CLEANUP.md) to distinguish maintained
 code from preserved snapshots. This file summarizes current state; dated detail
 belongs in its work record and Git history.
 
+## Independent review and handoff
+
+[T37](work/aist-review-20261215/T37_AUDIT.md) checked T27 against the original
+streams and official tests. Both simulated reviews leaned weak reject over
+novelty and private evidence. All table cells were reproduced. Two new
+[synthetic checks](work/aist-review-20261215/SCORE_ORDER.md#t37--what-does-checking-only-five-names-cover)
+demonstrate the limits of agreement and top-five checks offline. T19 remains
+open. Use the reviewer findings for T38.
+
+The owner authorized continued independent agent review, revisions and
+squash merging of verified paper-project PRs on 25 December. Keep the
+PR-only workflow. Recheck the exact head and base and the final tree.
+Keep authorship, permissions, human sign-off and submission with the authors.
+
 ## Repository review
 
 [T29–T36](docs/T29_T36_REPAIRS.md) address the [T28 review](docs/T28_REPOSITORY_REVIEW.md)

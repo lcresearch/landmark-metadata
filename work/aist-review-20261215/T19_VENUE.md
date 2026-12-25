@@ -1,6 +1,6 @@
 # T19 · AIST 2027 short-paper requirements
 
-Checked 19 December 2026 UTC · [Workshop call](https://conf.researchr.org/home/icst-2027/aist-2027#call-Call-for-Papers) · [Candidate](manuscript/paper.tex) · [Earlier check](../rebuild-20261215/venue.md)
+Rechecked 25 December 2026 UTC · [Workshop call](https://conf.researchr.org/home/icst-2027/aist-2027#call-Call-for-Papers) · [Candidate](manuscript/paper.tex) · [Earlier check](../rebuild-20261215/venue.md)
 
 **Keep preparing a short paper. T19 remains open.** The call gives a
 submission date of **4 February 2027**. The cutoff time and zone, live
@@ -47,7 +47,7 @@ workshop chairs. The ICST research track has its own submission process.
   reviewers consider relevance, originality and discussion potential.
   Submissions must be original, unpublished and free of concurrent submission.
   The call states that accepted papers will appear in ICST proceedings.
-- **T20 needs a fuller AI disclosure.** Section VII currently says “AI assisted programming, analysis and writing.” The [IEEE conference submission
+- **T20 awaits author confirmation.** The acknowledgments now identify OpenAI Codex, the affected sections and tables, and simulated reviews. The [IEEE conference submission
   policies](https://conferences.ieeeauthorcenter.ieee.org/author-ethics/guidelines-and-policies/submission-policies/)
   and [PSPB Operations Manual](https://pspb.ieee.org/images/files/PSPB/opsmanual.pdf)
   (25 June 2026, §8.2.1.B.10, pp. 106–107) require an acknowledgments section
@@ -55,10 +55,11 @@ workshop chairs. The ICST research track has its own submission process.
   content. Confirm the actual usage with the authors and check accuracy,
   attribution and references. The [authorship criteria](https://conferences.ieeeauthorcenter.ieee.org/author-ethics/ethical-requirements/)
   require human contributions and approval.
-- The manuscript source is public. Check prior dissemination and IEEE's
-  electronic posting guidance at T21, including any submission notice
-  applicable to preprints. The workshop call gives no specific rule for
-  GitHub source. No submission has been made.
+- The manuscript source is public. At T21 inventory posted copies and check
+  the IEEE submission policy (§3) and posting guidance (§8.1.9 of the manual).
+  Confirm how they apply to GitHub TeX, including any first-screen notice at
+  submission. The workshop call gives no specific rule for GitHub source.
+  No submission has been made.
 - The workshop call did not establish an attachment channel. The
   [ICST artifact track](https://conf.researchr.org/track/icst-2027/icst-2027-artifact-evaluation)
   limits eligibility to accepted Research track papers. Keep the

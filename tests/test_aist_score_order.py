@@ -161,5 +161,49 @@ class ScoreOrderTest(unittest.TestCase):
                 score_order.review(archive)
 
 
+class SyntheticLabelTest(unittest.TestCase):
+    """Both APIs use the same artificial names. No model or Android records are needed."""
+
+    reference = tuple(f'name-{i}' for i in range(SIZE))
+
+    def check_mapping(self, names, differences, top_five_differences):
+        wrapper, heads, raw, _ = fixture([6, 7, 5, 4, 3, 2, 2], [1, 0, 2, 3, 4, 6, 5])
+        task = heads[0]['categories']
+        for w, t in zip(wrapper, task, strict=True):
+            w['label'] = names[w['list_position']]
+            t['label'] = names[t['category_index_field']]
+
+        result = score_order.compare_ranks(wrapper, heads, raw, self.reference)
+        self.assertEqual(result['iteration_label_differences'], 4)
+        self.assertEqual(result['sorted_label_differences'], 2)
+        self.assertEqual(result['ranks_with_different_labels'], [5, 6])
+        self.assertEqual(result['ranks_with_different_indices'], [5, 6])
+        self.assertEqual(result['aligned_label_differences'], 0)
+        self.assertEqual(result['sorted_score_word_differences'], 0)
+        self.assertEqual(result['aligned_score_word_differences'], 0)
+        self.assertEqual(result['wrapper_reference_differences'], differences)
+        self.assertEqual(result['task_reference_differences'], differences)
+
+        ranked = sorted(wrapper, key=score_order.score, reverse=True)
+        top_keys = [1, 0, 2, 3, 4]
+        self.assertEqual([w['list_position'] for w in ranked], [*top_keys, 5, 6, *range(7, SIZE)])
+        self.assertEqual([t['category_index_field'] for t in task],
+                         [*top_keys, 6, 5, *range(7, SIZE)])
+        for entries in (ranked, task):
+            wrong = sum(entries[r]['label'] != self.reference[i] for r, i in enumerate(top_keys))
+            self.assertEqual(wrong, top_five_differences)
+
+    def test_shared_rotation_preserves_cross_api_counts(self):
+        self.check_mapping(self.reference, differences=0, top_five_differences=0)
+        rotated = self.reference[1:] + self.reference[:1]
+        self.check_mapping(rotated, differences=SIZE, top_five_differences=5)
+
+    def test_shared_swap_preserves_all_five_expected_names(self):
+        self.check_mapping(self.reference, differences=0, top_five_differences=0)
+        swapped = list(self.reference)
+        swapped[5], swapped[6] = swapped[6], swapped[5]
+        self.check_mapping(swapped, differences=2, top_five_differences=0)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -139,8 +139,8 @@
   },
   "venue": {
     "path": "work/aist-review-20261215/T19_VENUE.md",
-    "sha256": "3ce80ac45d00da0f2b5deedb15ecf1d31c26fc1ca6c07e98157105ee0d0b4fd3",
-    "bytes": 6731
+    "sha256": "37aed4ec17d7ee7ef1c9fc5d2d77cb3ab667d73f614a2d58454316d758a68c38",
+    "bytes": 6834
   },
   "pr_base": "main",
   "merge_policy": "PR only. Explicit authorization required to squash and merge.",
@@ -313,8 +313,8 @@
       "scope": "Post hoc Table I rank comparison of eight saved P2 pairs. Stable descending wrapper float32 order against the actual Task return.",
       "guide": {
         "path": "work/aist-review-20261215/SCORE_ORDER.md",
-        "sha256": "2572d80f13c6fc11cd8b7c7639dc3c9dd7ff9b43f239d60fee18ad3ffd6633b3",
-        "bytes": 5629
+        "sha256": "da9afb0d564321cb8cdc0593dcd79de84a6357faab26ef0045d63ae8b74f4e69",
+        "bytes": 7318
       },
       "reader": {
         "path": "work/aist-review-20261215/score_order.py",
@@ -323,8 +323,8 @@
       },
       "regression_tests": {
         "path": "tests/test_aist_score_order.py",
-        "sha256": "cdbdc1f21661911e921e32aed0eddb481a88b6e32b39ac8aca2e4035862a6485",
-        "bytes": 8340
+        "sha256": "9b8562471b104332ea39b04058dbff24d938cdb2fd9f2c7cb3ebaf505bd296d5",
+        "bytes": 10740
       },
       "json_sha256": "bda0ad281a3ebb379526aa83f73a25c0cd91abdd0ec4a3b11d0e05ea3de60381"
     },
@@ -406,7 +406,7 @@
       "human_verification": "PENDING"
     },
     "t19_venue_check": {
-      "checked_utc": "2026-12-19",
+      "checked_utc": "2026-12-25",
       "status": "PARTIAL",
       "working_target": "AIST 2027 Short Papers",
       "call_url": "https://conf.researchr.org/home/icst-2027/aist-2027#call-Call-for-Papers",
@@ -468,6 +468,20 @@
         "pages_including_references": 4,
         "final_author_block_checked": false
       }
+    },
+    "t37_review": {
+      "review": {
+        "path": "work/aist-review-20261215/T37_AUDIT.md",
+        "bytes": 5300,
+        "sha256": "6bc2ed336e01d74b61780a6ebb69781c85cc4f6a280f64686af723ecbfba5bbc"
+      },
+      "reviewed_commit": "dba835c692c6381e2da7befaa9f6088154f5e89f",
+      "source_sha256": "b3b794ac3909d172eb7ec71676e14a6e30ae03e95895b2411e017d9361731c59",
+      "pdf_sha256": "df5148a9d06732fd2fd2f54afd663b865d18db5618b8835ee2ac39aeca6ae358",
+      "simulated_reviews": 2,
+      "human_verification": "PENDING",
+      "new_android_or_model_inference": false,
+      "synthetic_checks": "tests/test_aist_score_order.py SyntheticLabelTest"
     }
   },
   "base_commit": "02f444edfaf38b19610120afaa98634117ec6fc9",
