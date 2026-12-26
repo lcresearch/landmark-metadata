@@ -205,5 +205,26 @@ class SyntheticLabelTest(unittest.TestCase):
         self.check_mapping(swapped, differences=2, top_five_differences=0)
 
 
+class TiedNameTest(unittest.TestCase):
+    def test_reversed_ties_can_flag_agreement_and_hide_a_swap(self):
+        # Stable wrapper order starts 1, 2, 4, 0, 3, 5. Reverse both ties in Task.
+        wrapper, heads, raw, names = fixture([2, 4, 3, 2, 3, 1], [1, 4, 2, 3, 0, 5])
+        edited = [dict(entry) for entry in wrapper]
+        for i, j in [(2, 4), (0, 3)]:
+            edited[i]['label'], edited[j]['label'] = names[j], names[i]
+
+        for entries, by_rank, by_index in [(wrapper, 4, 0), (edited, 0, 4)]:
+            with self.subTest(swapped=entries is edited):
+                r = score_order.compare_ranks(entries, heads, raw, names)
+                self.assertEqual(r['sorted_label_differences'], by_rank)
+                self.assertEqual(r['aligned_label_differences'], by_index)
+                self.assertEqual(r['wrapper_reference_differences'], by_index)
+                self.assertEqual(r['task_reference_differences'], 0)
+                self.assertEqual(r['ranks_with_different_indices'], [1, 2, 3, 4])
+                self.assertEqual(r['aligned_score_word_differences'], 0)
+                self.assertEqual(r['sorted_score_word_differences'], 0)
+                self.assertTrue(r['score_word_label_multisets_equal'])
+
+
 if __name__ == '__main__':
     unittest.main()
