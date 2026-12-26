@@ -5,7 +5,7 @@ Start with [MEMORY](MEMORY.md) and follow [AGENTS](AGENTS.md).
 
 ## Submission tasks
 
-Keep each T number after completion. Assign new tasks from T42 onward.
+Keep each T number after completion. Assign new tasks from T43 onward.
 P0–P4 denote priority here. P in the study denotes preservation.
 
 ### P0 · Fix the review target
@@ -43,6 +43,7 @@ P0–P4 denote priority here. P in the study denotes preservation.
 - [x] **T39** [Reproduce three Table II rows, graph preservation and Java generation from public files](work/aist-review-20261215/PUBLIC_CHECKS.md). Probe the real decoder with synthetic scores. Cross-check pre-inference label counts and [keep either API on the original package](work/aist-review-20261215/FIXED_BASELINE.md) using recorded returns.
 - [x] **T40** [Revise the migration comparison](work/aist-review-20261215/README.md#t40--previous-author-review-copy). Compare both APIs on the candidate with either API held on the original. Separate public JVM checks from the Android evidence and verify both four-page trial layouts.
 - [x] **T41** [Revise the prose and check the research citations](work/aist-review-20261215/README.md#t41--current-author-review-copy). Trace the examples in the saved lists, separate the harness sort from Task order, and verify both tables, links and four-page layouts.
+- [ ] **T42** Revise the paper after reviewing the two tied pairs. The [offline regression](tests/test_aist_score_order.py#L208) uses invented scores and names. Run `python3 -B tests/test_aist_score_order.py -v TiedNameTest` to check the rank and index comparisons.
 - [ ] **T18** Obtain human decisions on [H1–H7](work/rebuild-20261215/ARTIFACT_HANDOFF.md). Start with H4 and H5. Inspect the shared launcher and separate #770 configuration. Record the reviewed digests, evidence, scope and date.
 - [ ] **T19** [Rechecked AIST on 25 December](work/aist-review-20261215/T19_VENUE.md). Submission is due 4 February 2027. Confirm the portal, cutoff time and zone, workshop day, eligible author pass, price and registration deadline. Plan for one author to attend and present in person.
 - [ ] **T20** The [current paper](work/aist-review-20261215/README.md#t41--current-author-review-copy) retains the placeholder byline and draft Codex acknowledgments. Before submission, replace the placeholder with confirmed author names in order, affiliations, cities, countries and contact details. Confirm disclosure wording, rebuild and check the final four pages. Record the final TeX and PDF hashes.

@@ -344,8 +344,8 @@
       },
       "regression_tests": {
         "path": "tests/test_aist_score_order.py",
-        "sha256": "9b8562471b104332ea39b04058dbff24d938cdb2fd9f2c7cb3ebaf505bd296d5",
-        "bytes": 10740
+        "sha256": "bd6d5f72a942000bc90b5ac92d9bbfdd75614a4d966866ba2c9fa5acaed1b5a0",
+        "bytes": 11984
       },
       "json_sha256": "bda0ad281a3ebb379526aa83f73a25c0cd91abdd0ec4a3b11d0e05ea3de60381"
     },
