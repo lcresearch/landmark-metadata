@@ -4,18 +4,19 @@ Source repository for **Testing Label Preservation Across Android Classifier API
 
 ## Current state — 26 December 2026 UTC
 
-The [T41 paper](work/aist-review-20261215/README.md#t41--current-author-review-copy)
-opens with output 904. Both APIs returned “window screen” on the original
-package and “window shade” after rotation. The [source notes](work/aist-review-20261215/README.md#research-and-primary-sources)
+The [T42 paper](work/aist-review-20261215/README.md#t42--current-author-review-copy)
+examines a test for an API migration that should preserve the label at each
+class index. On gray, a rank comparison flagged four differences when the
+names agreed by index. After we exchanged the names within two ties in an
+offline copy, the rank comparison flagged none. [Run the synthetic test](work/aist-review-20261215/README.md#when-the-rank-check-misses-both-swaps)
+without Android or private records. The [source notes](work/aist-review-20261215/README.md#research-and-primary-sources)
 link the migration question to earlier work on mobile deployment faults
 and differential testing.
 
 The [AIST short-paper candidate](work/aist-review-20261215/manuscript/paper.tex)
 compares the saved Android lists by position, [score rank](work/aist-review-20261215/SCORE_ORDER.md)
-and [class index](work/aist-review-20261215/EVIDENCE.md). On gray, sorting
-left four unequal labels at tied scores. Matching by index resolved all four.
-After rotation, both APIs agreed by index while each differed from the external
-order at 999 positions. This post hoc comparison follows the [candidate reviews
+and [class index](work/aist-review-20261215/EVIDENCE.md). After rotation,
+both APIs agreed by index while each differed from the external order at 999 positions. This post hoc comparison follows the [candidate reviews
 and H4/H5 audit](work/aist-review-20261215/REVIEW_20261216.md). Author review is pending.
 
 [Run the public checks without Android](work/aist-review-20261215/PUBLIC_CHECKS.md)

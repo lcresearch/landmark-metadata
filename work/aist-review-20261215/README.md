@@ -7,7 +7,122 @@ and the [unsigned H1–H7 checklist](../rebuild-20261215/ARTIFACT_HANDOFF.md).
 The review table below covers the 15 December baseline. The
 [second round and technical audit](REVIEW_20261216.md) predate this revision.
 
-## T41 · Current author review copy
+## T42 · Current author review copy
+
+[Testing Label Preservation Across Android Classifier APIs](manuscript/paper.tex)
+asks how to compare results when an API migration must preserve the name
+at each class index. Here, classes with equal scores may change rank.
+The wrapper's category index field is −1. Save list positions before
+sorting and pair them with Task's class indices. Compare names with a
+previous release for continuity, or with the publisher-linked list to
+check the published strings. The two APIs can agree on a changed file.
+
+The [execution record](https://github.com/lcresearch/landmark-metadata/blob/71cdca0386fd0fdaf9e16bae9caba5c0f216c43c/work/rebuild-20261215/README.md#L180-L189)
+resolves a timing error in T41. The ten paired APKs were built and frozen
+before classifier instrumentation. We ran them after the eight wrapper APKs
+and their replays. The [harness](../../experiment/p2/ContractInstrumentation.java#L80-L94)
+used package-private access for the raw wrapper tensor and a public getter
+for the categories. Class index 904 belongs to output tensor 0.
+
+Table II keeps population ($S$), decoder compatibility ($D$) and reference
+agreement ($I$) separate. Preservation ($P$) remains a check on the
+intervention in Section II. Both numbered tables and the Codex disclosure
+match T41 byte for byte.
+The [index](../../docs/CURRENT_MANUSCRIPT.json) identifies the four-page PDF.
+The five-line author trial also fits four pages. All 34 distinct external PDF
+links match the source. The [nine papers and six primary source groups](#research-and-primary-sources)
+support the same claims as in T41. Independent agent checks leave
+[human verification](#author-decisions-before-submission) open.
+
+### When the rank check misses both swaps
+
+We chose both pairs **after** seeing the [ties on gray](SCORE_ORDER.md#results-from-the-sealed-lists).
+Starting from the original package, we copied the saved wrapper return in
+memory and exchanged only the names at 133 and 788, and at 828 and 925.
+Task returned both pairs in the reverse of the wrapper's stable score order.
+After the swaps, names at each rank matched even though the class indices
+at those four ranks still differed. The exact multiset of score words and
+names stayed the same.
+
+| Comparison with the untouched Task list | Unequal names by rank | Unequal names by class index | Unequal score words by either method |
+|---|---:|---:|---:|
+| Original wrapper return | 4 | 0 | 0 |
+| Edited wrapper copy | 0 | 4 | 0 |
+
+Table I uses the original observations throughout. This example changed
+no files or Android results. A separate agent checked the same calculation
+from the full focal archive. Both routes use the same run. The tie order
+in other configurations may differ.
+
+Run the [synthetic regression](../../tests/test_aist_score_order.py#L208)
+from the repository root with Python 3.11 or later. It uses invented names
+and scores with two reversed ties at different positions from the device case.
+
+```sh
+python3 -B tests/test_aist_score_order.py -v TiedNameTest
+```
+
+To check the saved returns, set `candidate` to the local path of the
+[original private ZIP](#check-the-new-column-from-the-small-private-zip).
+The command verifies the ZIP and the eight pairs before editing a copy.
+
+```sh
+python3 -B - "$candidate" <<'PY'
+import io, sys
+from pathlib import Path
+from zipfile import ZipFile
+
+src = Path("work/aist-review-20261215")
+review = Path("work/reviewer-package-20261218")
+sys.path.insert(0, str(review))
+import verify_bundle as v
+
+pin, _ = (review / "CANDIDATE.sha256").read_text().split()
+data = Path(sys.argv[1]).read_bytes()
+v.require(v.digest(data) == pin, "Wrong private ZIP")
+with ZipFile(io.BytesIO(data)) as z:
+    payloads = {name: z.read(name) for name in z.namelist()}
+manifest, streams = v.validate_payloads(payloads)
+report = v.review_payloads(payloads, manifest, streams, src)
+v.require(report["counts"]["successful_pairs"] == 8, "Pair coverage")
+
+from copy import deepcopy
+sys.path.insert(0, str(src))
+from score_order import compare_ranks
+w = streams['wrapper', 'original']
+saved = v.loads(w['gray127-decoded.json'])
+task = v.loads(streams['task', 'original']['gray127-decoded.json'])
+raw = w['gray127-output-0.f32']
+ref = payloads['data/reference.txt'].decode().splitlines()[1:]
+edited = deepcopy(saved)
+for i, j in [(133, 788), (828, 925)]:
+    a, b = edited[i], edited[j]
+    assert a['score_float_bits'] == b['score_float_bits']
+    assert a['label'] != b['label']
+    a['label'], b['label'] = b['label'], a['label']
+for entries in [saved, edited]:
+    r = compare_ranks(entries, task, raw, ref)
+    print(r['sorted_label_differences'], r['aligned_label_differences'],
+          r['wrapper_reference_differences'], r['task_reference_differences'],
+          r['sorted_score_word_differences'], r['aligned_score_word_differences'],
+          r['score_word_label_multisets_equal'])
+    print(r['wrapper_ties'])
+PY
+```
+
+For each list the six counts are name differences by rank, by class index,
+wrapper versus reference and Task versus reference, then score word
+differences by rank and by class index. The boolean compares multisets.
+The next line gives the tie groups. The two result lines start with
+`4 0 0 0 0 0 True` and `0 4 4 0 0 0 True`. SHA-256 of the four lines
+including the final LF was
+`bb33cf2e630bb05667931a9f0bab3769d554dd2bf05d598173d56fffc633c730`.
+
+The agent review flagged two remaining concerns for submission. The device
+lists are private, and the practical value of this example depends on the
+reader's need to test label continuity across an API or package update.
+
+## T41 · Previous author review copy
 
 *Testing Label Preservation Across Android Classifier APIs* opens with a
 specific regression test. The score at 904 stays fixed while both APIs
@@ -18,7 +133,7 @@ now identifies who sorted the list and when, and states the assumption
 that the class order should stay fixed across releases.
 
 We checked the named examples in the local [16-list selection](#check-the-new-column-from-the-small-private-zip).
-Both tables and the Codex disclosure match T40 byte for byte. The [index](../../docs/CURRENT_MANUSCRIPT.json)
+Both tables and the Codex disclosure match T40 byte for byte. The [T41 index](https://github.com/lcresearch/landmark-metadata/blob/71cdca0386fd0fdaf9e16bae9caba5c0f216c43c/docs/CURRENT_MANUSCRIPT.json)
 identifies the four-page render, including the references. The five-line
 byline trial also fits four pages. All 34 distinct external PDF targets match
 the TeX links. A real byline still needs a layout check. Separate AI
@@ -295,9 +410,9 @@ Page references in the review table refer to that version.
 | Contribution beyond known checks | Abstract and §§I, IV lead with two ways an API comparison can mislead. Table I compares eight same-package pairs three ways, keeps either API on the original for the [fixed comparison](FIXED_BASELINE.md), and checks each API against the reference. The post hoc readback uses existing P2 lists and the P3 reference. It adds no models or executions. |
 | Strong static baselines | [Table II](PACKAGE_CHECKS.md) compares SHA-256 of the complete model with the original and the ordered resource with the external strings. The restored package matches the strings but differs in eight timestamp bytes. The receiver of a new package must decide which changes to allow. |
 | Which operation fails | §§II–III give the generated call sequence and separate Task call, outer error and nested diagnosis. Table II separates resource length from getter access. The interpreter integrations still differ. |
-| Association and coverage | §§IV, VI spell out wrapper position, Task index, complete key sets, repeated names and background offset. They also explain how to report partial coverage. T38 uses an offline synthetic test to exchange two names below the first five ranks. We make no claim of superior detection for the observed rotation. |
+| Association and coverage | §§IV, V and VII spell out wrapper position, Task index, complete key sets, repeated names and background offset. §V distinguishes the [offline swaps](#when-the-rank-check-misses-both-swaps) from the synthetic example outside the first five ranks. We make no claim of superior detection for the observed rotation. |
 | Evidence access | The [guide](EVIDENCE.md) links a public source for the reference arithmetic and an offline reader for the saved returns. The [public host route](PUBLIC_CHECKS.md) covers only the first three rows of Table II. Device observations remain private. Redistribution remains unresolved and the selected records stay local. |
-| Space and scope | §V retains #770 as a separate decoder-axis example, including the failed strict collection check. §VI covers checks before release. The paper makes no E5 effectiveness claim. The December reconstruction excluded Hand and external screening. Their historical results stay outside this candidate. |
+| Space and scope | §VI retains #770 as a separate decoder-axis example, including the failed strict collection check. §V covers checks before release. The paper makes no E5 effectiveness claim. The December reconstruction excluded Hand and external screening. Their historical results stay outside this candidate. |
 
 The main remaining rejection risk is significance. A skeptical reader may
 still find both edits predictable. The paper separates three decisions about
@@ -320,7 +435,8 @@ their recorded scope. The author decisions below remain unsigned.
    [Task collector](../../experiment/p2/TaskInstrumentation.java). Verify the
    raw comparison covers the wrapper alone. Recheck [the two tied pairs](SCORE_ORDER.md)
    in each gray list. Verify both directions of the [fixed comparison](FIXED_BASELINE.md)
-   and trace the two deletion failures.
+   and trace the two deletion failures. Recompute the [offline swaps](#when-the-rank-check-misses-both-swaps)
+   on a copy only. Keep them out of the eight recorded pairs.
 3. **H1–H3 and H6.** Check execution identity, preservation, controls and
    reversals. Reproduce [the two file checks](PACKAGE_CHECKS.md) and inspect
    the timestamp offsets. Check the generator command paths and model assets.

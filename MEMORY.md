@@ -46,7 +46,14 @@ T15 rights review. The Table I ZIP stays local under T16.
 ## AIST short-paper candidate
 
 Use this [indexed source](docs/CURRENT_MANUSCRIPT.json) for author review.
-[T41](work/aist-review-20261215/README.md#t41--current-author-review-copy)
+[T42](work/aist-review-20261215/README.md#t42--current-author-review-copy)
+shows how a rank comparison can miss swaps within tied scores. The edited
+wrapper list was an offline copy. The [public test](tests/test_aist_score_order.py#L208)
+uses invented scores and names. The ten paired APKs were built before
+instrumentation and ran after the wrapper replays. No new inference ran.
+The numbered tables and disclosure match T41. The private ZIP remains local.
+
+[T41](work/aist-review-20261215/README.md#t41--previous-author-review-copy)
 revises the English text and references. Both tables and the disclosure
 match T40. No new device run or inference took place. H1–H7 still need
 author decisions. The private selection stays local.
