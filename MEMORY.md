@@ -1,6 +1,6 @@
 # Project continuation
 
-Current as of 25 December 2026 UTC. Read [TODO](TODO.md),
+Current as of 26 December 2026 UTC. Read [TODO](TODO.md),
 [decisions](docs/DECISIONS.md) and [repository policy](AGENTS.md) before work.
 Use the [repository map](docs/REPOSITORY_CLEANUP.md) to distinguish maintained
 code from preserved snapshots. This file summarizes current state; dated detail
@@ -46,7 +46,12 @@ T15 rights review. The Table I ZIP stays local under T16.
 ## AIST short-paper candidate
 
 Use this [indexed source](docs/CURRENT_MANUSCRIPT.json) for author review.
-[T40](work/aist-review-20261215/README.md#t40--current-author-review-copy)
+[T41](work/aist-review-20261215/README.md#t41--current-author-review-copy)
+revises the English text and references. Both tables and the disclosure
+match T40. No new device run or inference took place. H1–H7 still need
+author decisions. The private selection stays local.
+
+[T40](work/aist-review-20261215/README.md#t40--previous-author-review-copy)
 adds the fixed comparison to Table I. The original ZIP, read with the
 [additional comparison](work/aist-review-20261215/README.md#check-the-new-column-from-the-small-private-zip),
 gave the same counts as the full private archive. The frozen reader predates
