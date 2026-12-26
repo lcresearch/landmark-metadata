@@ -1,11 +1,60 @@
 # AIST 2027 short paper review and revision
 
-25 December 2026. [Current manuscript source](manuscript/paper.tex) · [Table I and score ranks](SCORE_ORDER.md) · [List, index and reference checks](EVIDENCE.md) · [Original source](../rebuild-20261215/manuscript/paper.tex) · [Unsigned handoff](../rebuild-20261215/ARTIFACT_HANDOFF.md)
+26 December 2026. [Current manuscript source](manuscript/paper.tex) · [Table I and score ranks](SCORE_ORDER.md) · [List, index and reference checks](EVIDENCE.md) · [Original source](../rebuild-20261215/manuscript/paper.tex) · [Unsigned handoff](../rebuild-20261215/ARTIFACT_HANDOFF.md)
 
 For author review, use the [current index](../../docs/CURRENT_MANUSCRIPT.json)
 and the [unsigned H1–H7 checklist](../rebuild-20261215/ARTIFACT_HANDOFF.md).
 The review table below covers the 15 December baseline. The
 [second round and technical audit](REVIEW_20261216.md) predate this revision.
+
+## T41 · Current author review copy
+
+*Testing Label Preservation Across Android Classifier APIs* opens with a
+specific regression test. The score at 904 stays fixed while both APIs
+change its name from “window screen” to “window shade.” On the gray
+input, the wrapper returns “bittern” before “shoe shop” in tensor order.
+Our stable sort preserves their order at a tie. Task reverses it. The paper
+now identifies who sorted the list and when, and states the assumption
+that the class order should stay fixed across releases.
+
+We checked the named examples in the local [16-list selection](#check-the-new-column-from-the-small-private-zip).
+Both tables and the Codex disclosure match T40 byte for byte. The [index](../../docs/CURRENT_MANUSCRIPT.json)
+identifies the four-page render, including the references. The five-line
+byline trial also fits four pages. All 34 distinct external PDF targets match
+the TeX links. A real byline still needs a layout check. Separate AI
+readers reviewed the text and citations. [Human review](#author-decisions-before-submission)
+remains open.
+
+### Research and primary sources
+
+The nine research papers below address different parts of the comparison.
+We checked the passages indicated in the linked versions. The bibliography
+identifies the published works. For Barr et al. we checked the publication
+record and abstract only. The author copies can differ from the versions of record.
+
+| Paper | Passage and use in this draft |
+|---|---|
+| [Barr et al., TSE 2015](https://doi.org/10.1109/TSE.2014.2372785) | The abstract defines the oracle problem. Here the expected result is a display name for an index. |
+| [Chen et al., ICSE 2021](https://arxiv.org/pdf/2101.04930v2#page=7) | Section V-A, example (a) describes a Core ML conversion error with two labels for one score. Our Android runs locate rejection at construction or category access. |
+| [Openja et al., ICSME 2022](https://arxiv.org/pdf/2206.14322v1) | Section IV-A and Table II compare predictions after conversion. Our rotation keeps the winning index fixed on each input. |
+| [Jiang et al., EMSE 2025](https://arxiv.org/pdf/2310.01642v3) | Section 7.2.1 and Fig. 7 describe DARA's use of architecture features to assess model naming. Both class orders here share a graph. |
+| [McSherry and Najork, ECIR 2008](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/ecir2008.pdf) | The abstract explains averaging retrieval measures over tie orders. The Android comparison asks which index each name came from. |
+| [Wang et al., ICSE 2022](https://www.cs.purdue.edu/homes/lintan/publications/eagle-icse22.pdf) | EAGLE, Fig. 1, transposes an RNN output to compare layouts. Here we match wrapper positions to Task indices. |
+| [Li et al., TOSEM 2026](https://arxiv.org/pdf/2406.07944v2#page=5) | DLLens, Section 2.2 and Table 1, describe agreement on an incorrect answer across backends. Both Android consumers in our comparison read the same file. |
+| [Liu et al., ASPLOS 2023](https://arxiv.org/pdf/2207.13066v2) | NNSmith's introduction describes a comparison with a reference implementation. Numerical equality leaves the display strings unspecified. |
+| [Wong et al., SE4SafeML 2023](https://arxiv.org/pdf/2309.01379v1) | MLGuard, Section 3 and Listing 1, proposes contracts including a probability-sum check. A label permutation leaves that sum unchanged. |
+
+The other six references identify the Support implementation, Android
+examples, classifier, publisher cards and label list, issue #770 with its
+reply, and this study's materials. The PDF links individual files within
+those entries. See the [official tests and exception handler](T26_NOVELTY_SIGNIFICANCE.md),
+[model and generation checks](GENERATION_AND_DECODING.md), [reference order](EVIDENCE.md),
+[rank analysis](SCORE_ORDER.md), [fixed comparison](FIXED_BASELINE.md) and
+[public commands](PUBLIC_CHECKS.md). Historical drafts also linked the
+[display codelab](https://codelabs.developers.google.com/codelabs/recognize-flowers-with-tensorflow-on-android#6)
+and [wrapper generation guide](https://developers.google.com/edge/litert/android/metadata/codegen).
+
+## Earlier revisions
 
 The 17 December revision cites the [verified evidence snapshot](https://github.com/lcresearch/landmark-metadata/blob/00c049c454c27b55b524290d313283ddc7058eec/work/aist-review-20261215/EVIDENCE.md).
 That commit covers list order, class index and the external reference.
@@ -37,7 +86,7 @@ disagreement. Once the keys are aligned, the APIs can still agree on the same
 changed labels. A team approving a vocabulary change needs an authority outside
 the two returns. The existing Support label-count check is prior work.
 
-## T40 · Current author review copy
+## T40 · Previous author review copy
 
 Table I now tests a migration decision. If both APIs read the rotated
 package, matching by class index exposes zero differences. Keeping either
@@ -53,7 +102,7 @@ graph preservation, generation and a separate JVM probe on synthetic
 scores. The new column uses the private P2 archive. The [smaller private
 selection](#check-the-new-column-from-the-small-private-zip) also suffices. We ran no new Android calls or model inference.
 
-Use the [T40 index](../../docs/CURRENT_MANUSCRIPT.json) for the current
+Use the [T40 index](https://github.com/lcresearch/landmark-metadata/blob/245b3228c11ebe7e88ec9916dbdf4562b7b77af3/docs/CURRENT_MANUSCRIPT.json) for that revision’s
 source and PDF identities. Both the one-line placeholder and a five-line
 trial fit four pages with 21 references. The two tables occupy pages 2
 and 3. Table II is unchanged from T38. All fonts are embedded and all 30

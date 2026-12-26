@@ -1,8 +1,14 @@
 # landmark-metadata
 
-Source repository for **Testing Android Classifier Labels Beyond Inference and Cross-API Agreement**.
+Source repository for **Testing Label Preservation Across Android Classifier APIs**.
 
-## Current state — 25 December 2026 UTC
+## Current state — 26 December 2026 UTC
+
+The [T41 paper](work/aist-review-20261215/README.md#t41--current-author-review-copy)
+opens with output 904. Both APIs returned “window screen” on the original
+package and “window shade” after rotation. The [source notes](work/aist-review-20261215/README.md#research-and-primary-sources)
+link the migration question to earlier work on mobile deployment faults
+and differential testing.
 
 The [AIST short-paper candidate](work/aist-review-20261215/manuscript/paper.tex)
 compares the saved Android lists by position, [score rank](work/aist-review-20261215/SCORE_ORDER.md)
@@ -15,7 +21,7 @@ and H4/H5 audit](work/aist-review-20261215/REVIEW_20261216.md). Author review is
 [Run the public checks without Android](work/aist-review-20261215/PUBLIC_CHECKS.md)
 to reproduce the first three rows of Table II, compare the graph and
 regenerate the Java source. The isolated JVM test uses synthetic scores.
-The [T40 revision](work/aist-review-20261215/README.md#t40--current-author-review-copy)
+The [T40 revision](work/aist-review-20261215/README.md#t40--previous-author-review-copy)
 adds a column to Table I. The [fixed baseline comparison](work/aist-review-20261215/FIXED_BASELINE.md)
 uses the saved Android returns. Keeping either API on the original package
 revealed all 999 changes that same-package agreement missed.
