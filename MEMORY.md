@@ -1,12 +1,19 @@
 # Project continuation
 
-Current as of 26 December 2026 UTC. Read [TODO](TODO.md),
+Current as of 27 December 2026 UTC. Read [TODO](TODO.md),
 [decisions](docs/DECISIONS.md) and [repository policy](AGENTS.md) before work.
 Use the [repository map](docs/REPOSITORY_CLEANUP.md) to distinguish maintained
 code from preserved snapshots. This file summarizes current state; dated detail
 belongs in its work record and Git history.
 
 ## Independent review and handoff
+
+[T43](work/rebuild-20261215/ARTIFACT_HANDOFF.md#h5-comparisons) adds a
+read-only check for authors with the full focal ZIP. On 27 December all
+20 Table I cells matched the T42 source and supplied four-page PDF. Both
+private routes reproduced the fixed comparisons and the separate tied-name
+example. They reuse one run. The paper and archives are unchanged and H5
+remains unsigned.
 
 [T39](work/aist-review-20261215/PUBLIC_CHECKS.md) reproduced the first three
 Table II rows, graph preservation and Java generation from public packages.

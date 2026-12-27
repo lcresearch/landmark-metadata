@@ -1,11 +1,11 @@
 # Current research TODO
 
-Updated 26 December 2026 UTC. This is the single active checklist.
+Updated 27 December 2026 UTC. This is the single active checklist.
 Start with [MEMORY](MEMORY.md) and follow [AGENTS](AGENTS.md).
 
 ## Submission tasks
 
-Keep each T number after completion. Assign new tasks from T43 onward.
+Keep each T number after completion. Assign new tasks from T44 onward.
 P0–P4 denote priority here. P in the study denotes preservation.
 
 ### P0 · Fix the review target
@@ -44,6 +44,7 @@ P0–P4 denote priority here. P in the study denotes preservation.
 - [x] **T40** [Revise the migration comparison](work/aist-review-20261215/README.md#t40--previous-author-review-copy). Compare both APIs on the candidate with either API held on the original. Separate public JVM checks from the Android evidence and verify both four-page trial layouts.
 - [x] **T41** [Revise the prose and check the research citations](work/aist-review-20261215/README.md#t41--previous-author-review-copy). Trace the examples in the saved lists, separate the harness sort from Task order, and verify both tables, links and four-page layouts.
 - [x] **T42** [Recheck the two tied pairs and revise the paper](work/aist-review-20261215/README.md#t42--current-author-review-copy). Separate the offline swaps from Android observations, add a public regression, correct the APK chronology and check both layouts.
+- [x] **T43** Connect the [H5 checklist](work/rebuild-20261215/ARTIFACT_HANDOFF.md#h5-comparisons) to the [C10 evidence](work/rebuild-20261215/CLAIM_EVIDENCE.md#c10-comparisons). Recompute Table I, both fixed directions and the separate offline swaps from the full private archive. Check the smaller selection against the same results.
 - [ ] **T18** Obtain human decisions on [H1–H7](work/rebuild-20261215/ARTIFACT_HANDOFF.md). Start with H4 and H5. Inspect the shared launcher and separate #770 configuration. Record the reviewed digests, evidence, scope and date.
 - [ ] **T19** [Rechecked AIST on 25 December](work/aist-review-20261215/T19_VENUE.md). Submission is due 4 February 2027. Confirm the portal, cutoff time and zone, workshop day, eligible author pass, price and registration deadline. Plan for one author to attend and present in person.
 - [ ] **T20** The [current paper](work/aist-review-20261215/README.md#t42--current-author-review-copy) retains the placeholder byline and draft Codex acknowledgments. Before submission, replace the placeholder with confirmed author names in order, affiliations, cities, countries and contact details. Confirm disclosure wording, rebuild and check the final four pages. Record the final TeX and PDF hashes.
