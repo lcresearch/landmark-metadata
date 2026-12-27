@@ -104,18 +104,18 @@
   "full_companion_status": "HISTORICAL_OCTOBER_ONLY",
   "claim_ledger": {
     "path": "work/rebuild-20261215/CLAIM_EVIDENCE.md",
-    "sha256": "72316f1cea1fbe543cab93a0a39b7f7c6e92358184673867728fa0eafa6021af",
-    "bytes": 11347
+    "sha256": "c685b36394d3af5b7a7c3f18263790bd0c9729faebc77cbd721fe686affb4f92",
+    "bytes": 13069
   },
   "claim_crosswalk": {
     "path": "work/rebuild-20261215/CLAIM_EVIDENCE.md",
-    "sha256": "72316f1cea1fbe543cab93a0a39b7f7c6e92358184673867728fa0eafa6021af",
-    "bytes": 11347
+    "sha256": "c685b36394d3af5b7a7c3f18263790bd0c9729faebc77cbd721fe686affb4f92",
+    "bytes": 13069
   },
   "artifact_handoff": {
     "path": "work/rebuild-20261215/ARTIFACT_HANDOFF.md",
-    "sha256": "2b046ca8d9cc7ffb53605fb6f27b479644e3299511a8ba8be06c287b411e8281",
-    "bytes": 5402
+    "sha256": "bc94b44e6882122cfc3c307f3dfae7d0a51ebc1412ea9eace324f44de00febb5",
+    "bytes": 7519
   },
   "evidence_index": {
     "path": "work/rebuild-20261215/evidence-index.json",
@@ -632,6 +632,23 @@
       "synthetic_test_commit": "a337bc33a74181c5c46c34136b571b105f0777ec",
       "offline_swap": "Names exchanged within both ties in a copy of the original gray wrapper return. Rank differences fell from four to zero and class index differences rose from zero to four. No changes to Table I.",
       "ai_system": "OpenAI Codex"
+    },
+    "t43_h5_readback": {
+      "date_utc": "2026-12-27",
+      "reader": {
+        "path": "work/aist-review-20261215/check_h5.py",
+        "sha256": "cb09f202d986cc470ed99bd0f7fa323f1561c00f8b49d0bb60edef64f169e6a2",
+        "bytes": 7306
+      },
+      "regression_tests": {
+        "path": "tests/test_aist_h5.py",
+        "sha256": "f3c8ae6a644571f74fcad0b3918a27c5b9f37ef7b28bd24ea98d0751788446bd",
+        "bytes": 5069
+      },
+      "scope": "Table I, both fixed directions, printed ties and the separate offline example. The original ZIP and the smaller selection share the same Android observations.",
+      "full_archive_stdout_sha256": "e866d20c5e1f849f5136645e9406a125423f28e636dfb8c86c1fd019f6bf0a31",
+      "new_android_or_model_inference": false,
+      "human_verification": "PENDING"
     }
   },
   "base_commit": "a337bc33a74181c5c46c34136b571b105f0777ec",
