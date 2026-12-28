@@ -63,11 +63,10 @@ The wording of the options inside EasyChair remains unverified.
   content. Confirm the actual usage with the authors and check accuracy,
   attribution and references. The [authorship criteria](https://conferences.ieeeauthorcenter.ieee.org/author-ethics/ethical-requirements/)
   require human contributions and approval.
-- The manuscript source is public. At T21 inventory posted copies and check
-  the IEEE submission policy (§3) and posting guidance (§8.1.9 of the manual).
-  Confirm how they apply to GitHub TeX, including any first-screen notice at
-  submission. The workshop call gives no specific rule for GitHub source.
-  No submission has been made.
+- The [public copy inventory](T45_POSTING.md) covers the AIST source on
+  GitHub. At T21 refresh it, add any other postings and confirm how IEEE's
+  first-screen notice applies to the source and earlier versions. The AIST
+  call gives no specific rule for GitHub source. No submission has been made.
 - The workshop call did not establish an attachment channel. The
   [ICST artifact track](https://conf.researchr.org/track/icst-2027/icst-2027-artifact-evaluation)
   limits eligibility to accepted Research track papers. Keep the

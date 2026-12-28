@@ -5,7 +5,7 @@ Start with [MEMORY](MEMORY.md) and follow [AGENTS](AGENTS.md).
 
 ## Submission tasks
 
-Keep each T number after completion. Assign new tasks from T45 onward.
+Keep each T number after completion. Assign new tasks from T46 onward.
 P0–P4 denote priority here. P in the study denotes preservation.
 
 ### P0 · Fix the review target
@@ -46,10 +46,11 @@ P0–P4 denote priority here. P in the study denotes preservation.
 - [x] **T42** [Recheck the two tied pairs and revise the paper](work/aist-review-20261215/README.md#t42--previous-author-review-copy). Separate the offline swaps from Android observations, add a public regression, correct the APK chronology and check both layouts.
 - [x] **T43** Connect the [H5 checklist](work/rebuild-20261215/ARTIFACT_HANDOFF.md#h5-comparisons) to the [C10 evidence](work/rebuild-20261215/CLAIM_EVIDENCE.md#c10-comparisons). Recompute Table I, both fixed directions and the separate offline swaps from the full private archive. Check the smaller selection against the same results.
 - [x] **T44** [Clarify the classifier thread setting](work/aist-review-20261215/README.md#t44--current-author-review-copy) against the archived launcher and harnesses. Check both four-page layouts, the saved comparisons and the references.
+- [x] **T45** [Inventory public AIST sources](work/aist-review-20261215/T45_POSTING.md). All 15 distinct versions matched the T44 index, including three found only in branch history outside main. Document the IEEE posting guidance and the questions for H7.
 - [ ] **T18** Obtain human decisions on [H1–H7](work/rebuild-20261215/ARTIFACT_HANDOFF.md). Start with H4 and H5. Inspect the shared launcher and separate #770 configuration. Record the reviewed digests, evidence, scope and date.
 - [ ] **T19** [Rechecked AIST on 28 December](work/aist-review-20261215/T19_VENUE.md). The call directs authors to select AIST in [ICST 2027 EasyChair](https://easychair.org/conferences/?conf=icst2027) for 4 February 2027. Verify the workshop form, cutoff time and zone, workshop day, eligible author pass, price and registration deadline. Plan for one author to attend and present in person.
 - [ ] **T20** The [current paper](work/aist-review-20261215/README.md#t44--current-author-review-copy) retains the placeholder byline and draft Codex acknowledgments. Before submission, replace the placeholder with confirmed author names in order, affiliations, cities, countries and contact details. Confirm disclosure wording, rebuild and check the final four pages. Record the final TeX and PDF hashes.
-- [ ] **T21** Obtain final author approval and submit.
+- [ ] **T21** [Refresh the posting inventory](work/aist-review-20261215/T45_POSTING.md#refresh-before-submission), include off-repository copies and resolve the applicable notice and timing. Obtain final author approval and submit.
 
 ### P4 · Optional research after the short paper
 

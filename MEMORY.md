@@ -8,6 +8,12 @@ belongs in its work record and Git history.
 
 ## Independent review and handoff
 
+[T45](work/aist-review-20261215/T45_POSTING.md) checked public copies for
+H7 and T21. All 15 AIST TeX versions fetched without authentication matched
+the index. Three versions were absent from main history. The authors still
+need to review other copies and resolve how IEEE posting guidance applies to
+GitHub. No notice was added and no submission was made. T44 remains current.
+
 [T43](work/rebuild-20261215/ARTIFACT_HANDOFF.md#h5-comparisons) adds a
 read-only check for authors with the full focal ZIP. On 27 December all
 20 Table I cells matched the T42 source and supplied four-page PDF. Both
