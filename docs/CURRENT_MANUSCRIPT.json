@@ -114,8 +114,8 @@
   },
   "artifact_handoff": {
     "path": "work/rebuild-20261215/ARTIFACT_HANDOFF.md",
-    "sha256": "bc94b44e6882122cfc3c307f3dfae7d0a51ebc1412ea9eace324f44de00febb5",
-    "bytes": 7519
+    "sha256": "5a85c1a43617489689e0f5b83fd7b1f8dcc10b04e5753539cd6f34bbe0aebe3b",
+    "bytes": 7590
   },
   "evidence_index": {
     "path": "work/rebuild-20261215/evidence-index.json",
@@ -139,8 +139,8 @@
   },
   "venue": {
     "path": "work/aist-review-20261215/T19_VENUE.md",
-    "sha256": "61a25610c11a35b50d8b9eb07e5664df6095979c4a205e72dd16609a79506e3e",
-    "bytes": 7225
+    "sha256": "b66b6b30bb2ab8ff097ffe22016971724c06b07653463f0ac2cdd3b9820bda79",
+    "bytes": 7186
   },
   "pr_base": "main",
   "merge_policy": "PR only. Explicit authorization required to squash and merge.",
@@ -676,6 +676,23 @@
       },
       "new_android_or_model_inference": false,
       "human_verification": "PENDING",
+      "submission_made": false
+    },
+    "t45_public_sources": {
+      "inventory": {
+        "path": "work/aist-review-20261215/T45_POSTING.md",
+        "sha256": "4b106a26a9f5ad321ce5687373a5fe9dca99df8b8545074b24cc5bde5dd859e6",
+        "bytes": 6930
+      },
+      "checked_utc": "2026-12-28",
+      "inspected_main": "e4e555d34b541225e3ede50e9d9f6a105cc322f4",
+      "branch_tips": 50,
+      "reachable_commits": 160,
+      "distinct_aist_tex_versions": 15,
+      "distinct_aist_tex_versions_on_main": 12,
+      "unauthenticated_source_hash_matches": 15,
+      "off_repository_copies_checked": false,
+      "author_posting_review": "PENDING",
       "submission_made": false
     }
   },
