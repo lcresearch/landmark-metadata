@@ -1,11 +1,11 @@
 # T19 · AIST 2027 short-paper requirements
 
-Rechecked 25 December 2026 UTC · [Workshop call](https://conf.researchr.org/home/icst-2027/aist-2027#call-Call-for-Papers) · [Candidate](manuscript/paper.tex) · [Earlier check](../rebuild-20261215/venue.md)
+Rechecked 28 December 2026 UTC · [Workshop call](https://conf.researchr.org/home/icst-2027/aist-2027#call-Call-for-Papers) · [Candidate](manuscript/paper.tex) · [Earlier check](../rebuild-20261215/venue.md)
 
-**Keep preparing a short paper. T19 remains open.** The call gives a
-submission date of **4 February 2027**. The cutoff time and zone, live
-submission link, workshop day and price of a qualifying author registration
-remain unconfirmed. Plan for one author to travel to San Sebastián, Spain.
+**AIST now lists [ICST 2027 EasyChair](https://easychair.org/conferences/?conf=icst2027)
+for submissions due 4 February 2027.** Select **International Workshop on
+Artificial Intelligence in Software Testing**. The cutoff time and time zone,
+workshop day and author registration terms remain unconfirmed.
 
 ## Dates and submission route
 
@@ -27,11 +27,19 @@ other 4 February deadlines without an AIST entry. The host's
 and [AIST 2026 dates](https://conf.researchr.org/home/icst-2026/aist-2026)
 cover different calls.
 
-The visible workshop call had no submission link. Its HTML comment mentioned
-an EasyChair address with conference key `aist2027`. A public request returned
-HTTP 404, and [EasyChair’s public CFP search](https://easychair.org/cfp/search?query=AIST2027)
-showed no matching future event. Use a link published or confirmed by the
-workshop chairs. The ICST research track has its own submission process.
+### Which EasyChair track to select
+
+On 28 December the [AIST submission instructions](https://conf.researchr.org/track/icst-2027/aist-2027-papers#submission-site)
+and the [workshop call](https://conf.researchr.org/home/icst-2027/aist-2027#call-Call-for-Papers)
+both linked to the shared ICST site and named the workshop to select.
+The public EasyChair sign-in page identified ICST 2027 and said submissions
+were open for the conference. We did not sign in or inspect the workshop
+options, form fields or deadline settings. The earlier `aist2027` link
+appeared only in an HTML comment and returned HTTP 404.
+
+Before submission, verify the workshop name and check how the form
+identifies short papers. The call lists **Short Papers** as a category.
+The wording of the options inside EasyChair remains unverified.
 
 ## Paper and author checks
 
@@ -88,15 +96,15 @@ need for a main-conference pass and any extra charges remain unknown.
 
 ## Follow-up for T19
 
-Recheck the call, submission form and registration table when available.
-Record the authoritative link, cutoff with zone, workshop date, applicable
-pass, amount, currency and author registration deadline. Confirm a presenter
-and budget with the authors before committing to travel or submission.
+Check the cutoff time and zone in the workshop form and recheck the
+workshop day and registration table. Record the applicable pass, amount,
+currency and author registration deadline. Confirm a presenter and budget
+with the authors before committing to travel or submission.
 
 Draft inquiry for the [AIST chairs](https://conf.researchr.org/home/icst-2027/aist-2027#contact), unsent
 
-> Could you confirm the AIST 2027 short-paper submission link, cutoff time
-> and time zone for 4 February, and the workshop date? Which registration
+> Could you confirm the cutoff time and time zone for AIST short papers
+> due 4 February 2027, and the workshop date? Which registration
 > covers an accepted workshop paper, including for a student presenter?
 > Is a workshop-only pass sufficient, and where will fees and author
 > registration deadlines be posted?

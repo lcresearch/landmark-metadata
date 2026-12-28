@@ -1,6 +1,6 @@
 # Project continuation
 
-Current as of 27 December 2026 UTC. Read [TODO](TODO.md),
+Current as of 28 December 2026 UTC. Read [TODO](TODO.md),
 [decisions](docs/DECISIONS.md) and [repository policy](AGENTS.md) before work.
 Use the [repository map](docs/REPOSITORY_CLEANUP.md) to distinguish maintained
 code from preserved snapshots. This file summarizes current state; dated detail
@@ -53,7 +53,12 @@ T15 rights review. The Table I ZIP stays local under T16.
 ## AIST short-paper candidate
 
 Use this [indexed source](docs/CURRENT_MANUSCRIPT.json) for author review.
-[T42](work/aist-review-20261215/README.md#t42--current-author-review-copy)
+[T44](work/aist-review-20261215/README.md#t44--current-author-review-copy)
+clarifies the two virtual cores and the single inference thread requested
+per classifier. An agent checked all 45 Table II data cells against saved
+records. Both layouts fit four pages. No new inference ran.
+
+[T42](work/aist-review-20261215/README.md#t42--previous-author-review-copy)
 shows how a rank comparison can miss swaps within tied scores. The edited
 wrapper list was an offline copy. The [public test](tests/test_aist_score_order.py#L208)
 uses invented scores and names. The ten paired APKs were built before
@@ -103,12 +108,13 @@ Rebuild after inserting the actual authors and confirming the disclosure.
 The index keeps the T17 review target separate. Saved-record checks matched
 four existing digests. No inference, reviewer delivery or human sign-off.
 
-[T19](work/aist-review-20261215/T19_VENUE.md) remains open after the
-25 December check. AIST lists 4 February 2027 for submission and requires
-one author to register and present if accepted. The cutoff time and zone,
-portal, workshop day and registration terms still need confirmation.
-The inquiry is an unsent draft. T20 addresses the disclosure issue raised
-in the T19 check. H1–H7 remain unsigned.
+[T19](work/aist-review-20261215/T19_VENUE.md) remains open. On 28 December
+the AIST call directed authors to select the workshop in
+[ICST 2027 EasyChair](https://easychair.org/conferences/?conf=icst2027).
+The public login page was reachable. The form behind it was not checked.
+Submission is due 4 February 2027. The precise cutoff and zone, workshop day
+and registration terms still need confirmation. No inquiry or submission
+was sent. H1–H7 remain unsigned.
 
 [T17](work/aist-review-20261215/T17_REVIEW.md) used the previous four-page
 T10–T11 PDF. Three separate paper-only AI sessions gave weak accepts.

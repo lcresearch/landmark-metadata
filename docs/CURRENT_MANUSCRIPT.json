@@ -1,7 +1,7 @@
 {
   "repository_path": "work/aist-review-20261215/manuscript/paper.tex",
-  "sha256": "c6267802625c6037ae38a0e23d478aa41b39392003f374afb7c4e225f468fd94",
-  "bytes": 27242,
+  "sha256": "550993bdd62706f0598c57eb8aa8b0b8b7e7c3a8eb96cac5bdf71b586d18684b",
+  "bytes": 27307,
   "derived_from_repository_path": "research/20261004-p2-p3/manuscript/paper.tex",
   "derived_from_sha256": "118ccc9820454f8ac1d3b0416ba456401e5ef3f9e9d0199ba1c59991103ec5a9",
   "editorial_predecessor_companion": {
@@ -139,8 +139,8 @@
   },
   "venue": {
     "path": "work/aist-review-20261215/T19_VENUE.md",
-    "sha256": "37aed4ec17d7ee7ef1c9fc5d2d77cb3ab667d73f614a2d58454316d758a68c38",
-    "bytes": 6834
+    "sha256": "61a25610c11a35b50d8b9eb07e5664df6095979c4a205e72dd16609a79506e3e",
+    "bytes": 7225
   },
   "pr_base": "main",
   "merge_policy": "PR only. Explicit authorization required to squash and merge.",
@@ -196,13 +196,13 @@
     "reviewed_baseline_pdf_sha256": "38f603ece8e30ffbc480bcb8b0daf26f028786f97531fad2ff3529ebcfbd20c9",
     "manuscript": {
       "path": "work/aist-review-20261215/manuscript/paper.tex",
-      "sha256": "c6267802625c6037ae38a0e23d478aa41b39392003f374afb7c4e225f468fd94",
-      "bytes": 27242
+      "sha256": "550993bdd62706f0598c57eb8aa8b0b8b7e7c3a8eb96cac5bdf71b586d18684b",
+      "bytes": 27307
     },
     "review": {
       "path": "work/aist-review-20261215/README.md",
-      "sha256": "95507777be18d780b2ce114dfddd346bf92bcd6b70164d493d0ed64d2c887b26",
-      "bytes": 31658
+      "sha256": "5379f31596a383e2b7abcc6bef766ee43985b2559250de90760cce3a5cd59c28",
+      "bytes": 32679
     },
     "paired_guide": {
       "path": "work/aist-review-20261215/EVIDENCE.md",
@@ -223,8 +223,8 @@
     "paired_json_sha256": "fdfec03f33ab34a84aab785c4906f2e1198e37fe2dec5dc6dace6207fb742063",
     "new_android_or_model_inference": false,
     "post_hoc_saved_return_comparison": true,
-    "pdf_name": "aist-short-candidate-20261226-t42.pdf",
-    "pdf_sha256": "c5e6c98bff4f1a91c2aa5ad98ce03662f9fdaf1fdee59cdd124b5a4026d7f80b",
+    "pdf_name": "aist-short-candidate-20261228-t44.pdf",
+    "pdf_sha256": "d4cf2ad4d5ebc8dcad5b7de34f4be66cc55427eea179b3fc68286a06f1cb7002",
     "pdf_pages": 4,
     "author_block": "placeholder",
     "human_verification": "PENDING",
@@ -252,11 +252,11 @@
     },
     "stream_json_sha256": "e418557147b1c92e32f04077e57a267e8876d6209c3dcea1e07a0e105bc0de9d",
     "previous_candidate": {
-      "commit": "71cdca0386fd0fdaf9e16bae9caba5c0f216c43c",
-      "source_sha256": "012f8912f0e9ab812cfb7e1984a42e9f92839a1f4aaae5334b8324d03961176d",
-      "source_bytes": 27069,
-      "pdf_name": "aist-short-candidate-20261226-t41.pdf",
-      "pdf_sha256": "3722f804d90ce31d599af66e73fda7023d4dbe718cbfe992bdd30146e44751ea"
+      "commit": "844927b44c00f96a8c195a356977390f57ffe3de",
+      "source_sha256": "c6267802625c6037ae38a0e23d478aa41b39392003f374afb7c4e225f468fd94",
+      "source_bytes": 27242,
+      "pdf_name": "aist-short-candidate-20261226-t42.pdf",
+      "pdf_sha256": "c5e6c98bff4f1a91c2aa5ad98ce03662f9fdaf1fdee59cdd124b5a4026d7f80b"
     },
     "earlier_candidates": [
       {
@@ -335,6 +335,13 @@
         "source_bytes": 26006,
         "pdf_name": "aist-short-candidate-20261225-t40.pdf",
         "pdf_sha256": "e2cb5cc1d49428ee295a552c2c3127804bae021beaa48f959bd94125bff9cfc3"
+      },
+      {
+        "commit": "71cdca0386fd0fdaf9e16bae9caba5c0f216c43c",
+        "source_sha256": "012f8912f0e9ab812cfb7e1984a42e9f92839a1f4aaae5334b8324d03961176d",
+        "source_bytes": 27069,
+        "pdf_name": "aist-short-candidate-20261226-t41.pdf",
+        "pdf_sha256": "3722f804d90ce31d599af66e73fda7023d4dbe718cbfe992bdd30146e44751ea"
       }
     ],
     "score_order": {
@@ -434,14 +441,14 @@
       "human_verification": "PENDING"
     },
     "t19_venue_check": {
-      "checked_utc": "2026-12-25",
+      "checked_utc": "2026-12-28",
       "status": "PARTIAL",
       "working_target": "AIST 2027 Short Papers",
       "call_url": "https://conf.researchr.org/home/icst-2027/aist-2027#call-Call-for-Papers",
       "submission_date": "2027-02-04",
       "submission_time": null,
       "submission_time_zone": null,
-      "confirmed_submission_url": null,
+      "confirmed_submission_url": "https://easychair.org/conferences/?conf=icst2027",
       "notification_date": "2027-03-04",
       "camera_ready_date": "2027-03-18",
       "page_limit": 4,
@@ -451,7 +458,11 @@
       "confirmed_author_rate": null,
       "author_registration_deadline": null,
       "author_approval": "PENDING",
-      "submission_made": false
+      "submission_made": false,
+      "submission_instructions_url": "https://conf.researchr.org/track/icst-2027/aist-2027-papers#submission-site",
+      "workshop_selection": "International Workshop on Artificial Intelligence in Software Testing",
+      "public_sign_in_page_checked": true,
+      "authenticated_workshop_form_checked": false
     },
     "t20_revision": {
       "date_utc": "2026-12-19",
@@ -649,10 +660,27 @@
       "full_archive_stdout_sha256": "e866d20c5e1f849f5136645e9406a125423f28e636dfb8c86c1fd019f6bf0a31",
       "new_android_or_model_inference": false,
       "human_verification": "PENDING"
+    },
+    "t44_revision": {
+      "date_utc": "2026-12-28",
+      "status": "PENDING_FINAL_BYLINE_AND_AUTHOR_REVIEW",
+      "scope": "Section II distinguishes the two configured virtual cores from the one inference thread requested by each classifier.",
+      "tables_unchanged_from_t42": true,
+      "t43_full_archive_stdout_matched": true,
+      "table_ii_cells_checked_by_agent": 45,
+      "unique_pdf_urls_matched_to_source": 34,
+      "layout_trial": {
+        "placeholder_lines": 5,
+        "pages_including_references": 4,
+        "final_author_block_checked": false
+      },
+      "new_android_or_model_inference": false,
+      "human_verification": "PENDING",
+      "submission_made": false
     }
   },
-  "base_commit": "a337bc33a74181c5c46c34136b571b105f0777ec",
-  "feature_branch": "codex/t42-rank-comparison",
+  "base_commit": "c90ec303d58d0bf4499b9f976f7a82e7efaf33ae",
+  "feature_branch": "codex/t44-aist-submission-check",
   "new_android_or_model_inference": false,
   "december_baseline": {
     "manuscript": {

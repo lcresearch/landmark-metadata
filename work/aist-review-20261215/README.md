@@ -1,13 +1,31 @@
 # AIST 2027 short paper review and revision
 
-26 December 2026. [Current manuscript source](manuscript/paper.tex) · [Table I and score ranks](SCORE_ORDER.md) · [List, index and reference checks](EVIDENCE.md) · [Original source](../rebuild-20261215/manuscript/paper.tex) · [Unsigned handoff](../rebuild-20261215/ARTIFACT_HANDOFF.md)
+28 December 2026. [Current manuscript source](manuscript/paper.tex) · [Table I and score ranks](SCORE_ORDER.md) · [List, index and reference checks](EVIDENCE.md) · [Original source](../rebuild-20261215/manuscript/paper.tex) · [Unsigned handoff](../rebuild-20261215/ARTIFACT_HANDOFF.md)
 
 For author review, use the [current index](../../docs/CURRENT_MANUSCRIPT.json)
 and the [unsigned H1–H7 checklist](../rebuild-20261215/ARTIFACT_HANDOFF.md).
 The review table below covers the 15 December baseline. The
 [second round and technical audit](REVIEW_20261216.md) predate this revision.
 
-## T42 · Current author review copy
+## T44 · Current author review copy
+
+Section II now distinguishes the emulator settings from the inference
+options. In the [sealed focal ZIP](../rebuild-20261215/README.md#verify-the-private-backup),
+`focal/android/scripts/start_emulator.py` sets `hw.cpu.ncore=2`. The
+[wrapper](../../experiment/p2/ContractInstrumentation.java#L64)
+and [Task](../../experiment/p2/TaskInstrumentation.java#L29) harnesses
+each request `setNumThreads(1)`. These settings describe the configuration.
+We did not measure thread scheduling.
+
+The [H5 command](../rebuild-20261215/ARTIFACT_HANDOFF.md#h5-comparisons)
+reproduced the T43 digest. An independent agent checked the 45 Table II
+data cells against the saved models, host records, APKs and collection
+streams. Neither table changed. Both the placeholder PDF and the five-line
+author trial fit four pages with 34 distinct external links matching the
+source. No new inference ran. The [author decisions](#author-decisions-before-submission)
+remain open.
+
+## T42 · Previous author review copy
 
 [Testing Label Preservation Across Android Classifier APIs](manuscript/paper.tex)
 asks how to compare results when an API migration must preserve the name
@@ -443,8 +461,9 @@ their recorded scope. The author decisions below remain unsigned.
    Inspect #770's acquisition date, constructor stack, fallback record and
    retained collection failure before deciding whether to keep that example.
 4. **H7.** Decide access rights, citations, author details, AI disclosure and
-   [venue logistics](T19_VENUE.md). Recheck the cutoff, portal, presenter and
-   registration cost. Repeat the build with the final authors and acknowledgments.
+   [venue logistics](T19_VENUE.md). Verify the AIST selection in ICST EasyChair,
+   the cutoff, presenter and registration cost. Repeat the build with the final
+   authors and acknowledgments.
 
 All seven checks remain unsigned. Record the exact source digest under review
 in the [author form](../rebuild-20261215/ARTIFACT_HANDOFF.md). The original
