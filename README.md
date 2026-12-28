@@ -2,9 +2,9 @@
 
 Source repository for **Testing Label Preservation Across Android Classifier APIs**.
 
-## Current state — 26 December 2026 UTC
+## Current state — 28 December 2026 UTC
 
-The [T42 paper](work/aist-review-20261215/README.md#t42--current-author-review-copy)
+The [T44 paper](work/aist-review-20261215/README.md#t44--current-author-review-copy)
 examines a test for an API migration that should preserve the label at each
 class index. On gray, a rank comparison flagged four differences when the
 names agreed by index. After we exchanged the names within two ties in an
@@ -37,8 +37,10 @@ shows how an exchange below the top five can still pass all five expected-name
 checks. It uses artificial lists and needs no model or private data.
 
 The [AIST short-paper call](work/aist-review-20261215/T19_VENUE.md)
-lists **4 February 2027** for submission. The cutoff time and zone, portal,
-workshop day and author registration price still need confirmation.
+lists **4 February 2027** for submission through
+[ICST 2027 EasyChair](https://easychair.org/conferences/?conf=icst2027).
+Select **International Workshop on Artificial Intelligence in Software Testing**.
+The cutoff time and zone, workshop day and registration fees remain open.
 Plan for an author to register and present in San Sebastián if accepted.
 
 The [T17 simulated reviewers](work/aist-review-20261215/T17_REVIEW.md)
