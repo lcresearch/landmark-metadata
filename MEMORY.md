@@ -1,12 +1,18 @@
 # Project continuation
 
-Current as of 28 December 2026 UTC. Read [TODO](TODO.md),
+Current as of 30 December 2026 UTC. Read [TODO](TODO.md),
 [decisions](docs/DECISIONS.md) and [repository policy](AGENTS.md) before work.
 Use the [repository map](docs/REPOSITORY_CLEANUP.md) to distinguish maintained
 code from preserved snapshots. This file summarizes current state; dated detail
 belongs in its work record and Git history.
 
 ## Independent review and handoff
+
+[T46](work/rebuild-20261215/ARTIFACT_HANDOFF.md#h7-test-data) traces the
+classifier inputs, synthetic comparison lists and JVM scores to their code.
+H7 asks authors to check whether IEEE’s rule for AI-generated simulation
+data applies. The Android observations, T44 paper and draft disclosure
+are unchanged.
 
 [T45](work/aist-review-20261215/T45_POSTING.md) checked public copies for
 H7 and T21. All 15 AIST TeX versions fetched without authentication matched
