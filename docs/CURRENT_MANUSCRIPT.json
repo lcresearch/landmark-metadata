@@ -114,8 +114,8 @@
   },
   "artifact_handoff": {
     "path": "work/rebuild-20261215/ARTIFACT_HANDOFF.md",
-    "sha256": "5a85c1a43617489689e0f5b83fd7b1f8dcc10b04e5753539cd6f34bbe0aebe3b",
-    "bytes": 7590
+    "sha256": "4009729adf94c97ef2d8a6fc40c5b1531a58921c972edd882757e1515d87ca63",
+    "bytes": 9218
   },
   "evidence_index": {
     "path": "work/rebuild-20261215/evidence-index.json",
@@ -139,8 +139,8 @@
   },
   "venue": {
     "path": "work/aist-review-20261215/T19_VENUE.md",
-    "sha256": "b66b6b30bb2ab8ff097ffe22016971724c06b07653463f0ac2cdd3b9820bda79",
-    "bytes": 7186
+    "sha256": "91e9c72b50f9085237228713bb0da93bc06cae3cbf872768d3864d3fb5003654",
+    "bytes": 7401
   },
   "pr_base": "main",
   "merge_policy": "PR only. Explicit authorization required to squash and merge.",
@@ -441,7 +441,7 @@
       "human_verification": "PENDING"
     },
     "t19_venue_check": {
-      "checked_utc": "2026-12-28",
+      "checked_utc": "2026-12-30",
       "status": "PARTIAL",
       "working_target": "AIST 2027 Short Papers",
       "call_url": "https://conf.researchr.org/home/icst-2027/aist-2027#call-Call-for-Papers",

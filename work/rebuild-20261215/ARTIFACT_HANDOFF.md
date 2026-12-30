@@ -29,7 +29,7 @@ the external digests and identify the copies reviewed.
 | H4 | Independently trace the catalog parent, publisher artifact, TFHub graph, label file and background instruction. Repeat the [reference arithmetic](../aist-review-20261215/EVIDENCE.md#public-check-of-the-reference-arithmetic) and compare the full external list with the returned positions. Inspect the limits of later documentation, an unversioned URL and repeated strings. | Is the reference adequate for display order? If uncertain, restrict the claim to baseline-relative change. | PENDING |
 | H5 | Inspect the ten P2 APKs, freeze, device identity and supported calls. Trace the nested Task cause and both wrapper getter stacks. Distinguish the recorded count of 999 before processing from automatic rejection at category access. Check that both P2 APKs use the same bytes as the generator input. Verify wrapper tie order against raw positions and Task order as returned. Check gray ranks 551–552 and 705–706, the untied pattern and all eight joins by index. Check the scope of observations inside `classify`. Complete the [Table I and offline checks](#h5-comparisons). | Which public call rejected deletion in each configuration? Do the saved comparisons and the offline example support their separate claims? Which differences between integrations limit attribution? | PENDING |
 | H6 | Compare the March 2022 issue and reply with the example URL, later Last-Modified header and acquired digest. Follow the AGP getter through the `List` and `Map` constructor frames at lines 104 and 86. Distinguish the observed spatial-axis constructor rejection from the unreached conversion check. Compare device inputs, wrapper and Task endpoints, and preserved failures against the fixed protocol. | Is the separate segmentation case described as an unsupported pairing with unknown historical identities? | PENDING |
-| H7 | Check citations, historical E5 scope, contribution boundaries, current venue, author identity, originality, [posted versions and notices](../aist-review-20261215/T45_POSTING.md), AI disclosure, access rights, backup, review delivery and final rendered pages. | Which claims or artifacts can be shared, and which require correction or removal? | PENDING |
+| H7 | Check citations, historical E5 scope, contribution boundaries, current venue, author identity, originality, [posted versions and notices](../aist-review-20261215/T45_POSTING.md), [AI disclosure and test data](#h7-test-data), access rights, backup, review delivery and final rendered pages. | Which claims or artifacts can be shared, and which require correction or removal? | PENDING |
 
 ## H5 comparisons
 
@@ -63,6 +63,26 @@ Check the [generator command and APK assets](../aist-review-20261215/GENERATION_
 separately. The H5 command cannot establish the provenance of the H4
 reference or replace trace inspection. Identify missing records and leave
 affected decisions open.
+
+## H7 test data
+
+The [IEEE PSPB Operations Manual](https://pspb.ieee.org/images/files/PSPB/opsmanual.pdf)
+(25 June 2026, printed p. 6) requires clear labeling when an AI tool generates
+data to simulate or emulate a process. The [draft acknowledgment](../aist-review-20261215/manuscript/paper.tex#L155-L156)
+describes Codex's help with code. It leaves open who supplied the test values.
+
+| Where to check | How the program constructs the data |
+|---|---|
+| §II classifier inputs | The [wrapper](../../experiment/p2/ContractInstrumentation.java#L70-L79) and [Task](../../experiment/p2/TaskInstrumentation.java#L30-L32) harnesses fill RGB bytes with 127 or apply the same formula to each byte offset. |
+| §V public tests | The [top-five test](../../tests/test_aist_score_order.py#L164-L205) and [reversed ties test](../../tests/test_aist_score_order.py#L208-L226) supply invented scores and orders. A [helper](../../tests/test_aist_score_order.py#L18-L34) builds two lists with synthetic names. |
+| §VII JVM probe | [PublicDecoder](../aist-review-20261215/PublicDecoder.java#L37-L50) reads the packaged labels and sets each score to its index divided by 1,024, then sets `scores[6] = scores[5]`. |
+
+For each example, record who supplied the values or rule, the supporting
+record and what process, if any, the data emulate. If the IEEE condition
+applies, identify the affected data explicitly as AI-generated. Leave any
+unresolved origin open for author review. Keep these inputs separate from
+the eight recorded Android pairs in Table I and the [offline edit](#h5-comparisons)
+of one saved list.
 
 ## Unsigned review entry
 
