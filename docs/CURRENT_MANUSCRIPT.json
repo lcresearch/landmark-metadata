@@ -681,8 +681,8 @@
     "t45_public_sources": {
       "inventory": {
         "path": "work/aist-review-20261215/T45_POSTING.md",
-        "sha256": "4b106a26a9f5ad321ce5687373a5fe9dca99df8b8545074b24cc5bde5dd859e6",
-        "bytes": 6930
+        "sha256": "d3083af69b406b58052d6eae97758e0b1c74cafadffa42707cd47de398439bf1",
+        "bytes": 10666
       },
       "checked_utc": "2026-12-28",
       "inspected_main": "e4e555d34b541225e3ede50e9d9f6a105cc322f4",
@@ -691,6 +691,21 @@
       "distinct_aist_tex_versions": 15,
       "distinct_aist_tex_versions_on_main": 12,
       "unauthenticated_source_hash_matches": 15,
+      "off_repository_copies_checked": false,
+      "author_posting_review": "PENDING",
+      "submission_made": false
+    },
+    "t47_related_drafts": {
+      "checked_utc": "2026-12-31",
+      "inspected_main": "a02530b5554d30ce88a6d5cd35e14371773b2839",
+      "branch_tips": 52,
+      "reachable_commits": 164,
+      "distinct_aist_tex_versions": 15,
+      "other_manuscript_paths": 15,
+      "other_manuscript_versions": 17,
+      "other_versions_reporting_both_classifier_outcomes": 16,
+      "table_fragments": 2,
+      "unauthenticated_tex_hash_matches": 34,
       "off_repository_copies_checked": false,
       "author_posting_review": "PENDING",
       "submission_made": false

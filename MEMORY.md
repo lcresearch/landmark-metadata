@@ -1,12 +1,18 @@
 # Project continuation
 
-Current as of 30 December 2026 UTC. Read [TODO](TODO.md),
+Current as of 31 December 2026 UTC. Read [TODO](TODO.md),
 [decisions](docs/DECISIONS.md) and [repository policy](AGENTS.md) before work.
 Use the [repository map](docs/REPOSITORY_CLEANUP.md) to distinguish maintained
 code from preserved snapshots. This file summarizes current state; dated detail
 belongs in its work record and Git history.
 
 ## Independent review and handoff
+
+[T47](work/aist-review-20261215/T45_POSTING.md#t47-overlap-across-manuscript-paths)
+extends the posting check beyond the AIST path. Sixteen of 17 other manuscript
+versions report the getter failure and 999 changed or mismatched names.
+The December baseline and T44 analyze the same Android returns. H7 and
+T21 remain open for authors to assess related drafts and other postings.
 
 [T46](work/rebuild-20261215/ARTIFACT_HANDOFF.md#h7-test-data) traces the
 classifier inputs, synthetic comparison lists and JVM scores to their code.

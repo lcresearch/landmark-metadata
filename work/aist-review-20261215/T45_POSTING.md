@@ -10,9 +10,8 @@ No submission or human decision has been recorded.
 
 1. **Identify the copies.** Record the proposed submission's source and PDF
    digests, the primary public URL, earlier drafts of the same work and
-   any copies outside this repository. Check other manuscript paths for
-   overlapping material. Byte differences alone cannot establish separate
-   works or prior publication.
+   any copies outside this repository. [Compare the related drafts](#t47-overlap-across-manuscript-paths).
+   Byte differences alone cannot establish separate works or prior publication.
 2. **Check where each version is posted.** IEEE's [conference posting guide](https://conferences.ieeeauthorcenter.ieee.org/get-published/post-your-paper/#preprint)
    lists permitted preprint locations and says posting there does not count
    as prior publication. The [PSPB manual](https://pspb.ieee.org/images/files/PSPB/opsmanual.pdf)
@@ -57,14 +56,50 @@ This check does not enumerate excerpts, PR discussions, cached copies or
 sites outside the repository. The index names local PDFs. Those filenames
 do not show that anyone posted a PDF.
 
+## T47 overlap across manuscript paths
+
+**Start with the [15 December paper](../rebuild-20261215/manuscript/paper.tex#L67-L80).**
+It already reports agreement by class index for eight pairs. T44 compares
+the [same 16 Android lists](EVIDENCE.md) by rank and tests what happens
+when [one API keeps the original package](FIXED_BASELINE.md). The
+[tied-name swaps](README.md#when-the-rank-check-misses-both-swaps) edit a
+copy offline. All three comparisons use the [December execution](../rebuild-20261215/README.md#december-execution-history).
+
+On 31 December, before the T47 branch, we checked all 164 commits reachable
+from 52 public branch tips. At the AIST path we found the same 15 versions
+as T45. **At 15 other manuscript paths we found 17 distinct versions.**
+We compared their abstracts with the classifier results in T44. Two table
+fragments were counted separately.
+
+| Earlier title, abbreviated | Versions | What to review |
+|---|---:|---|
+| From Model Metadata to Executable Interfaces | 12 | Eleven abstracts report a getter failure after label deletion and 999 changed names after permutation. In the [host study](../../sources/metadata-contract-paper/manuscript/paper.tex#L112), 999 counts the remaining labels. An isolated decoder threw the exception. |
+| Validation Boundaries for Model Label Resources | 4 | The October [short paper](../label-resource-revision-20261020/manuscript/paper.tex#L16) and [companion](../label-resource-revision-20261020/manuscript/paper-full.tex#L18) and the November [rerun](../rerun-paper-revision-20261111/manuscript/paper.tex#L17) and [revision](../acceptance-paper-revision-20261111/manuscript/paper.tex#L17) report both results. |
+| What Does a Passing Inference Test Guarantee? | 1 | The [December abstract](../rebuild-20261215/manuscript/paper.tex#L15) reports the getter failure and counts 999 mismatches against the publisher reference. |
+
+All 17 versions are reachable from main. A checkout at `a02530b` shows 15.
+The other two are revisions of the [October follow-up](../review-followup-20261004/manuscript/paper.tex#L25).
+[Revision 1e3aa43](https://github.com/lcresearch/landmark-metadata/blob/1e3aa431d80b3ae6c709d792b16de8dfa52c37c6/work/review-followup-20261004/manuscript/paper.tex#L25)
+appears only in history. [Revision 67b6de3](https://github.com/lcresearch/landmark-metadata/blob/67b6de3f88dba1d7e8f624249f94a740d1cef4f0/work/review-followup-20261004/manuscript/paper.tex#L25)
+was also at two branch tips.
+
+One unauthenticated raw download per TeX version matched its Git content
+by SHA-256 (32 manuscript versions and two fragments). The counts describe
+source files. Authors still need to decide which postings concern the same
+work, check other sites and resolve notice requirements under H7. The
+[earlier raw packages](../rebuild-20261215/README.md) remain unavailable.
+
 ## Refresh before submission
 
 Run from a shell with Git and Python 3.11+. The temporary bare clone reads
 public branches without touching the working checkout. The command lists
 Git objects and links. Check public access separately. Compare the output
 with the dated inventory. Branch counts can change even when the manuscript
-does not. The last column lists the tips with each version. A dash means
-the version was found only in history.
+does not. For the AIST path the last column lists the tips with each version.
+Rows for other paths end with a tip count and a source link.
+A dash or zero means the version was found only in history. Review the
+linked text for overlapping results. A document class declaration only
+distinguishes papers from fragments in this collection.
 
 ```sh
 set -eu
@@ -88,6 +123,7 @@ pins[index['sha256']] = base
 tips = git('for-each-ref', '--format=%(refname)', 'refs/heads').decode().splitlines()
 commits = git('rev-list', '--branches').decode().splitlines()
 versions, pdfs = {}, set()
+other = {}
 at_tip = defaultdict(list)
 for ref in [*tips, *commits]:
     for item in git('ls-tree', '-r', '-z', ref).split(b'\0'):
@@ -96,13 +132,21 @@ for ref in [*tips, *commits]:
         meta, name = item.split(b'\t', 1)
         if name.lower().endswith(b'.pdf'):
             pdfs.add(name)
+        if not name.lower().endswith(b'.tex') or meta.split()[1] != b'blob':
+            continue
+        blob = meta.split()[2].decode()
         if name == path.encode():
-            blob = meta.split()[2].decode()
             if blob not in versions:
                 digest = hashlib.sha256(git('cat-file', 'blob', blob)).hexdigest()
                 versions[blob] = (digest, git('rev-parse', ref).decode().strip())
             if ref.startswith('refs/heads/'):
                 at_tip[blob].append(ref.removeprefix('refs/heads/'))
+        else:
+            key = (name.decode(), blob)
+            if key not in other:
+                other[key] = git('rev-parse', ref).decode().strip()
+            if ref.startswith('refs/heads/'):
+                at_tip[key].append(ref)
 print('Branches, commits, AIST versions, PDF paths', len(tips), len(commits),
       len(versions), len(pdfs))
 for name in sorted(pdfs):
@@ -112,5 +156,10 @@ for blob, (digest, commit) in sorted(versions.items()):
     url = f'https://github.com/lcresearch/landmark-metadata/blob/{rev}/{path}'
     print('T44 inventory' if digest in pins else 'New', digest, url, at_tip[blob] or '-')
 print('Missing from current branches', sorted(set(pins) - {v[0] for v in versions.values()}))
+for (name, blob), rev in sorted(other.items()):
+    data = git('cat-file', 'blob', blob)
+    kind = 'Document' if br'\documentclass' in data else 'Fragment'
+    url = f'https://github.com/lcresearch/landmark-metadata/blob/{rev}/{name}'
+    print(kind, hashlib.sha256(data).hexdigest(), len(at_tip[name, blob]), url)
 PY
 ```
