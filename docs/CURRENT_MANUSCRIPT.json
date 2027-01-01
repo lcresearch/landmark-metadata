@@ -1,7 +1,7 @@
 {
   "repository_path": "work/aist-review-20261215/manuscript/paper.tex",
-  "sha256": "550993bdd62706f0598c57eb8aa8b0b8b7e7c3a8eb96cac5bdf71b586d18684b",
-  "bytes": 27307,
+  "sha256": "83fef4f331909353ec9dd71ca1e24893206443decc70f51584c8798c4d20ade0",
+  "bytes": 27681,
   "derived_from_repository_path": "research/20261004-p2-p3/manuscript/paper.tex",
   "derived_from_sha256": "118ccc9820454f8ac1d3b0416ba456401e5ef3f9e9d0199ba1c59991103ec5a9",
   "editorial_predecessor_companion": {
@@ -114,8 +114,8 @@
   },
   "artifact_handoff": {
     "path": "work/rebuild-20261215/ARTIFACT_HANDOFF.md",
-    "sha256": "4009729adf94c97ef2d8a6fc40c5b1531a58921c972edd882757e1515d87ca63",
-    "bytes": 9218
+    "sha256": "de45173f09867d14a6982caa9e47183d1b609ec33b95ca9ee3c048fa8f6cd0db",
+    "bytes": 9566
   },
   "evidence_index": {
     "path": "work/rebuild-20261215/evidence-index.json",
@@ -139,8 +139,8 @@
   },
   "venue": {
     "path": "work/aist-review-20261215/T19_VENUE.md",
-    "sha256": "91e9c72b50f9085237228713bb0da93bc06cae3cbf872768d3864d3fb5003654",
-    "bytes": 7401
+    "sha256": "58e04bdcb174568f12062f53cdb8f3fe8c96de6ad75218c268c20180f832b56a",
+    "bytes": 7397
   },
   "pr_base": "main",
   "merge_policy": "PR only. Explicit authorization required to squash and merge.",
@@ -196,13 +196,13 @@
     "reviewed_baseline_pdf_sha256": "38f603ece8e30ffbc480bcb8b0daf26f028786f97531fad2ff3529ebcfbd20c9",
     "manuscript": {
       "path": "work/aist-review-20261215/manuscript/paper.tex",
-      "sha256": "550993bdd62706f0598c57eb8aa8b0b8b7e7c3a8eb96cac5bdf71b586d18684b",
-      "bytes": 27307
+      "sha256": "83fef4f331909353ec9dd71ca1e24893206443decc70f51584c8798c4d20ade0",
+      "bytes": 27681
     },
     "review": {
       "path": "work/aist-review-20261215/README.md",
-      "sha256": "5379f31596a383e2b7abcc6bef766ee43985b2559250de90760cce3a5cd59c28",
-      "bytes": 32679
+      "sha256": "89d93e61f7d5f418e7a6ea77d189bce3ed965047bd4147991adc2297f200d9f5",
+      "bytes": 36022
     },
     "paired_guide": {
       "path": "work/aist-review-20261215/EVIDENCE.md",
@@ -223,8 +223,8 @@
     "paired_json_sha256": "fdfec03f33ab34a84aab785c4906f2e1198e37fe2dec5dc6dace6207fb742063",
     "new_android_or_model_inference": false,
     "post_hoc_saved_return_comparison": true,
-    "pdf_name": "aist-short-candidate-20261228-t44.pdf",
-    "pdf_sha256": "d4cf2ad4d5ebc8dcad5b7de34f4be66cc55427eea179b3fc68286a06f1cb7002",
+    "pdf_name": "aist-short-candidate-20270101-t48.pdf",
+    "pdf_sha256": "2c454294e23d6e0c813fbc708e553deae1bbcae92634466cbdfe2380ae6b5416",
     "pdf_pages": 4,
     "author_block": "placeholder",
     "human_verification": "PENDING",
@@ -252,11 +252,11 @@
     },
     "stream_json_sha256": "e418557147b1c92e32f04077e57a267e8876d6209c3dcea1e07a0e105bc0de9d",
     "previous_candidate": {
-      "commit": "844927b44c00f96a8c195a356977390f57ffe3de",
-      "source_sha256": "c6267802625c6037ae38a0e23d478aa41b39392003f374afb7c4e225f468fd94",
-      "source_bytes": 27242,
-      "pdf_name": "aist-short-candidate-20261226-t42.pdf",
-      "pdf_sha256": "c5e6c98bff4f1a91c2aa5ad98ce03662f9fdaf1fdee59cdd124b5a4026d7f80b"
+      "commit": "e4e555d34b541225e3ede50e9d9f6a105cc322f4",
+      "source_sha256": "550993bdd62706f0598c57eb8aa8b0b8b7e7c3a8eb96cac5bdf71b586d18684b",
+      "source_bytes": 27307,
+      "pdf_name": "aist-short-candidate-20261228-t44.pdf",
+      "pdf_sha256": "d4cf2ad4d5ebc8dcad5b7de34f4be66cc55427eea179b3fc68286a06f1cb7002"
     },
     "earlier_candidates": [
       {
@@ -342,6 +342,13 @@
         "source_bytes": 27069,
         "pdf_name": "aist-short-candidate-20261226-t41.pdf",
         "pdf_sha256": "3722f804d90ce31d599af66e73fda7023d4dbe718cbfe992bdd30146e44751ea"
+      },
+      {
+        "commit": "844927b44c00f96a8c195a356977390f57ffe3de",
+        "source_sha256": "c6267802625c6037ae38a0e23d478aa41b39392003f374afb7c4e225f468fd94",
+        "source_bytes": 27242,
+        "pdf_name": "aist-short-candidate-20261226-t42.pdf",
+        "pdf_sha256": "c5e6c98bff4f1a91c2aa5ad98ce03662f9fdaf1fdee59cdd124b5a4026d7f80b"
       }
     ],
     "score_order": {
@@ -441,7 +448,7 @@
       "human_verification": "PENDING"
     },
     "t19_venue_check": {
-      "checked_utc": "2026-12-30",
+      "checked_utc": "2027-01-01",
       "status": "PARTIAL",
       "working_target": "AIST 2027 Short Papers",
       "call_url": "https://conf.researchr.org/home/icst-2027/aist-2027#call-Call-for-Papers",
@@ -709,10 +716,49 @@
       "off_repository_copies_checked": false,
       "author_posting_review": "PENDING",
       "submission_made": false
+    },
+    "t48_revision": {
+      "date_utc": "2027-01-01",
+      "status": "PENDING_FINAL_BYLINE_AND_AUTHOR_REVIEW",
+      "scope": "Section IV-A compares reconstructed objects on a host JVM using the eight paired Android returns. The wrapper display name comes from its constructor.",
+      "reader": {
+        "path": "work/aist-review-20261215/check_categories.py",
+        "sha256": "736c9751a9801853428867200ef863010095623d25c82db124cdda5701fd6625",
+        "bytes": 2642
+      },
+      "comparison": {
+        "path": "work/aist-review-20261215/CategoryEquality.java",
+        "sha256": "77a461b717ab5db5ebebfe552348262419a2b9b176f614a033886cfd88c68a06",
+        "bytes": 2544
+      },
+      "regression_tests": {
+        "path": "tests/test_aist_categories.py",
+        "sha256": "dc2d6cd2f8d631f77d219ce26853964748a2cc65c0960a4e4d558bfae3abea97",
+        "bytes": 1979
+      },
+      "jdk": "Temurin 17.0.12+7",
+      "support_api": "0.4.4",
+      "jar_sha256": "15d59ab34528d75908306432715e522a278f781ba6f4802d6b41917a5838a59d",
+      "full_archive_stdout_sha256": "fab6bd4ecd248b0eaaf76fd0c8455e60135153e8f8787dba84c30b1cc60e97ee",
+      "aligned_pairs": 8000,
+      "matching_labels_and_score_bits": 8000,
+      "equal_objects": 0,
+      "equal_after_copy_with_wrapper_position_as_index": 8000,
+      "tables_unchanged_from_t44": true,
+      "t43_full_archive_stdout_matched": true,
+      "unique_pdf_urls_matched_to_source": 35,
+      "layout_trial": {
+        "placeholder_lines": 5,
+        "pages_including_references": 4,
+        "final_author_block_checked": false
+      },
+      "new_android_or_model_inference": false,
+      "human_verification": "PENDING",
+      "submission_made": false
     }
   },
-  "base_commit": "c90ec303d58d0bf4499b9f976f7a82e7efaf33ae",
-  "feature_branch": "codex/t44-aist-submission-check",
+  "base_commit": "5ca1c733b5ea5d5f3b82a464c2a584ef3f2f24d4",
+  "feature_branch": "codex/t48-aist-category-equality",
   "new_android_or_model_inference": false,
   "december_baseline": {
     "manuscript": {

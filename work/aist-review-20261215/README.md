@@ -1,13 +1,62 @@
 # AIST 2027 short paper review and revision
 
-28 December 2026. [Current manuscript source](manuscript/paper.tex) · [Table I and score ranks](SCORE_ORDER.md) · [List, index and reference checks](EVIDENCE.md) · [Original source](../rebuild-20261215/manuscript/paper.tex) · [Unsigned handoff](../rebuild-20261215/ARTIFACT_HANDOFF.md)
+1 January 2027. [Current manuscript source](manuscript/paper.tex) · [Table I and score ranks](SCORE_ORDER.md) · [List, index and reference checks](EVIDENCE.md) · [Original source](../rebuild-20261215/manuscript/paper.tex) · [Unsigned handoff](../rebuild-20261215/ARTIFACT_HANDOFF.md)
 
 For author review, use the [current index](../../docs/CURRENT_MANUSCRIPT.json)
 and the [unsigned H1–H7 checklist](../rebuild-20261215/ARTIFACT_HANDOFF.md).
 The review table below covers the 15 December baseline. The
 [second round and technical audit](REVIEW_20261216.md) predate this revision.
 
-## T44 · Current author review copy
+## T48 · Current author review copy
+
+Section IV-A now explains why a migration test can report a difference
+even after matching every class. In the eight pairs of Android lists,
+all 8,000 aligned names and float32 score words agreed. We rebuilt the
+categories on a host JVM. Support 0.4.4's
+[`Category.equals`](https://github.com/tensorflow/tflite-support/blob/133228616ca14e1b64c03f6a0ea8610f41a60783/tensorflow_lite_support/java/src/java/org/tensorflow/lite/support/label/Category.java#L91-L108)
+also compares stored indices, which differed in every pair. It returned
+false in both directions for all 8,000 pairs. Copying each wrapper category
+with only its index changed from −1 to its original list position made
+every pair equal. Keep the score comparison separate because the method
+[allows small score differences](https://github.com/tensorflow/tflite-support/blob/133228616ca14e1b64c03f6a0ea8610f41a60783/tensorflow_lite_support/java/src/java/org/tensorflow/lite/support/label/Category.java#L29-L32).
+
+The [wrapper collector](../../experiment/p2/ContractInstrumentation.java#L92-L96)
+recorded the list position, index, label and score. Its empty display name
+comes from the [constructor](https://github.com/tensorflow/tflite-support/blob/133228616ca14e1b64c03f6a0ea8610f41a60783/tensorflow_lite_support/java/src/java/org/tensorflow/lite/support/label/Category.java#L48-L64)
+used by [TensorLabel](https://github.com/tensorflow/tflite-support/blob/133228616ca14e1b64c03f6a0ea8610f41a60783/tensorflow_lite_support/java/src/java/org/tensorflow/lite/support/label/TensorLabel.java#L189-L203).
+The [Task collector](../../experiment/p2/TaskInstrumentation.java#L33)
+recorded an empty display name and the class index for each entry on head
+zero. The APKs ran separately. All equality calls ran offline on JDK
+17.0.12+7. The two tables and the Android observations are unchanged.
+
+**Public check.** Run the [Java comparison](CategoryEquality.java) with one
+invented pair from the repository root. Use JDK 17 and a temporary
+directory outside Git. The [dependency lock](../../experiment/toolchain/android-prerequisites.lock.json)
+pins both the AAR and its JAR.
+
+```sh
+set -eu
+out="$(mktemp -d)"
+src=work/aist-review-20261215
+curl -fsSL https://repo.maven.apache.org/maven2/org/tensorflow/tensorflow-lite-support-api/0.4.4/tensorflow-lite-support-api-0.4.4.aar -o "$out/support.aar"
+printf '%s  %s\n' 072481f7f3822074996a06afb1d784efd8287319b38e3e48572bb299079298e4 "$out/support.aar" | sha256sum -c -
+unzip -p "$out/support.aar" classes.jar > "$out/support.jar"
+printf '%s  %s\n' 15d59ab34528d75908306432715e522a278f781ba6f4802d6b41917a5838a59d "$out/support.jar" | sha256sum -c -
+java -cp "$out/support.jar" "$src/CategoryEquality.java"
+```
+
+**Private H5 check.** With Python 3.11 and JDK 17, set `pack` as in the
+[H5 checklist](../rebuild-20261215/ARTIFACT_HANDOFF.md#h5-comparisons).
+The [reader](check_categories.py) verifies the full ZIP and P2 JAR,
+checks the saved fields against the wrapper tensor and passes the aligned
+pairs to Java in memory. Deletion produced no pair. Neither command loads a
+model. The public example tests the library rule alone.
+
+```sh
+python3 -B work/aist-review-20261215/check_categories.py "$pack/focal-20261215.zip"
+```
+
+## T44 · Previous author review copy
 
 Section II now distinguishes the emulator settings from the inference
 options. In the [sealed focal ZIP](../rebuild-20261215/README.md#verify-the-private-backup),
@@ -454,7 +503,8 @@ their recorded scope. The author decisions below remain unsigned.
    raw comparison covers the wrapper alone. Recheck [the two tied pairs](SCORE_ORDER.md)
    in each gray list. Verify both directions of the [fixed comparison](FIXED_BASELINE.md)
    and trace the two deletion failures. Recompute the [offline swaps](#when-the-rank-check-misses-both-swaps)
-   on a copy only. Keep them out of the eight recorded pairs.
+   on a copy only. Keep them out of the eight recorded pairs. Check the
+   [JVM equality comparison](#t48--current-author-review-copy) separately.
 3. **H1–H3 and H6.** Check execution identity, preservation, controls and
    reversals. Reproduce [the two file checks](PACKAGE_CHECKS.md) and inspect
    the timestamp offsets. Check the generator command paths and model assets.

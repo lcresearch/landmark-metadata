@@ -1,6 +1,6 @@
 # T19 · AIST 2027 short-paper requirements
 
-Rechecked 30 December 2026 UTC · [Workshop call](https://conf.researchr.org/home/icst-2027/aist-2027#call-Call-for-Papers) · [Candidate](manuscript/paper.tex) · [Earlier check](../rebuild-20261215/venue.md)
+Rechecked 1 January 2027 UTC · [Workshop call](https://conf.researchr.org/home/icst-2027/aist-2027#call-Call-for-Papers) · [Candidate](manuscript/paper.tex) · [Earlier check](../rebuild-20261215/venue.md)
 
 **AIST now lists [ICST 2027 EasyChair](https://easychair.org/conferences/?conf=icst2027)
 for submissions due 4 February 2027.** Select **International Workshop on
@@ -29,7 +29,7 @@ cover different calls.
 
 ### Which EasyChair track to select
 
-On 30 December the [AIST submission instructions](https://conf.researchr.org/track/icst-2027/aist-2027-papers#submission-site)
+On 1 January the [AIST submission instructions](https://conf.researchr.org/track/icst-2027/aist-2027-papers#submission-site)
 and the [workshop call](https://conf.researchr.org/home/icst-2027/aist-2027#call-Call-for-Papers)
 both linked to the shared ICST site and named the workshop to select.
 The public EasyChair sign-in page identified ICST 2027 and said submissions

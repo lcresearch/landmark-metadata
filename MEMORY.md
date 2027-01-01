@@ -1,6 +1,6 @@
 # Project continuation
 
-Current as of 31 December 2026 UTC. Read [TODO](TODO.md),
+Current as of 1 January 2027 UTC. Read [TODO](TODO.md),
 [decisions](docs/DECISIONS.md) and [repository policy](AGENTS.md) before work.
 Use the [repository map](docs/REPOSITORY_CLEANUP.md) to distinguish maintained
 code from preserved snapshots. This file summarizes current state; dated detail
@@ -24,7 +24,7 @@ are unchanged.
 H7 and T21. All 15 AIST TeX versions fetched without authentication matched
 the index. Three versions were absent from main history. The authors still
 need to review other copies and resolve how IEEE posting guidance applies to
-GitHub. No notice was added and no submission was made. T44 remains current.
+GitHub. No notice was added and no submission was made.
 
 [T43](work/rebuild-20261215/ARTIFACT_HANDOFF.md#h5-comparisons) adds a
 read-only check for authors with the full focal ZIP. On 27 December all
@@ -71,7 +71,15 @@ T15 rights review. The Table I ZIP stays local under T16.
 ## AIST short-paper candidate
 
 Use this [indexed source](docs/CURRENT_MANUSCRIPT.json) for author review.
-[T44](work/aist-review-20261215/README.md#t44--current-author-review-copy)
+[T48](work/aist-review-20261215/README.md#t48--current-author-review-copy)
+checked Java object equality offline with Support 0.4.4. All 8,000 aligned
+pairs agreed on label and score bits. Each reconstructed pair compared
+unequal until the wrapper copy used its list position as its index.
+Section IV-A and H5 now distinguish these checks. No inference ran.
+Both layouts fit four pages. T18 and T20 remain unsigned and T21 needs a
+fresh inventory including this revision.
+
+[T44](work/aist-review-20261215/README.md#t44--previous-author-review-copy)
 clarifies the two virtual cores and the single inference thread requested
 per classifier. An agent checked all 45 Table II data cells against saved
 records. Both layouts fit four pages. No new inference ran.
@@ -126,7 +134,7 @@ Rebuild after inserting the actual authors and confirming the disclosure.
 The index keeps the T17 review target separate. Saved-record checks matched
 four existing digests. No inference, reviewer delivery or human sign-off.
 
-[T19](work/aist-review-20261215/T19_VENUE.md) remains open. On 28 December
+[T19](work/aist-review-20261215/T19_VENUE.md) remains open. On 1 January
 the AIST call directed authors to select the workshop in
 [ICST 2027 EasyChair](https://easychair.org/conferences/?conf=icst2027).
 The public login page was reachable. The form behind it was not checked.
