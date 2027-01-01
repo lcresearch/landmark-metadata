@@ -58,6 +58,10 @@ reviewed PDF. Record separate decisions for [C9 and C10](CLAIM_EVIDENCE.md#c10-c
    in a copy of the wrapper list. Keep Task fixed. Verify the name counts
    by rank and index and the multiset of score words paired with names.
    Exclude the edited copy from Table I and the count of device observations.
+4. **Java equality.** Run the [separate host comparison](../aist-review-20261215/README.md#t48--current-author-review-copy).
+   Check the stored indices and display names, including the wrapper
+   constructor default. Verify both directions of equality before and after
+   copying with the position as index. Check the exact score bits separately.
 
 Check the [generator command and APK assets](../aist-review-20261215/GENERATION_AND_DECODING.md)
 separately. The H5 command cannot establish the provenance of the H4

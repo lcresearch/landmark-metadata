@@ -2,11 +2,13 @@
 
 Source repository for **Testing Label Preservation Across Android Classifier APIs**.
 
-## Current state — 28 December 2026 UTC
+## Current state — 1 January 2027 UTC
 
-The [T44 paper](work/aist-review-20261215/README.md#t44--current-author-review-copy)
+The [T48 paper](work/aist-review-20261215/README.md#t48--current-author-review-copy)
 examines a test for an API migration that should preserve the label at each
-class index. On gray, a rank comparison flagged four differences when the
+class index. After alignment, all 8,000 pairs agreed on name and score
+bits. In a host JVM reconstruction, `Category.equals` rejected every pair
+because the APIs stored different indices. On gray, a rank comparison flagged four differences when the
 names agreed by index. After we exchanged the names within two ties in an
 offline copy, the rank comparison flagged none. [Run the synthetic test](work/aist-review-20261215/README.md#when-the-rank-check-misses-both-swaps)
 without Android or private records. The [source notes](work/aist-review-20261215/README.md#research-and-primary-sources)
